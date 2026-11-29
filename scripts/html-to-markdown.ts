@@ -36,12 +36,19 @@ const NAMED_ENTITIES: Record<string, string> = {
   laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“',
 }
 
+function safeCodePoint(cp: number): string {
+  if (!Number.isInteger(cp) || cp <= 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff)) {
+    return '\uFFFD'
+  }
+  return String.fromCodePoint(cp)
+}
+
 export function decodeEntities(text: string): string {
   return text.replace(
     /&(?:#x([0-9a-f]+)|#(\d+)|([a-z]+));/gi,
     (match, hex, dec, name) => {
-      if (hex) return String.fromCodePoint(parseInt(hex, 16))
-      if (dec) return String.fromCodePoint(parseInt(dec, 10))
+      if (hex) return safeCodePoint(parseInt(hex, 16))
+      if (dec) return safeCodePoint(parseInt(dec, 10))
       const named = NAMED_ENTITIES[name.toLowerCase()]
       return named ?? match
     },
@@ -51,7 +58,7 @@ export function decodeEntities(text: string): string {
 const ATTR_RE = /([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g
 
 function parseAttrs(source: string): Record<string, string> {
-  const attrs: Record<string, string> = {}
+  const attrs = Object.create(null) as Record<string, string>
   for (const m of source.matchAll(ATTR_RE)) {
     attrs[m[1].toLowerCase()] = decodeEntities(m[2] ?? m[3] ?? m[4] ?? '')
   }
@@ -130,15 +137,18 @@ export function parseHtml(html: string): Node[] {
     append(el)
     i = j + 1
 
-    if (selfClosing || VOID_TAGS.has(tag)) continue
+    if (VOID_TAGS.has(tag)) continue
     if (RAW_TEXT_TAGS.has(tag)) {
-      const close = html.toLowerCase().indexOf(`</${tag}`, i)
-      const end = close === -1 ? html.length : close
+      const closeRe = new RegExp(`</${tag}(?=[\\t\\n\\f\\r />]|$)`, 'gi')
+      closeRe.lastIndex = i
+      const closeMatch = closeRe.exec(html)
+      const end = closeMatch ? closeMatch.index : html.length
       el.children.push({ type: 'text', text: html.slice(i, end) })
-      const gt = html.indexOf('>', end)
+      const gt = closeMatch ? html.indexOf('>', end + 2 + tag.length) : -1
       i = gt === -1 ? html.length : gt + 1
       continue
     }
+    if (selfClosing && (tag === 'svg' || stack.some((s) => s.tag === 'svg'))) continue
     stack.push(el)
   }
   return root.children
@@ -154,11 +164,21 @@ function find(nodes: Node[], test: (el: Element) => boolean): Element | null {
   return null
 }
 
-function findAll(nodes: Node[], test: (el: Element) => boolean): Element[] {
+function findVisible(nodes: Node[], test: (el: Element) => boolean): Element | null {
+  for (const node of nodes) {
+    if (node.type !== 'element' || isSkipped(node)) continue
+    if (test(node)) return node
+    const hit = findVisible(node.children, test)
+    if (hit) return hit
+  }
+  return null
+}
+
+function findAllVisible(nodes: Node[], test: (el: Element) => boolean): Element[] {
   const out: Element[] = []
   const walk = (list: Node[]) => {
     for (const node of list) {
-      if (node.type !== 'element') continue
+      if (node.type !== 'element' || isSkipped(node)) continue
       if (test(node)) out.push(node)
       walk(node.children)
     }
@@ -170,7 +190,11 @@ function findAll(nodes: Node[], test: (el: Element) => boolean): Element[] {
 function textOf(nodes: Node[]): string {
   let out = ''
   for (const node of nodes) {
-    out += node.type === 'text' ? node.text : textOf(node.children)
+    if (node.type === 'text') {
+      out += node.text
+    } else if (!isSkipped(node)) {
+      out += textOf(node.children)
+    }
   }
   return out
 }
@@ -178,7 +202,11 @@ function textOf(nodes: Node[]): string {
 const collapse = (s: string) => s.replace(/\s+/g, ' ')
 
 function isSkipped(el: Element): boolean {
-  return SKIP_TAGS.has(el.tag) || el.attrs['aria-hidden'] === 'true' || 'hidden' in el.attrs
+  return (
+    SKIP_TAGS.has(el.tag) ||
+    el.attrs['aria-hidden']?.trim().toLowerCase() === 'true' ||
+    'hidden' in el.attrs
+  )
 }
 
 type Ctx = { baseUrl: string }
@@ -267,10 +295,10 @@ function renderList(el: Element, ctx: Ctx, ordered: boolean): string {
   let n = 0
   for (const child of el.children) {
     if (child.type !== 'element' || child.tag !== 'li' || isSkipped(child)) continue
-    n++
-    const marker = ordered ? `${n}. ` : '- '
     const blocks = renderBlocks(child.children, ctx)
     if (blocks.length === 0) continue
+    n++
+    const marker = ordered ? `${n}. ` : '- '
     const indent = ' '.repeat(marker.length)
     const [first, ...rest] = blocks
     const body = [first, ...rest].join('\n\n').split('\n')
@@ -303,11 +331,16 @@ function renderDefinitionList(el: Element, ctx: Ctx): string {
 }
 
 function renderTable(el: Element, ctx: Ctx): string {
-  const rows = findAll(el.children, (e) => e.tag === 'tr').map((tr) =>
-    tr.children
-      .filter((c): c is Element => c.type === 'element' && (c.tag === 'th' || c.tag === 'td'))
-      .map((cell) => collapse(renderInline(cell.children, ctx)).trim().replace(/\|/g, '\\|')),
-  )
+  const rows = findAllVisible(el.children, (e) => e.tag === 'tr')
+    .map((tr) =>
+      tr.children
+        .filter(
+          (c): c is Element =>
+            c.type === 'element' && !isSkipped(c) && (c.tag === 'th' || c.tag === 'td'),
+        )
+        .map((cell) => collapse(renderInline(cell.children, ctx)).trim().replace(/\|/g, '\\|')),
+    )
+    .filter((row) => row.length > 0)
   if (rows.length === 0) return ''
   const width = Math.max(...rows.map((r) => r.length))
   const line = (cells: string[]) =>
@@ -403,20 +436,20 @@ export function htmlToMarkdown(html: string, baseUrl: string): PageMarkdown {
 
   const htmlEl = find(doc, (e) => e.tag === 'html')
   const lang = htmlEl?.attrs.lang || 'sv'
-  const title = collapse(textOf(find(doc, (e) => e.tag === 'title')?.children ?? [])).trim()
+  const title = collapse(textOf(findVisible(doc, (e) => e.tag === 'title')?.children ?? [])).trim()
   const description =
-    find(doc, (e) => e.tag === 'meta' && e.attrs.name === 'description')?.attrs.content?.trim() ?? ''
+    findVisible(doc, (e) => e.tag === 'meta' && e.attrs.name === 'description')?.attrs.content?.trim() ?? ''
   const canonical =
-    find(doc, (e) => e.tag === 'link' && e.attrs.rel === 'canonical')?.attrs.href ?? null
-  const alternates = findAll(
+    findVisible(doc, (e) => e.tag === 'link' && e.attrs.rel === 'canonical')?.attrs.href ?? null
+  const alternates = findAllVisible(
     doc,
     (e) => e.tag === 'link' && e.attrs.rel === 'alternate' && Boolean(e.attrs.hreflang),
   )
     .filter((e) => e.attrs.hreflang !== 'x-default' && e.attrs.hreflang !== lang)
     .map((e) => `${e.attrs.hreflang}: ${e.attrs.href}`)
 
-  const main = find(doc, (e) => e.tag === 'main')
-  const footer = find(doc, (e) => e.tag === 'footer')
+  const main = findVisible(doc, (e) => e.tag === 'main')
+  const footer = findVisible(doc, (e) => e.tag === 'footer')
   const body = renderBlocks(main ? main.children : doc, ctx)
   const footerBlocks = footer ? renderBlocks(footer.children, ctx) : []
 

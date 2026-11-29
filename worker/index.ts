@@ -5,6 +5,8 @@
 // itself lives in scripts/site-http.ts). `bun run serve:prod` runs this same
 // Worker locally in workerd for the audits.
 import {
+  apexRedirectUrl,
+  isBlockedAssetPath,
   markdownHeaders,
   markHtmlPage,
   negotiate,
@@ -53,22 +55,22 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url)
     if (url.hostname === 'www.hagvall-labs.com') {
-      return finish(redirect(site + url.pathname + url.search), req.method)
+      return finish(redirect(apexRedirectUrl(site, url)), req.method)
+    }
+
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      return finish(new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } }), req.method)
     }
 
     // Static files first, as public/ and the build put them. The prerendered
     // pages are only reachable through their page URLs.
-    if (url.pathname !== '/' && !url.pathname.startsWith('/_pages/')) {
+    if (!isBlockedAssetPath(url.pathname)) {
       const asset = await env.ASSETS.fetch(req)
       if (asset.status !== 404) return finish(asset, req.method)
     }
 
     const location = permanentRedirect(url)
     if (location) return finish(redirect(location), req.method)
-
-    if (req.method !== 'GET' && req.method !== 'HEAD') {
-      return finish(new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } }), req.method)
-    }
 
     const accept = req.headers.get('accept')
     const representation = negotiate(accept)
@@ -82,6 +84,13 @@ export default {
     // The 404 page in the language of the path that was asked for.
     const english = url.pathname === '/en' || url.pathname.startsWith('/en/')
     const missing = await prerendered(env, url, english ? 'en/404' : '404', representation, 404)
-    return finish(missing ?? new Response('Not found\n', { status: 404 }), req.method)
+    return finish(
+      missing ??
+        new Response('Not found\n', {
+          status: 404,
+          headers: { 'content-type': 'text/plain; charset=utf-8', vary: 'Accept' },
+        }),
+      req.method,
+    )
   },
 }

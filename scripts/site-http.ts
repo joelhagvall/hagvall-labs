@@ -154,15 +154,92 @@ const aliases: Record<string, string> = {
   '/security.txt': '/.well-known/security.txt',
 }
 
+function isSafeRelativeLocation(location: string): boolean {
+  if (!location.startsWith('/')) return false
+  if (location.startsWith('//') || location.startsWith('/\\')) return false
+  if (/^\/(?:%2f|%5c)/i.test(location)) return false
+  if (/[\r\n\0\\]/.test(location)) return false
+  return true
+}
+
+function decodePathIteratively(pathname: string): string | null {
+  let current = pathname
+  for (let pass = 0; pass < 5; pass++) {
+    let next: string
+    try {
+      next = decodeURIComponent(current)
+    } catch {
+      return null
+    }
+    if (next === current) break
+    current = next
+  }
+  return current
+}
+
+function normalizePosixPath(raw: string): string {
+  const unified = raw.replace(/\\/g, '/').replace(/\0/g, '')
+  const segments: string[] = []
+  for (const seg of unified.split('/')) {
+    if (!seg || seg === '.') continue
+    if (seg === '..') {
+      segments.pop()
+      continue
+    }
+    segments.push(seg)
+  }
+  return '/' + segments.join('/')
+}
+
+/** True when a request path must never be handed to the static ASSETS binding:
+    internal /_pages/* prerender files (under any encoding, case, slash or
+    dot-segment variant), root, malformed percent-encoding, null bytes, or
+    path traversal segments. */
+export function isBlockedAssetPath(pathname: string): boolean {
+  if (pathname === '/' || pathname.includes('\0') || /%00/i.test(pathname)) return true
+  if (pathname.startsWith('//') || pathname.includes('\\') || /%5c/i.test(pathname)) return true
+  if (/%2f/i.test(pathname)) return true
+
+  const decoded = decodePathIteratively(pathname)
+  if (decoded === null || decoded.includes('\0')) return true
+
+  const rawNorm = normalizePosixPath(pathname).toLowerCase()
+  const decodedNorm = normalizePosixPath(decoded).toLowerCase()
+  for (const candidate of [rawNorm, decodedNorm]) {
+    if (
+      candidate === '/_pages' ||
+      candidate.startsWith('/_pages/') ||
+      candidate === '/_headers' ||
+      candidate === '/.assetsignore' ||
+      candidate.split('/').includes('_pages')
+    ) {
+      return true
+    }
+  }
+
+  if (/(?:^|\/)\.\.?(?:\/|$)/.test(decoded.replace(/\\/g, '/'))) return true
+  return false
+}
+
 /** The permanent redirect for a page path, if any: the trust-anchor aliases,
     and trailing-slash variants to the canonical slashless URL (the router
-    alone would answer with a temporary 307). */
+    alone would answer with a temporary 307). Never emits a protocol-relative
+    or external Location. */
 export function permanentRedirect(url: URL): string | null {
-  const pathname = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname
+  if (!isSafeRelativeLocation(url.pathname)) return null
+  const pathname = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') || '/' : url.pathname
+  if (!isSafeRelativeLocation(pathname)) return null
   const alias = aliases[pathname]
   if (alias) return alias
   if (pathname !== url.pathname) return pathname + url.search
   return null
+}
+
+/** Canonical apex redirect target for www.hagvall-labs.com requests,
+    collapsing leading slashes so the path stays single-slash on the apex. */
+export function apexRedirectUrl(site: string, url: URL): string {
+  const canonicalPath = '/' + url.pathname.replace(/^\/+/, '')
+  return site + canonicalPath + url.search
 }
 
 export function redirect(location: string): Response {

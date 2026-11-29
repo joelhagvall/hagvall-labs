@@ -12,7 +12,11 @@
     "preview": "vite preview",
     "serve:prod": "wrangler dev --port 4173",
     "deploy": "wrangler deploy",
-    "build:brand": "bun scripts/build-brand.ts"
+    "build:brand": "bun scripts/build-brand.ts",
+    "test": "bun test",
+    "check": "bun x tsc --noEmit && bun test",
+    "harness:install": "node scripts/harness/install-local-guards.mjs",
+    "prepare": "node scripts/harness/install-local-guards.mjs --if-possible"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
