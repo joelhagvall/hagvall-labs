@@ -3,3 +3,6 @@ set -eu
 cd "$(git rev-parse --show-toplevel)"
 
 bun run check
+if [ -f ../maskera/scripts/harness/check-ecosystem.mjs ]; then
+  node ../maskera/scripts/harness/check-ecosystem.mjs
+fi
