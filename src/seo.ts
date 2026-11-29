@@ -8,11 +8,6 @@ export const contactEmail = 'work@joelhagvall.com'
 
 // Public profiles and open Maskera artifacts. Referenced by the pages,
 // the footer and the JSON-LD so the URLs live in exactly one place.
-// The public Lighthouse check (.github/workflows/lighthouse.yml) runs against
-// the live site, keeps src/lighthouse-scores.json current and publishes the
-// HTML reports here. Linked from the footer.
-export const lighthouseReportsUrl = 'https://joelhagvall.github.io/hagvall-labs/'
-
 export const founderLinks = {
   site: 'https://joelhagvall.com',
   linkedin: 'https://www.linkedin.com/in/joel-h%C3%A4gvall-810601147/',

@@ -40,7 +40,7 @@
   "detectGroups": [
     {
       "title": "Fri text",
-      "body": "Min egen svenska AI-modell på 43 MB hittar det som regler aldrig kan: namn, platser, organisationer och gatuadresser, även i gemener, versaler och genitiv, så som folk faktiskt skriver.",
+      "body": "Min egen svenska AI-modell på 43 MB hittar det som regler missar, även i gemener, versaler och genitiv.",
       "items": {
         "NAMN": "Namn",
         "PLATS": "Platser",
@@ -84,7 +84,7 @@
     }
   ],
   "openTitle": "Granska själv",
-  "openBody": "Kärnan i Maskera är öppen: koden ligger på GitHub, paketen på npm och NER-modellen på Hugging Face. Ni behöver inte ta mitt ord för hur den fungerar, ni kan läsa den och köra den innan ni pratar med mig.",
+  "openBody": "Kärnan i Maskera är öppen. Läs koden och kör modellen själv.",
   "openLinks": {
     "github": "Källkod på GitHub",
     "npm": "Paketet på npm",

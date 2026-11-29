@@ -40,7 +40,7 @@
   "detectGroups": [
     {
       "title": "Free Text",
-      "body": "My own 43 MB Swedish AI model catches what rules never can: names, places, organizations and street addresses, even in lowercase, all caps and genitive forms, the way people actually type.",
+      "body": "My own 43 MB Swedish AI model catches what rules miss, even in lowercase, all caps and genitive forms.",
       "items": {
         "NAMN": "Names",
         "PLATS": "Places",
@@ -84,7 +84,7 @@
     }
   ],
   "openTitle": "Inspect It Yourself",
-  "openBody": "The core of Maskera is open: the code is on GitHub, the packages on npm and the NER model on Hugging Face. You don’t have to take my word for how it works, you can read it and run it before you talk to me.",
+  "openBody": "The core of Maskera is open. Read the code and run the model yourself.",
   "openLinks": {
     "github": "Source on GitHub",
     "npm": "Package on npm",

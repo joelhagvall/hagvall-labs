@@ -115,9 +115,8 @@ function MaskPreview({ lang }: { lang: Lang }) {
   return (
     <div ref={ref} className="on-white min-w-0 rounded-xl border border-neutral-200 bg-white p-5 text-ink">
       <div className="mask-demo-control mb-5">
-        <p id="mask-example-label" className="mb-2 text-sm font-medium">{t.example}</p>
         <SegmentedControl<keyof typeof examples>
-          aria-labelledby="mask-example-label"
+          aria-label={t.example}
           value={example}
           onValueChange={value => { if (value !== null) setExample(value) }}
           className="grid grid-cols-[2fr_3fr] gap-1 rounded-lg border border-neutral-200 p-1"

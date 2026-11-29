@@ -26,7 +26,6 @@ import {
   btnSmallOnCobalt,
   externalLinkProps,
   heroBand,
-  heroBodyOnCobalt,
   heroTitle,
   kickerOnCobalt,
   linkInk,
@@ -35,7 +34,6 @@ import {
 import {
   contactEmail,
   founderLinks,
-  lighthouseReportsUrl,
   pageFromPath,
   pagePaths,
   site,
@@ -215,11 +213,6 @@ const favicon =
   )
 
 const chrome = { sv: translations.sv.navigation, en: translations.en.navigation }
-
-// The footer links to the published Lighthouse reports (lighthouseReportsUrl
-// in seo.ts) and to Google's own PageSpeed Insights, so anyone can read or
-// re-run the numbers.
-const pageSpeedUrl = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(site + '/')}`
 
 // Cloudflare Web Analytics site token (public by design). Only the Deploy
 // workflow sets it, so local and CI builds never report visits.
@@ -524,43 +517,19 @@ function RootLayout() {
       {/* White like the sheet above it (the body is cobalt). */}
       <footer className="border-t border-neutral-200 bg-white">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-6 py-10 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col gap-2">
-            <p>
-              © {new Date().getFullYear()}{' '}
-              <span translate="no">Hägvall&nbsp;Labs&nbsp;AB</span>, {t.orgNr}{' '}
-              <span translate="no">559598-0110</span>, Stockholm. {t.runBy}{' '}
-              <a
-                href="https://joelhagvall.com"
-                {...externalLinkProps}
-                className={linkInk}
-              >
-                Joel Hägvall
-              </a>
-              . {t.noCookies}
-            </p>
-            {/* The scores themselves are on the home page (its Lighthouse
-                panel); the footer only points at the third-party proof. */}
-            <p>
-              {t.lhChecked}{' '}
-              <a
-                href={lighthouseReportsUrl}
-                {...externalLinkProps}
-                className={linkInk}
-              >
-                {t.lhReports}
-              </a>
-{' '}
-              {t.lhVerify}{' '}
-              <a
-                href={pageSpeedUrl}
-                {...externalLinkProps}
-                className={linkInk}
-              >
-                PageSpeed Insights
-              </a>
-              .
-            </p>
-          </div>
+          <p>
+            © {new Date().getFullYear()}{' '}
+            <span translate="no">Hägvall&nbsp;Labs&nbsp;AB</span>, {t.orgNr}{' '}
+            <span translate="no">559598-0110</span>, Stockholm. {t.runBy}{' '}
+            <a
+              href="https://joelhagvall.com"
+              {...externalLinkProps}
+              className={linkInk}
+            >
+              Joel Hägvall
+            </a>
+            . {t.noCookies}
+          </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link
               to={pagePaths.projects[lang]}
@@ -607,7 +576,7 @@ const notFoundCopy = {
   sv: {
     title: 'Sidan finns inte.',
     metaTitle: 'Sidan finns inte | Hägvall Labs',
-    body: 'Adressen du försökte nå finns inte. Den kan ha flyttats eller aldrig ha funnits.',
+    metaDescription: 'Sidan finns inte. Hitta vidare via startsidan, sitemap.xml eller llms.txt.',
     cta: 'Till startsidan',
     next: 'Leta vidare här:',
     pages: {
@@ -624,7 +593,7 @@ const notFoundCopy = {
   en: {
     title: 'Page Not Found.',
     metaTitle: 'Page Not Found | Hägvall Labs',
-    body: 'The address you tried to reach doesn’t exist. It may have moved or never existed.',
+    metaDescription: 'Page not found. Continue from the home page, sitemap.xml or llms.txt.',
     cta: 'Back to Home',
     next: 'Where to look next:',
     pages: {
@@ -655,10 +624,9 @@ function NotFound() {
           {/* No route head matches a 404, so its title and description are
               rendered here; React hoists them into <head>. */}
           <title>{t.metaTitle}</title>
-          <meta name="description" content={t.body} />
+          <meta name="description" content={t.metaDescription} />
           <p className={`mb-4 ${kickerOnCobalt}`}>404</p>
           <h1 className={`${heroTitle} sm:text-5xl`}>{t.title}</h1>
-          <p className={heroBodyOnCobalt}>{t.body}</p>
           <Link to={pagePaths.home[lang]} className={`mt-10 ${btnPrimaryOnCobalt}`}>
             {t.cta}
           </Link>

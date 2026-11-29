@@ -124,6 +124,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
           <ul role="list" className="space-y-16">
             {projects.map((project) => {
               const item = t.items[project.key]
+              const caption = 'imageCaption' in item ? item.imageCaption : undefined
               return (
                 <li key={project.key}>
                   <h2
@@ -198,14 +199,18 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
                           height={project.image.height}
                           className="mx-auto mt-4 max-h-[72vh] w-auto max-w-full rounded-xl border border-neutral-200"
                         />
-                        <DialogDescription className="mt-3 text-sm text-neutral-600">
-                          {item.imageCaption}
-                        </DialogDescription>
+                        {caption ? (
+                          <DialogDescription className="mt-3 text-sm text-neutral-600">
+                            {caption}
+                          </DialogDescription>
+                        ) : null}
                       </DialogContent>
                     </Dialog>
-                    <figcaption className="mt-2 text-xs text-neutral-600">
-                      {item.imageCaption}
-                    </figcaption>
+                    {caption ? (
+                      <figcaption className="mt-2 text-xs text-neutral-600">
+                        {caption}
+                      </figcaption>
+                    ) : null}
                   </figure>
                 </li>
               )

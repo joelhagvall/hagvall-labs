@@ -47,14 +47,14 @@ const copy = {
       title: 'Hur länge sparas uppgifterna?',
       paragraphs: [
         'Cloudflare sparar den detaljerade besöksstatistiken i 7 dagar. Därefter finns bara ett sammanställt urval kvar, i högst 6 månader.',
-        'Jag sparar inga egna åtkomstloggar för webbplatsen. Statistiken från min tidigare egenhostade installation av Umami är raderad.',
+        'Jag sparar inga egna åtkomstloggar för webbplatsen.',
       ],
     },
     operations: {
       title: 'Drift och säkerhet',
       paragraphs: [
         'Webbplatsen körs på Cloudflares nätverk. För att kunna leverera sidorna och skydda dem mot attacker behandlar Cloudflare din IP-adress och tekniska uppgifter om förfrågan, som begärd adress, webbläsare och tidpunkt.',
-        'Uppgifterna används inte för marknadsföring eller för att skapa besökarprofiler. Den rättsliga grunden är mitt berättigade intresse av att skydda och driva tjänsten.',
+        'Den rättsliga grunden är mitt berättigade intresse av att skydda och driva tjänsten.',
       ],
     },
     contact: {
@@ -111,14 +111,14 @@ const copy = {
       title: 'How Long Is Data Kept?',
       paragraphs: [
         'Cloudflare keeps the detailed visitor statistics for 7 days. After that only an aggregated sample remains, for no more than 6 months.',
-        'I keep no access logs of my own for the website. The statistics from my former self-hosted Umami installation have been deleted.',
+        'I keep no access logs of my own for the website.',
       ],
     },
     operations: {
       title: 'Hosting & Security',
       paragraphs: [
         'The website runs on Cloudflare’s network. To deliver the pages and protect them from attacks, Cloudflare processes your IP address and technical details of the request, such as the requested address, browser and time.',
-        'This data is not used for marketing or visitor profiles. The legal basis is my legitimate interest in protecting and operating the service.',
+        'The legal basis is my legitimate interest in protecting and operating the service.',
       ],
     },
     contact: {

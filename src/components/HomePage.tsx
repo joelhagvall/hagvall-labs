@@ -169,9 +169,6 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-pretty text-sm leading-relaxed text-neutral-600">
-              {t.exampleNote}
-            </p>
           </div>
         </section>
 
