@@ -84,26 +84,22 @@
     "heroTitle": "Automation där färdiga integrationer saknas.",
     "heroBody": "Jag kopplar ihop äldre verksamhetssystem, slutna kundportaler och moderna verktyg och automatiserar steg som i dag görs för hand. AI använder jag där mejl och dokument behöver tolkas.",
     "ctaPrimary": "Berätta om era system",
-    "ctaSecondary": "Se ett exempelflöde",
-    "exampleTitle": "Från kundportal till affärssystem.",
-    "exampleBody": "Leveransstatus i en portal. Underlaget i en PDF. Samma uppgifter ska in i affärssystemet.",
-    "exampleLabel": "Exempelflöde",
-    "exampleSteps": [
+    "ctaSecondary": "Se vad jag byggt",
+    "buildsTitle": "System utan API går ändå att koppla ihop.",
+    "buildsBody": "När en äldre webbportal, ett affärssystem eller en myndighetssida saknar färdig koppling analyserar jag gränssnittet och bygger den själv. Alltid med er åtkomst.",
+    "buildsLink": "Se utvalda projekt",
+    "buildsItems": [
       {
-        "title": "Hämta",
-        "body": "Läs status och dokument från kundportalen."
+        "title": "Äldre webbportal utan API",
+        "body": "ASP.NET Web Forms med flerstegsformulär. Egen adapter och MCP-verktyg som loggar in, läser lediga tider, kollar kvot och bokar direkt."
       },
       {
-        "title": "Kontrollera",
-        "body": "Tolka underlaget och kontrollera uppgifterna."
+        "title": "Myndighetsbeslut utan API",
+        "body": "Tillsyn Radar samlar beslut från fyra myndigheters webbsidor och PDF:er med klassning, larm och sökbar MCP-server."
       },
       {
-        "title": "Godkänn",
-        "body": "Låt en medarbetare granska avvikelser."
-      },
-      {
-        "title": "Uppdatera",
-        "body": "För över godkända uppgifter och logga ändringen."
+        "title": "Sluten dokumentinkorg",
+        "body": "Brev och kvitton inlåsta utan export. Lokal, sökbar inkorg med read-only MCP så en AI-assistent hittar rätt underlag."
       }
     ],
     "pilotTitle": "Börja med en teknisk förstudie.",
@@ -128,10 +124,7 @@
     "aboutP1": "Jag tar första samtalet, gör förstudien och bygger integrationen.",
     "aboutMore": "Mer om mig och arbetssättet",
     "aboutRole": "Grundare och utvecklare",
-    "aboutCta": "Berätta om era system",
-    "methodTitle": "Reverse engineering när det behövs.",
-    "methodBody": "När dokumentationen inte räcker analyserar jag systemens gränssnitt och kommunikation och bygger egna kopplingar. Alltid med er åtkomst.",
-    "methodLink": "Se exempel på vad jag byggt"
+    "aboutCta": "Berätta om era system"
   },
   "projects": {
     "title": "Utvalda projekt",

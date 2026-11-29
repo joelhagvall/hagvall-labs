@@ -111,8 +111,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 {t.ctaPrimary}
               </Link>
               <Link
-                to={pagePaths.home[lang]}
-                hash="example"
+                to={pagePaths.projects[lang]}
                 className={btnSecondaryOnCobalt}
               >
                 {t.ctaSecondary}
@@ -127,48 +126,32 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       <div className={sheet}>
         <section
-          id="example"
-          className={`${container} grid scroll-mt-20 gap-10 md:grid-cols-2 md:gap-16`}
+          className={`${container} grid gap-10 md:grid-cols-2 md:items-start md:gap-16`}
         >
           <div>
-            <h2 className={sectionTitle}>{t.exampleTitle}</h2>
+            <h2 className={sectionTitle}>{t.buildsTitle}</h2>
             <p className="mt-5 text-pretty text-lg leading-relaxed text-neutral-600">
-              {t.exampleBody}
+              {t.buildsBody}
             </p>
-            <h3 className={`mt-8 ${itemTitle}`}>{t.methodTitle}</h3>
-            <p className={itemBody}>{t.methodBody}</p>
             <Link
               to={pagePaths.projects[lang]}
-              className={`mt-6 ${btnSecondary}`}
+              className={`mt-8 ${btnSecondary}`}
             >
-              {t.methodLink}
+              {t.buildsLink}
             </Link>
           </div>
           <div className="rounded-3xl bg-neutral-50 p-6 sm:p-8">
-            <h3 className="text-sm font-semibold text-neutral-600">
-              {t.exampleLabel}
-            </h3>
-            <ol role="list" className="mt-6 space-y-6">
-              {t.exampleSteps.map((step, index) => (
-                <li
-                  key={step.title}
-                  className="grid grid-cols-[2rem_minmax(0,1fr)] gap-4"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="flex size-8 items-center justify-center rounded-full border border-cobalt text-sm font-semibold text-cobalt tabular-nums"
-                  >
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h4 className="font-semibold">{step.title}</h4>
-                    <p className="mt-1 text-pretty text-sm leading-relaxed text-neutral-600">
-                      {step.body}
-                    </p>
-                  </div>
+            {/* role="list": Safari drops list semantics under list-style: none. */}
+            <ul role="list" className="space-y-6">
+              {t.buildsItems.map((item) => (
+                <li key={item.title}>
+                  <h3 className="font-semibold">{item.title}</h3>
+                  <p className="mt-1 text-pretty text-sm leading-relaxed text-neutral-600">
+                    {item.body}
+                  </p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 

@@ -84,26 +84,22 @@
     "heroTitle": "Automation for Systems Without Off‑the‑Shelf Integrations.",
     "heroBody": "I connect legacy business systems, closed customer portals and modern tools, and automate steps that are still done by hand. I use AI where emails and documents need interpreting.",
     "ctaPrimary": "Tell Me About Your Systems",
-    "ctaSecondary": "See an Example Workflow",
-    "exampleTitle": "From Customer Portal to Business Software.",
-    "exampleBody": "Delivery status in a portal. The paperwork in a PDF. The same details need to be entered into your business software.",
-    "exampleLabel": "Example Workflow",
-    "exampleSteps": [
+    "ctaSecondary": "See What I’ve Built",
+    "buildsTitle": "Systems Without an API Can Still Be Connected.",
+    "buildsBody": "When a legacy web portal, a business system or a public agency site lacks a ready-made connector, I analyze the interface and build it myself. Always with your access.",
+    "buildsLink": "See Selected Projects",
+    "buildsItems": [
       {
-        "title": "Collect",
-        "body": "Read status and documents from the customer portal."
+        "title": "Legacy Web Portal Without an API",
+        "body": "ASP.NET Web Forms with multi-step forms. A custom adapter and MCP toolset handle login, slot lookup, quota checks and booking directly."
       },
       {
-        "title": "Check",
-        "body": "Interpret the input and validate the details."
+        "title": "Supervisory Decisions Without an API",
+        "body": "Tillsyn Radar collects decisions across four Swedish agencies’ web pages and PDFs with classification, alerts and a searchable MCP server."
       },
       {
-        "title": "Approve",
-        "body": "Have an employee review exceptions."
-      },
-      {
-        "title": "Update",
-        "body": "Transfer approved details and log the change."
+        "title": "Closed Document Inbox",
+        "body": "Letters and receipts locked inside a portal with no export. A local, searchable inbox with read-only MCP lets an AI assistant find the right document."
       }
     ],
     "pilotTitle": "Start With a Technical Feasibility Study.",
@@ -128,10 +124,7 @@
     "aboutP1": "I take the first call, carry out the feasibility study and build the integration.",
     "aboutMore": "More About Me and My Approach",
     "aboutRole": "Founder and Developer",
-    "aboutCta": "Tell Me About Your Systems",
-    "methodTitle": "Reverse Engineering Where Needed.",
-    "methodBody": "When documentation falls short, I analyze a system’s interfaces and communication and build custom connections. Always with your access.",
-    "methodLink": "See Examples of What I’ve Built"
+    "aboutCta": "Tell Me About Your Systems"
   },
   "projects": {
     "title": "Selected Projects",
