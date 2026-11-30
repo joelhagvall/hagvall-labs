@@ -149,29 +149,55 @@ export function markdownEndpointFile(
   return { file: stem, canonicalPath: `/${stem}` }
 }
 
+export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes'
+
+const alternateLocalePaths: Record<string, { locale: 'sv' | 'en'; path: string }> = {
+  '/': { locale: 'en', path: '/en' },
+  '/en': { locale: 'sv', path: '/' },
+  '/maskera': { locale: 'en', path: '/en/maskera' },
+  '/en/maskera': { locale: 'sv', path: '/maskera' },
+  '/projekt': { locale: 'en', path: '/en/projects' },
+  '/en/projects': { locale: 'sv', path: '/projekt' },
+  '/om': { locale: 'en', path: '/en/about' },
+  '/en/about': { locale: 'sv', path: '/om' },
+  '/kontakt': { locale: 'en', path: '/en/contact' },
+  '/en/contact': { locale: 'sv', path: '/kontakt' },
+  '/integritet': { locale: 'en', path: '/en/privacy' },
+  '/en/privacy': { locale: 'sv', path: '/integritet' },
+}
+
 // Headers for the Markdown representation of a page (either via Accept
 // content negotiation or via a direct .md endpoint).
 export function markdownHeaders(
   site: string,
   pathname: string,
-  opts?: { directMd?: boolean; tokens?: number },
+  opts?: { directMd?: boolean; tokens?: number; isNotFound?: boolean },
 ): Record<string, string> {
   const canonicalUrl = site + pathname
-  const links = opts?.directMd
+  const links = opts?.isNotFound
     ? [
-        `<${canonicalUrl}>; rel="canonical"`,
-        `<${canonicalUrl}>; rel="alternate"; type="text/html"`,
         `<${site}/llms.txt>; rel="describedby"; type="text/plain"`,
+        `<${site}/sitemap.xml>; rel="sitemap"; type="application/xml"`,
       ]
-    : [
-        `<${canonicalUrl}>; rel="alternate"; type="text/html"`,
-        `<${site}/llms.txt>; rel="describedby"; type="text/plain"`,
-      ]
+    : opts?.directMd
+      ? [
+          `<${canonicalUrl}>; rel="canonical"`,
+          `<${canonicalUrl}>; rel="alternate"; type="text/html"`,
+          `<${site}/llms.txt>; rel="describedby"; type="text/plain"`,
+        ]
+      : [
+          `<${canonicalUrl}>; rel="canonical"; type="text/html"`,
+          `<${canonicalUrl}>; rel="alternate"; type="text/html"`,
+          `<${site}/llms.txt>; rel="describedby"; type="text/plain"`,
+        ]
   const headers: Record<string, string> = {
     'content-type': 'text/markdown; charset=utf-8',
     'content-language': pageLang(pathname),
     link: links.join(', '),
-    'cache-control': 'public, max-age=300',
+    'cache-control': opts?.isNotFound ? 'no-store' : 'public, max-age=300',
+  }
+  if (!opts?.isNotFound) {
+    headers['content-signal'] = CONTENT_SIGNAL
   }
   if (opts?.directMd) {
     headers['x-robots-tag'] = 'noindex, follow'
@@ -185,14 +211,37 @@ export function markdownHeaders(
 }
 
 // Marks an HTML page response as one of two representations and advertises
-// both the Markdown representation and llms.txt, so agents find them without
-// guessing.
-export function markHtmlPage(headers: Headers, site: string, pathname: string) {
+// canonical, hreflang, Markdown alternate, llms.txt and sitemap discovery links.
+export function markHtmlPage(
+  headers: Headers,
+  site: string,
+  pathname: string,
+  opts?: { isNotFound?: boolean },
+) {
   headers.delete('content-length')
   headers.set('content-language', pageLang(pathname))
   addVary(headers, 'Accept')
-  headers.append('link', `<${site + pathname}>; rel="alternate"; type="text/markdown"`)
-  headers.append('link', `<${site}/llms.txt>; rel="describedby"; type="text/plain"`)
+  if (opts?.isNotFound) {
+    headers.set('cache-control', 'no-store')
+    headers.set('x-robots-tag', 'noindex, follow')
+    headers.append('link', `<${site}/llms.txt>; rel="describedby"; type="text/plain"`)
+    headers.append('link', `<${site}/sitemap.xml>; rel="sitemap"; type="application/xml"`)
+    return
+  }
+  headers.set('content-signal', CONTENT_SIGNAL)
+  const links = [
+    `<${site + pathname}>; rel="canonical"`,
+    `<${site + pathname}>; rel="alternate"; type="text/markdown"`,
+  ]
+  const alt = alternateLocalePaths[pathname]
+  if (alt) {
+    links.push(`<${site + alt.path}>; rel="alternate"; hreflang="${alt.locale}"`)
+  }
+  links.push(
+    `<${site}/llms.txt>; rel="describedby"; type="text/plain"`,
+    `<${site}/sitemap.xml>; rel="sitemap"; type="application/xml"`,
+  )
+  headers.set('link', links.join(', '))
 }
 
 // Conventional English paths agents and people try by hand. Permanent

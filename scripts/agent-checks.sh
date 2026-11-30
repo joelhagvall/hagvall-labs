@@ -107,10 +107,17 @@ case "$body" in *"Canonical: "*) pass "security.txt has Canonical" ;; *) fail "s
 
 echo "== alternate representation and discovery links"
 lnk=$(header_of link "$BASE/")
+sig=$(header_of content-signal "$BASE/")
+case "$lnk" in *'rel="canonical"'*) pass "HTML Link header advertises canonical" ;; *) fail "HTML Link header missing canonical (got '$lnk')" ;; esac
 case "$lnk" in *'type="text/markdown"'*) pass "HTML Link header advertises markdown" ;; *) fail "HTML Link header missing markdown alternate (got '$lnk')" ;; esac
+case "$lnk" in *'hreflang="en"'*) pass "HTML Link header advertises hreflang alternate" ;; *) fail "HTML Link header missing hreflang alternate (got '$lnk')" ;; esac
 case "$lnk" in *llms.txt*'rel="describedby"'*) pass "HTML Link header advertises llms.txt" ;; *) fail "HTML Link header missing llms.txt describedby (got '$lnk')" ;; esac
+case "$lnk" in *sitemap.xml*'rel="sitemap"'*) pass "HTML Link header advertises sitemap" ;; *) fail "HTML Link header missing sitemap (got '$lnk')" ;; esac
+[ "$sig" = "search=yes, ai-input=yes, ai-train=yes" ] && pass "HTML Content-Signal header present" || fail "HTML Content-Signal missing or wrong ('$sig')"
 lnk=$(header_of link "$BASE/" -H 'Accept: text/markdown')
+md_sig=$(header_of content-signal "$BASE/" -H 'Accept: text/markdown')
 case "$lnk" in *'type="text/html"'*) pass "Markdown Link header advertises html" ;; *) fail "Markdown Link header missing html alternate (got '$lnk')" ;; esac
+[ "$md_sig" = "search=yes, ai-input=yes, ai-train=yes" ] && pass "Markdown Content-Signal header present" || fail "Markdown Content-Signal missing or wrong ('$md_sig')"
 html=$(curl -s "$BASE/maskera")
 case "$html" in *'type="text/markdown"'*) pass "HTML head has markdown alternate link" ;; *) fail "HTML head lacks markdown alternate link" ;; esac
 
@@ -142,12 +149,21 @@ case "$integritet" in *'"@type":"WebPage"'*'"dateModified"'*) pass "Privacy WebP
 echo "== static discovery files"
 ct=$(header_of content-type "$BASE/llms.txt")
 code=$(status_of "$BASE/llms.txt")
+llms_sig=$(header_of content-signal "$BASE/llms.txt")
+llms_tok=$(header_of x-markdown-tokens "$BASE/llms.txt")
 [ "$code" = 200 ] && pass "/llms.txt -> 200 ($ct)" || fail "/llms.txt -> $code"
+case "$ct" in *charset=utf-8*) pass "/llms.txt declares charset=utf-8" ;; *) fail "/llms.txt missing charset=utf-8 ('$ct')" ;; esac
+[ "$llms_sig" = "search=yes, ai-input=yes, ai-train=yes" ] && pass "/llms.txt Content-Signal header" || fail "/llms.txt Content-Signal missing ('$llms_sig')"
+[ -n "$llms_tok" ] && [ "$llms_tok" -gt 0 ] 2>/dev/null && pass "/llms.txt x-markdown-tokens: $llms_tok" || fail "/llms.txt x-markdown-tokens missing ('$llms_tok')"
 full_code=$(status_of "$BASE/llms-full.txt")
 full_robots=$(header_of x-robots-tag "$BASE/llms-full.txt")
+full_sig=$(header_of content-signal "$BASE/llms-full.txt")
+full_tok=$(header_of x-markdown-tokens "$BASE/llms-full.txt")
 full_body=$(curl -s "$BASE/llms-full.txt")
 [ "$full_code" = 200 ] && pass "/llms-full.txt -> 200 (${#full_body} chars)" || fail "/llms-full.txt -> $full_code"
 case "$full_robots" in *noindex*) pass "/llms-full.txt X-Robots-Tag: $full_robots" ;; *) fail "/llms-full.txt missing noindex (got '$full_robots')" ;; esac
+[ "$full_sig" = "search=yes, ai-input=yes, ai-train=yes" ] && pass "/llms-full.txt Content-Signal header" || fail "/llms-full.txt Content-Signal missing ('$full_sig')"
+[ -n "$full_tok" ] && [ "$full_tok" -gt 0 ] 2>/dev/null && pass "/llms-full.txt x-markdown-tokens: $full_tok" || fail "/llms-full.txt x-markdown-tokens missing ('$full_tok')"
 case "$full_body" in *'Swedish Pages'*'English Pages'*) pass "/llms-full.txt includes both Swedish and English pages" ;; *) fail "/llms-full.txt missing bilingual sections" ;; esac
 code=$(status_of "$BASE/sitemap.xml")
 [ "$code" = 200 ] && pass "/sitemap.xml -> 200" || fail "/sitemap.xml -> $code"

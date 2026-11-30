@@ -6,6 +6,7 @@
 // Worker locally in workerd for the audits.
 import {
   apexRedirectUrl,
+  CONTENT_SIGNAL,
   estimateMarkdownTokens,
   isBlockedAssetPath,
   markdownEndpointFile,
@@ -47,6 +48,7 @@ async function prerendered(
   const res = await env.ASSETS.fetch(new Request(new URL(`/_pages/${file}.${extension}`, url)))
   if (!res.ok) return null
   const canonicalPath = opts?.canonicalPath ?? url.pathname
+  const isNotFound = status === 404
   if (representation === 'markdown') {
     const text = await res.text()
     const tokens = estimateMarkdownTokens(text)
@@ -55,11 +57,12 @@ async function prerendered(
       headers: markdownHeaders(site, canonicalPath, {
         directMd: opts?.directMd,
         tokens,
+        isNotFound,
       }),
     })
   }
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8' })
-  markHtmlPage(headers, site, canonicalPath)
+  markHtmlPage(headers, site, canonicalPath, { isNotFound })
   return new Response(res.body, { status, headers })
 }
 
@@ -79,10 +82,27 @@ export default {
     if (!isBlockedAssetPath(url.pathname)) {
       const asset = await env.ASSETS.fetch(req)
       if (asset.status !== 404) {
-        if (url.pathname === '/llms-full.txt') {
+        if (url.pathname === '/llms.txt' || url.pathname === '/llms-full.txt') {
+          const text = await asset.text()
           const headers = new Headers(asset.headers)
-          headers.set('content-type', 'text/markdown; charset=utf-8')
-          headers.set('x-robots-tag', 'noindex, follow')
+          headers.delete('content-length')
+          headers.set(
+            'content-type',
+            url.pathname === '/llms-full.txt'
+              ? 'text/markdown; charset=utf-8'
+              : 'text/plain; charset=utf-8',
+          )
+          headers.set('content-signal', CONTENT_SIGNAL)
+          headers.set('x-markdown-tokens', String(estimateMarkdownTokens(text)))
+          if (url.pathname === '/llms-full.txt') {
+            headers.set('x-robots-tag', 'noindex, follow')
+          }
+          return finish(new Response(text, { status: asset.status, headers }), req.method)
+        }
+        if (url.pathname === '/.well-known/security.txt') {
+          const headers = new Headers(asset.headers)
+          headers.set('content-type', 'text/plain; charset=utf-8')
+          headers.set('content-signal', CONTENT_SIGNAL)
           return finish(new Response(asset.body, { status: asset.status, headers }), req.method)
         }
         return finish(asset, req.method)
