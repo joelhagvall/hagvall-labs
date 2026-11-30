@@ -5,12 +5,12 @@ import type { Lang } from '../seo'
 import {
   btnPrimary,
   btnSecondary,
-  container,
   heroBand,
   heroBodyOnCobalt,
   heroTitle,
   itemBody,
   itemTitle,
+  pageSection,
   sectionTitle,
   sheet,
 } from './ui'
@@ -63,8 +63,9 @@ export function ContactPage({ lang }: { lang: Lang }) {
           </div>
 
           {/* text-ink and on-white: the card sits on the cobalt band, so the
-              inherited text color and focus ring are white; uncolored text
-              (the copy button) and the rings must stay visible on white. */}
+              inherited text color and focus indicator are white; uncolored
+              text (the copy button) and focus indicators must stay visible
+              on white. */}
           <div className="on-white rounded-2xl bg-white p-6 text-ink sm:p-8">
             <p className="text-sm font-medium text-neutral-500">
               {t.emailLabel}
@@ -90,7 +91,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
           and the rule between them carry the order (decorative, the <ol>
           carries it for assistive tech and the Markdown rendering). */}
       <div className={sheet}>
-        <section className={container}>
+        <section className={pageSection}>
           <h2 className={sectionTitle}>{t.stepsTitle}</h2>
           {/* role="list": Safari drops list semantics under list-style: none. */}
           <ol role="list" className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
@@ -109,6 +110,18 @@ export function ContactPage({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className={pageSection}>
+          <h2 className={sectionTitle}>{t.faqTitle}</h2>
+          <dl className="mt-10 grid gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-10">
+            {t.faq.map((item) => (
+              <div key={item.question}>
+                <dt className={itemTitle}>{item.question}</dt>
+                <dd className={itemBody}>{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </div>
     </>

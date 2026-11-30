@@ -12,7 +12,6 @@ import {
   btnPrimaryOnCobalt,
   btnSecondary,
   btnSecondaryOnCobalt,
-  container,
   externalLinkProps,
   heroBand,
   heroBodyOnCobalt,
@@ -20,6 +19,7 @@ import {
   itemBody,
   itemTitle,
   linkInk,
+  pageSection,
   sectionTitle,
   sheet,
 } from './ui'
@@ -67,7 +67,7 @@ const PILL_COLOURS = 'text-(--pill) border-(--pill)/45 bg-(--pill)/10'
 const tokenClass = `rounded-sm border px-[5px] font-mono text-[0.92em] whitespace-nowrap ${PILL_COLOURS}`
 
 // The same hue in the source text: a 16% fill plus a 2px underline drawn
-// with an inset shadow, which adds no width.
+// with an inset box-shadow, which adds no width.
 const highlightClass =
   'rounded-xs bg-(--pill)/16 pill-underline'
 
@@ -340,7 +340,7 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
       <div className={sheet}>
         {/* The three products, plain text with one link out to the plan
             comparison: prices and quotas live on maskera.dev only. */}
-        <section className={container}>
+        <section className={pageSection}>
           <h2 className={sectionTitle}>{t.productsTitle}</h2>
           <ul className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {t.products.map((item) => (
@@ -365,7 +365,7 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
         {/* Where it fits, drawn as the flow it is: text with personal data
             goes in, Maskera sits in the stream, masked text fans out to
             the three kinds of destination. */}
-        <section className={container}>
+        <section className={pageSection}>
           <h2 className={sectionTitle}>{t.fitTitle}</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-[minmax(0,16rem)_auto_minmax(0,1fr)] md:items-center md:gap-8">
             <div className="rounded-xl border border-neutral-200 p-5">
@@ -417,7 +417,7 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
         {/* The detected types, grouped by the layer that finds them, each in
             its preview hue. Real text, not an image: this is the page's most
             quotable fact for search and AI answers. */}
-        <section className={container}>
+        <section className={pageSection}>
           <h2 className={sectionTitle}>{t.detectTitle}</h2>
           <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-neutral-600">
             {t.detectBody}
@@ -445,7 +445,7 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className={container}>
+        <section className={pageSection}>
           <h2 className={sectionTitle}>{t.builtTitle}</h2>
           <ul className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {t.principles.map((item, i) => {
@@ -492,7 +492,7 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
         </section>
 
         <section>
-          <div className={`${container} text-center`}>
+          <div className={`${pageSection} text-center`}>
             <h2 className={sectionTitle}>{t.bottomTitle}</h2>
             <p className="mx-auto mt-4 max-w-xl text-pretty leading-relaxed text-neutral-600">
               {t.bottomBodyBefore}

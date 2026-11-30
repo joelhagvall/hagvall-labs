@@ -10,7 +10,6 @@ import {
   btnPrimaryOnCobalt,
   btnSecondary,
   btnSecondaryOnCobalt,
-  container,
   externalLinkProps,
   heroBand,
   heroBodyOnCobalt,
@@ -20,6 +19,7 @@ import {
   kickerOnCobalt,
   linkCobalt,
   linkInk,
+  pageSection,
   sectionTitle,
   sheet,
 } from './ui'
@@ -126,7 +126,7 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       <div className={sheet}>
         <section
-          className={`${container} grid gap-10 md:grid-cols-2 md:items-start md:gap-16`}
+          className={`${pageSection} grid gap-10 md:grid-cols-2 md:items-start md:gap-16`}
         >
           <div>
             <h2 className={sectionTitle}>{t.buildsTitle}</h2>
@@ -155,7 +155,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="services" className={`${container} scroll-mt-20`}>
+        <section id="services" className={`${pageSection} scroll-mt-20`}>
           <h2 className={sectionTitle}>{t.pilotTitle}</h2>
           <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-neutral-600">
             {t.pilotIntro}
@@ -178,7 +178,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </ol>
         </section>
 
-        <section className={container}>
+        <section className={pageSection}>
           <h2 className={sectionTitle}>{t.aboutTitle}</h2>
           <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
             <img

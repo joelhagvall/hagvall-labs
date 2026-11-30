@@ -406,6 +406,50 @@ function renderBlocks(nodes: Node[], ctx: Ctx): string[] {
         if (inner) blocks.push(inner.split('\n').map((l) => `> ${l}`).join('\n'))
         break
       }
+      case 'figure': {
+        // Lightbox figures wrap their primary <img> inside a trigger <button>.
+        // Keep button text stripped, while preserving non-hidden images with
+        // descriptive alt text and their visible figcaption.
+        const collectFigureImages = (list: Node[]): string[] => {
+          const imgs: string[] = []
+          for (const child of list) {
+            if (child.type !== 'element') continue
+            if (
+              child.attrs['aria-hidden']?.trim().toLowerCase() === 'true' ||
+              'hidden' in child.attrs
+            ) {
+              continue
+            }
+            if (child.tag === 'img') {
+              const alt = child.attrs.alt?.trim()
+              if (alt && child.attrs.src) {
+                imgs.push(`![${alt}](${absolute(child.attrs.src, ctx)})`)
+              }
+              continue
+            }
+            if (child.tag === 'button') {
+              imgs.push(...collectFigureImages(child.children))
+              continue
+            }
+            if (SKIP_TAGS.has(child.tag) || child.tag === 'figcaption') continue
+            imgs.push(...collectFigureImages(child.children))
+          }
+          return imgs
+        }
+        const seen = new Set<string>()
+        for (const imgMd of collectFigureImages(node.children)) {
+          if (!seen.has(imgMd)) {
+            seen.add(imgMd)
+            blocks.push(imgMd)
+          }
+        }
+        for (const child of node.children) {
+          if (child.type === 'element' && child.tag === 'figcaption' && !isSkipped(child)) {
+            blocks.push(...renderBlocks(child.children, ctx))
+          }
+        }
+        break
+      }
       case 'hr':
         blocks.push('---')
         break
@@ -467,7 +511,7 @@ export function htmlToMarkdown(html: string, baseUrl: string): PageMarkdown {
   const tail = [
     '---',
     ...footerBlocks,
-    `Sitemap: ${origin}/sitemap.xml · About this site for agents: ${origin}/llms.txt`,
+    `Sitemap: ${origin}/sitemap.xml · About this site for agents: ${origin}/llms.txt · Full site Markdown: ${origin}/llms-full.txt`,
   ]
 
   const markdown = [front.join('\n'), ...body, tail.join('\n\n')].join('\n\n') + '\n'

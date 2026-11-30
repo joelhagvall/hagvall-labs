@@ -4,7 +4,7 @@
 // page-specific pieces (MaskPreview, the icons) stay duplicated per page.
 
 // Transitions list properties explicitly (never transition-all). Buttons
-// change color and shadow only, they never move on hover or press.
+// change color and elevation only, they never move on hover or press.
 export const btnPrimary =
   'group inline-flex items-center gap-2 rounded-full bg-cobalt px-6 py-3 text-sm font-medium text-white shadow-flat-sm transition-[background-color,box-shadow] duration-200 hover:bg-cobalt-deep hover:shadow-flat-md motion-reduce:transition-none'
 
@@ -16,8 +16,8 @@ export const btnSmall =
   'rounded-full bg-cobalt px-4 py-1.5 text-white transition-[background-color,color] duration-200 hover:bg-cobalt-deep motion-reduce:transition-none'
 
 /* The on-cobalt counterparts, for the hero bands: a white pill whose hover
-   swaps to the tint with deep text (the pair keeps AA), and a white outline
-   that fills in faintly. The small one is the header's contact pill. */
+   swaps to the tint with deep text (the pair keeps AA), and a white bordered
+   button that fills in faintly. The small one is the header's contact pill. */
 export const btnPrimaryOnCobalt =
   'group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-cobalt shadow-flat-sm transition-[background-color,color,box-shadow] duration-200 hover:bg-cobalt-tint hover:text-cobalt-deep hover:shadow-flat-md motion-reduce:transition-none'
 
@@ -43,9 +43,9 @@ export const linkInk =
 export const linkCobalt =
   'text-cobalt underline underline-offset-4 transition-colors hover:text-cobalt-deep'
 
-// The standard section container. Sections are separated by space alone,
+// Standard section wrapper. Sections are separated by space alone,
 // never by rules: a divider has to carry information to earn its place.
-export const container = 'mx-auto w-full max-w-5xl px-6 py-14 sm:py-20'
+export const pageSection = 'mx-auto w-full max-w-5xl px-6 py-14 sm:py-20'
 
 /* Type scale, roughly a fourth (16 / 20 / 36 / 48 / 60): sentence and
    section headings are set tight and large so the system font carries the

@@ -1,6 +1,10 @@
-/* source(".") limits class detection to src/: the docs mention utilities
-   (blur-3xl, ...) that must not end up in the inlined stylesheet. */
+/* source(".") limits class detection to src/, and @source not excludes copy
+   JSON, metadata and this stylesheet so prose and comments never emit unused
+   utility classes or @property chains into the inlined CSS. */
 @import "tailwindcss" source(".");
+@source not "./i18n";
+@source not "./seo.ts";
+@source not "./styles.css";
 
 @theme {
   --color-cobalt: #1748d4;

@@ -1,18 +1,20 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { PrivacyPage } from '../../components/PrivacyPage'
-import { pageHead } from '../../seo'
+import { pageHead, privacyJsonLd } from '../../seo'
+import { copy } from '../../i18n'
+
+const t = copy.en.meta.privacy
 
 export const Route = createFileRoute('/en/privacy')({
   head: () =>
     pageHead({
       lang: 'en',
       page: 'privacy',
-      title: 'Privacy and Personal Data | Hägvall Labs',
-      description:
-        'Learn how Hägvall Labs handles visitor analytics, hosting, contact details, retention periods and your data protection rights.',
-      ogTitle: 'Privacy and Personal Data | Hägvall Labs',
-      ogDescription:
-        'Clear information about visitor analytics, hosting, retention periods and your rights.',
+      title: t.title,
+      description: t.description,
+      ogTitle: t.ogTitle,
+      ogDescription: t.ogDescription,
+      jsonLd: privacyJsonLd(t.schemaName, 'en'),
     }),
   component: () => <PrivacyPage lang="en" />,
 })

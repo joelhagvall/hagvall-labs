@@ -123,23 +123,76 @@ export function notAcceptable(accept: string): Response {
   })
 }
 
-// Headers for the Markdown representation of a page.
-export function markdownHeaders(site: string, pathname: string): Record<string, string> {
-  return {
+export function pageLang(pathname: string): 'sv' | 'en' {
+  return pathname === '/en' || pathname.startsWith('/en/') || pathname === '/en.md'
+    ? 'en'
+    : 'sv'
+}
+
+export function estimateMarkdownTokens(markdown: string): number {
+  const bytes = new TextEncoder().encode(markdown).byteLength
+  return Math.max(1, Math.ceil(bytes / 4))
+}
+
+const directMarkdownPath = /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)\.md$/
+
+/** Maps a direct .md page URL (llmstxt.org convention) to its prerendered
+    _pages file and canonical HTML pathname, or null when not a valid page .md
+    path. Never matches _pages, dotfiles or traversal segments. */
+export function markdownEndpointFile(
+  pathname: string,
+): { file: string; canonicalPath: string } | null {
+  if (!directMarkdownPath.test(pathname)) return null
+  const stem = pathname.slice(1, -3)
+  if (stem === 'index') return { file: 'index', canonicalPath: '/' }
+  if (stem === 'en' || stem === 'en/index') return { file: 'en', canonicalPath: '/en' }
+  return { file: stem, canonicalPath: `/${stem}` }
+}
+
+// Headers for the Markdown representation of a page (either via Accept
+// content negotiation or via a direct .md endpoint).
+export function markdownHeaders(
+  site: string,
+  pathname: string,
+  opts?: { directMd?: boolean; tokens?: number },
+): Record<string, string> {
+  const canonicalUrl = site + pathname
+  const links = opts?.directMd
+    ? [
+        `<${canonicalUrl}>; rel="canonical"`,
+        `<${canonicalUrl}>; rel="alternate"; type="text/html"`,
+        `<${site}/llms.txt>; rel="describedby"; type="text/plain"`,
+      ]
+    : [
+        `<${canonicalUrl}>; rel="alternate"; type="text/html"`,
+        `<${site}/llms.txt>; rel="describedby"; type="text/plain"`,
+      ]
+  const headers: Record<string, string> = {
     'content-type': 'text/markdown; charset=utf-8',
-    vary: 'Accept',
-    // Advertise the HTML representation of the same URL (RFC 8288).
-    link: `<${site + pathname}>; rel="alternate"; type="text/html"`,
+    'content-language': pageLang(pathname),
+    link: links.join(', '),
     'cache-control': 'public, max-age=300',
   }
+  if (opts?.directMd) {
+    headers['x-robots-tag'] = 'noindex, follow'
+  } else {
+    headers.vary = 'Accept'
+  }
+  if (opts?.tokens !== undefined) {
+    headers['x-markdown-tokens'] = String(opts.tokens)
+  }
+  return headers
 }
 
 // Marks an HTML page response as one of two representations and advertises
-// the Markdown one, so agents find the negotiation without guessing.
+// both the Markdown representation and llms.txt, so agents find them without
+// guessing.
 export function markHtmlPage(headers: Headers, site: string, pathname: string) {
   headers.delete('content-length')
+  headers.set('content-language', pageLang(pathname))
   addVary(headers, 'Accept')
   headers.append('link', `<${site + pathname}>; rel="alternate"; type="text/markdown"`)
+  headers.append('link', `<${site}/llms.txt>; rel="describedby"; type="text/plain"`)
 }
 
 // Conventional English paths agents and people try by hand. Permanent
@@ -152,6 +205,7 @@ const aliases: Record<string, string> = {
   '/contact': '/en/contact',
   '/privacy': '/en/privacy',
   '/security.txt': '/.well-known/security.txt',
+  '/.well-known/llms.txt': '/llms.txt',
 }
 
 function isSafeRelativeLocation(location: string): boolean {

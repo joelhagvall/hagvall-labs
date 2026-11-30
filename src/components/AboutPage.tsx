@@ -1,6 +1,6 @@
 import { copy as translations } from '../i18n'
 import { Link } from '@tanstack/react-router'
-import { pagePaths } from '../seo'
+import { automatePostUrl, pagePaths } from '../seo'
 import type { Lang } from '../seo'
 import {
   btnArrow,
@@ -16,8 +16,6 @@ import {
   sectionTitleSm,
   sheet,
 } from './ui'
-
-const automatePostUrl = 'https://joelhagvall.com/blog/automate-everything'
 
 const copy = { sv: translations.sv.about, en: translations.en.about }
 

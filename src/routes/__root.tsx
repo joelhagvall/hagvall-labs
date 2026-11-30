@@ -32,8 +32,10 @@ import {
   sheet,
 } from '../components/ui'
 import {
+  companyKnowsAbout,
   contactEmail,
   founderLinks,
+  founderSameAs,
   pageFromPath,
   pagePaths,
   site,
@@ -251,16 +253,42 @@ export const Route = createRootRoute({
           name: 'Hägvall Labs',
           legalName: 'Hägvall Labs AB',
           alternateName: 'Hägvall Labs AB',
+          iso6523Code: '0007:5595980110',
           identifier: {
             '@type': 'PropertyValue',
             propertyID: 'Swedish organisation number',
             value: '559598-0110',
           },
           url: site + '/',
-          logo: site + '/brand/hagvall-labs-symbol.svg',
-          description:
-            translations.en.meta.organization,
+          logo: {
+            '@type': 'ImageObject',
+            url: site + '/brand/hagvall-labs-symbol.svg',
+            contentUrl: site + '/brand/hagvall-labs-symbol.svg',
+            width: 512,
+            height: 512,
+          },
+          image: site + '/brand/og-image-en.png',
+          description: translations.en.meta.organization,
           email: contactEmail,
+          numberOfEmployees: {
+            '@type': 'QuantitativeValue',
+            value: 1,
+          },
+          knowsLanguage: ['sv', 'en'],
+          knowsAbout: [...companyKnowsAbout],
+          areaServed: {
+            '@type': 'Country',
+            name: 'Sweden',
+          },
+          brand: {
+            '@type': 'Brand',
+            '@id': 'https://maskera.dev/#brand',
+            name: 'Maskera',
+            url: 'https://maskera.dev',
+          },
+          owns: {
+            '@id': 'https://maskera.dev/#app',
+          },
           contactPoint: {
             '@type': 'ContactPoint',
             contactType: 'sales',
@@ -273,7 +301,7 @@ export const Route = createRootRoute({
             '@id': site + '/#founder',
             name: 'Joel Hägvall',
             url: founderLinks.site,
-            sameAs: [founderLinks.linkedin, founderLinks.github],
+            sameAs: [...founderSameAs],
           },
           address: {
             '@type': 'PostalAddress',
@@ -377,7 +405,7 @@ function ProductsMenu({ lang, tone }: { lang: Lang; tone: HeaderTone }) {
       </button>
       {open && (
         /* text-ink and on-white: over the band the panel inherits the
-           header's white nav color and focus ring; the sm-only links have
+           header's white nav color and focus indicator; the sm-only links have
            no color of their own. */
         <div className="on-white animate-menu absolute right-0 top-full z-20 mt-3 w-64 rounded-xl border border-neutral-200 bg-white p-2 text-ink shadow-flat-lg">
           <Link
@@ -621,10 +649,11 @@ function NotFound() {
     <>
       <section className={heroBand}>
         <div className="mx-auto w-full max-w-5xl px-6 pb-24 pt-28">
-          {/* No route head matches a 404, so its title and description are
-              rendered here; React hoists them into <head>. */}
+          {/* No route head matches a 404, so its title, description and robots
+              directive are rendered here; React hoists them into <head>. */}
           <title>{t.metaTitle}</title>
           <meta name="description" content={t.metaDescription} />
+          <meta name="robots" content="noindex, follow" />
           <p className={`mb-4 ${kickerOnCobalt}`}>404</p>
           <h1 className={`${heroTitle} sm:text-5xl`}>{t.title}</h1>
           <Link to={pagePaths.home[lang]} className={`mt-10 ${btnPrimaryOnCobalt}`}>

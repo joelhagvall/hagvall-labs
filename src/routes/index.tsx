@@ -14,7 +14,7 @@ export const Route = createFileRoute('/')({
       description: t.description,
       ogTitle: t.ogTitle,
       ogDescription: t.ogDescription,
-      jsonLd: homeJsonLd(),
+      jsonLd: homeJsonLd('sv'),
     }),
   component: () => <HomePage lang="sv" />,
 })

@@ -62,6 +62,25 @@
         "title": "You Choose the Next Step",
         "body": "If the study shows a practical way forward, you receive a separate quote for a pilot. Or you can stop there and keep the assessment."
       }
+    ],
+    "faqTitle": "Common Questions",
+    "faq": [
+      {
+        "question": "Can you connect a system that has no API?",
+        "answer": "Yes. When no open API exists, I analyze the web interface, network traffic or available exports within your agreed access and build a custom adapter, API or MCP connector."
+      },
+      {
+        "question": "How do access, security and GDPR work?",
+        "answer": "You and I agree on permissions, data handling and approval steps before anything is built. If text needs to reach AI without exposing names or personal ID numbers, I can place Maskera locally in front of the calls."
+      },
+      {
+        "question": "What do you get from a technical feasibility study?",
+        "answer": "You get a concrete assessment of access, technical feasibility, risks and expected maintenance needs. If the study shows a practical path forward you get a separate quote for a pilot, or you can stop after the study."
+      },
+      {
+        "question": "What happens if a system changes its interface later?",
+        "answer": "Integrations ship with logs, validation and checks that catch interface changes early. I document all dependencies so someone else can take over, or you can agree on ongoing maintenance with me."
+      }
     ]
   },
   "navigation": {
@@ -208,12 +227,44 @@
       "schemaName": "About Hägvall Labs"
     },
     "projects": {
-      "title": "Selected Projects | Hägvall Labs",
+      "title": "Selected Integration & MCP Projects | Hägvall Labs",
       "description": "Personal builds showing custom APIs, MCP connectors and reverse engineering across legacy web portals, authority feeds and local systems.",
       "ogTitle": "Selected Projects",
       "ogDescription": "Examples of how I build APIs, MCP connectors and integrations where off-the-shelf options are missing.",
       "schemaName": "Selected Projects, Hägvall Labs"
     },
+    "privacy": {
+      "title": "Privacy and Personal Data | Hägvall Labs",
+      "description": "Learn how Hägvall Labs handles visitor analytics, hosting, contact details, retention periods and your data protection rights.",
+      "ogTitle": "Privacy and Personal Data | Hägvall Labs",
+      "ogDescription": "Clear information about visitor analytics, hosting, retention periods and your rights.",
+      "schemaName": "Privacy and Personal Data, Hägvall Labs"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "maskera": "Maskera",
+      "projects": "Projects",
+      "about": "About",
+      "contact": "Contact",
+      "privacy": "Privacy"
+    },
+    "services": [
+      {
+        "name": "Custom Integrations and Reverse Engineering",
+        "serviceType": "System integration",
+        "description": "Custom adapters, APIs and MCP tools for legacy business systems and closed web portals that lack an off-the-shelf API."
+      },
+      {
+        "name": "Technical Feasibility Study",
+        "serviceType": "Technical feasibility study",
+        "description": "Paid technical assessment of access, feasibility, risks and maintenance needs following a free initial call."
+      },
+      {
+        "name": "Automation Pilot and Maintenance",
+        "serviceType": "Process automation",
+        "description": "Focused pilot with measurable goals, explicit rules, human approval steps, logging, handover documentation and agreed operations."
+      }
+    ],
     "socialTagline": "Automation for legacy and closed systems",
     "socialAlt": "Hägvall Labs: automation for legacy and closed systems",
     "organization": "Hägvall Labs builds automation for legacy and closed business systems through custom integrations, reverse engineering and AI. Projects begin with a technical feasibility study."

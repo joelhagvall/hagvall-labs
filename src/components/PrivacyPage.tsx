@@ -1,4 +1,4 @@
-import { contactEmail } from '../seo'
+import { contactEmail, privacyUpdatedIso } from '../seo'
 import type { Lang } from '../seo'
 import {
   externalLinkProps,
@@ -11,7 +11,7 @@ import {
   sheet,
 } from './ui'
 
-const updatedAt = new Date('2026-10-22T12:00:00Z')
+const updatedAt = new Date(`${privacyUpdatedIso}T12:00:00Z`)
 
 const copy = {
   sv: {
@@ -172,7 +172,7 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
           <p className={heroBodyOnCobalt}>{t.intro}</p>
           <p className="mt-6 text-sm text-white/75">
             {t.updatedLabel}:{' '}
-            <time dateTime="2026-10-22">{updated}</time>
+            <time dateTime={privacyUpdatedIso}>{updated}</time>
           </p>
         </div>
       </section>

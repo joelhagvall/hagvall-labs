@@ -9,7 +9,7 @@ import {
 } from '@ui-sdk/react/dialog'
 import { Link } from '@tanstack/react-router'
 import { copy as translations } from '../i18n'
-import { pagePaths } from '../seo'
+import { pagePaths, selectedProjects } from '../seo'
 import type { Lang } from '../seo'
 import {
   btnArrow,
@@ -25,84 +25,6 @@ import {
 } from './ui'
 
 const portfolioUrl = 'https://joelhagvall.com/projects'
-
-type ProjectKey = keyof typeof translations.sv.projects.items
-
-type ProjectImage = {
-  src: Record<Lang, string>
-  width: number
-  height: number
-}
-
-type ProjectItem = {
-  key: ProjectKey
-  url?: string
-  properName?: boolean
-  image: ProjectImage
-}
-
-// Personal builds demonstrating custom APIs, MCP connectors and simpler
-// workflows. These are Joel's own projects, not client case studies.
-const projects: readonly ProjectItem[] = [
-  {
-    key: 'webForms',
-    image: {
-      src: {
-        sv: '/projects/eneo-tvatt.webp',
-        en: '/projects/eneo-tvatt.webp',
-      },
-      width: 1440,
-      height: 977,
-    },
-  },
-  {
-    key: 'tillsynRadar',
-    properName: true,
-    image: {
-      src: {
-        sv: '/projects/tillsyn-radar-sv.webp',
-        en: '/projects/tillsyn-radar-en.webp',
-      },
-      width: 1440,
-      height: 888,
-    },
-  },
-  {
-    key: 'regulatedMcp',
-    image: {
-      src: {
-        sv: '/projects/eneo-mcp.webp',
-        en: '/projects/eneo-mcp.webp',
-      },
-      width: 1440,
-      height: 900,
-    },
-  },
-  {
-    key: 'localInbox',
-    image: {
-      src: {
-        sv: '/projects/local-inbox.webp',
-        en: '/projects/local-inbox.webp',
-      },
-      width: 1120,
-      height: 560,
-    },
-  },
-  {
-    key: 'jarvisPanel',
-    url: 'https://github.com/joelhagvall/jarvis-panel',
-    properName: true,
-    image: {
-      src: {
-        sv: '/projects/jarvis-panel.webp',
-        en: '/projects/jarvis-panel.webp',
-      },
-      width: 1024,
-      height: 600,
-    },
-  },
-]
 
 const copy = { sv: translations.sv.projects, en: translations.en.projects }
 
@@ -122,7 +44,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
         <div className="mx-auto w-full max-w-3xl px-6 py-20">
           {/* role="list": Safari drops list semantics under list-style: none. */}
           <ul role="list" className="space-y-16">
-            {projects.map((project) => {
+            {selectedProjects.map((project) => {
               const item = t.items[project.key]
               const caption = 'imageCaption' in item ? item.imageCaption : undefined
               return (

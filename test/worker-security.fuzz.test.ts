@@ -577,5 +577,31 @@ describe('hagvall-labs adversarial Worker, HTTP, and HTML-to-Markdown security f
     expect(fallback404.status).toBe(404)
     expect(fallback404.headers.get('vary')).toBe('Accept')
     assertAllSecurityHeaders(fallback404, 'fallback 404')
+
+    // Regression 8: direct .md URLs serve Markdown with noindex + canonical Link + tokens, while blocking _pages/*.md escapes
+    const { env: mdEnv } = createAdversarialAssetsEnv()
+    const directRes = await worker.fetch(new Request(`${SITE}/maskera.md`), mdEnv)
+    expect(directRes.status).toBe(200)
+    expect(directRes.headers.get('content-type')).toContain('text/markdown')
+    expect(directRes.headers.get('content-language')).toBe('sv')
+    expect(directRes.headers.get('x-robots-tag')).toBe('noindex, follow')
+    expect(directRes.headers.get('link')).toContain(`rel="canonical"`)
+    expect(Number(directRes.headers.get('x-markdown-tokens'))).toBeGreaterThan(0)
+    assertAllSecurityHeaders(directRes, '/maskera.md')
+
+    for (const hostileMd of ['/_pages/index.md', '/_pages/maskera.md', '/%5fpages/index.md', '/foo/../_pages/index.md', '/no-such-page.md']) {
+      const badMd = await worker.fetch(new Request(new URL(`${SITE}${hostileMd}`).href), mdEnv)
+      expect(badMd.status, `${hostileMd} must not return 200`).toBe(404)
+      assertAllSecurityHeaders(badMd, hostileMd)
+    }
+
+    // Regression 9: <figure> lightbox trigger preserves non-hidden <img> alt/src while keeping <button> text stripped
+    const mdFig = htmlToMarkdown(
+      '<main><figure><button aria-label="Zoom">ZOOM_BTN_TEXT<img src="/projects/eneo-tvatt.webp" alt="Eneo screenshot"/></button><figcaption>Caption text</figcaption></figure></main>',
+      SITE,
+    )
+    expect(mdFig.markdown).toContain('![Eneo screenshot](https://hagvall-labs.com/projects/eneo-tvatt.webp)')
+    expect(mdFig.markdown).toContain('Caption text')
+    expect(mdFig.markdown).not.toContain('ZOOM_BTN_TEXT')
   })
 })

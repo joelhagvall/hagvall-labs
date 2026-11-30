@@ -62,6 +62,25 @@
         "title": "Ni väljer nästa steg",
         "body": "Om förstudien visar en rimlig väg framåt får ni en separat offert för en pilot. Ni kan också stanna vid bedömningen."
       }
+    ],
+    "faqTitle": "Vanliga frågor",
+    "faq": [
+      {
+        "question": "Kan du koppla ihop ett system som saknar API?",
+        "answer": "Ja. När ett öppet API saknas analyserar jag webbgränssnittet, nätverkstrafiken eller tillgängliga exporter inom er avtalade åtkomst och bygger en egen adapter, ett API eller en MCP-koppling."
+      },
+      {
+        "question": "Hur fungerar åtkomst, säkerhet och GDPR?",
+        "answer": "Jag kommer överens med er om behörigheter, datahantering och godkännanden innan något byggs. Behöver ni skicka text mot AI utan att exponera namn eller personnummer kan jag lägga Maskera lokalt framför anropen."
+      },
+      {
+        "question": "Vad får ni ut av en teknisk förstudie?",
+        "answer": "Ni får en konkret bedömning av åtkomst, teknisk genomförbarhet, risker och förväntat underhållsbehov. Visar förstudien en rimlig väg framåt får ni en separat offert för en pilot, annars stannar ni vid bedömningen."
+      },
+      {
+        "question": "Vad händer om systemet ändrar sitt gränssnitt senare?",
+        "answer": "Integrationer byggs med loggar, validering och kontroller som fångar ändrade gränssnitt tidigt. Jag dokumenterar alla beroenden så att någon annan kan ta över, eller så avtalar ni löpande förvaltning med mig."
+      }
     ]
   },
   "navigation": {
@@ -208,12 +227,44 @@
       "schemaName": "Om Hägvall Labs"
     },
     "projects": {
-      "title": "Utvalda projekt | Hägvall Labs",
+      "title": "Utvalda projekt: API, MCP och integration | Hägvall Labs",
       "description": "Egna byggen med API:er, MCP-kopplingar och reverse engineering mot äldre webbportaler, myndighetskällor och lokala system.",
       "ogTitle": "Utvalda projekt",
       "ogDescription": "Exempel på hur jag bygger API:er, MCP-kopplingar och integrationer där färdiga lösningar saknas.",
       "schemaName": "Utvalda projekt, Hägvall Labs"
     },
+    "privacy": {
+      "title": "Integritet och personuppgifter | Hägvall Labs",
+      "description": "Läs hur Hägvall Labs hanterar besöksstatistik, drift och säkerhet, kontaktuppgifter, lagringstider och dina rättigheter enligt GDPR.",
+      "ogTitle": "Integritet och personuppgifter | Hägvall Labs",
+      "ogDescription": "Tydlig information om besöksstatistik, drift, lagringstider och dina rättigheter.",
+      "schemaName": "Integritet och personuppgifter, Hägvall Labs"
+    },
+    "breadcrumbs": {
+      "home": "Startsida",
+      "maskera": "Maskera",
+      "projects": "Projekt",
+      "about": "Om",
+      "contact": "Kontakt",
+      "privacy": "Integritet"
+    },
+    "services": [
+      {
+        "name": "Egna integrationer och reverse engineering",
+        "serviceType": "Systemintegration",
+        "description": "Kopplingar, egna adaptrar, API:er och MCP-verktyg för äldre verksamhetssystem och slutna webbportaler som saknar färdigt API."
+      },
+      {
+        "name": "Teknisk förstudie",
+        "serviceType": "Teknisk förstudie",
+        "description": "Betald teknisk kartläggning av åtkomst, genomförbarhet, risker och underhållsbehov efter ett kostnadsfritt första samtal."
+      },
+      {
+        "name": "Pilot och förvaltning av automation",
+        "serviceType": "Processautomation",
+        "description": "Avgränsad pilot med mätbara mål, tydliga regler, mänsklig kontroll, loggar, dokumentation och avtalad drift."
+      }
+    ],
     "socialTagline": "Automation av äldre och slutna system",
     "socialAlt": "Hägvall Labs: automation av äldre och slutna system",
     "organization": "Hägvall Labs bygger automation för äldre och slutna verksamhetssystem med egna integrationer, reverse engineering och AI. Uppdrag börjar med en teknisk förstudie."

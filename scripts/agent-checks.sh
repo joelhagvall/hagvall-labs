@@ -1,9 +1,9 @@
 #!/bin/bash
-# Agent-readiness gate for the production server (worker/index.ts):
-# Markdown content negotiation per acceptmarkdown.com (Accept: text/markdown
-# gets text/markdown with Vary: Accept, q=0 is honored, unsatisfiable Accept
-# gets 406), real 404s with a recoverable body, the English trust-anchor
-# aliases, and the contactPoint in the Organization JSON-LD.
+# Agent-readiness & SEO gate for the production server (worker/index.ts):
+# Markdown content negotiation per acceptmarkdown.com, direct .md URLs and
+# /llms-full.txt per llmstxt.org, real 404s with noindex and a recoverable
+# body, trust-anchor aliases, Content-Language, RFC 8288 Link headers, lean
+# inlined CSS, and connected Schema.org JSON-LD across all 12 routes.
 # Usage: bun run build && bun run serve:prod &  then  bash scripts/agent-checks.sh
 set -u
 BASE="${BASE:-http://localhost:4173}"
@@ -20,20 +20,40 @@ header_of() {
   curl -s -D - -o /dev/null "$@" | tr -d '\r' | awk -v n="$name" 'tolower($1)==tolower(n)":" {sub(/^[^:]*: */, ""); print}'
 }
 
-for path in / /en /maskera /projekt /kontakt /integritet /om /en/projects /en/privacy /en/about; do
+for path in / /en /maskera /en/maskera /projekt /en/projects /kontakt /en/contact /integritet /en/privacy /om /en/about; do
   echo "== $path"
+  expected_lang="sv"
+  case "$path" in /en|/en/*) expected_lang="en" ;; esac
+
   ct=$(header_of content-type "$BASE$path" -H 'Accept: text/markdown')
   vary=$(header_of vary "$BASE$path" -H 'Accept: text/markdown')
+  clang=$(header_of content-language "$BASE$path" -H 'Accept: text/markdown')
+  tokens=$(header_of x-markdown-tokens "$BASE$path" -H 'Accept: text/markdown')
   body=$(curl -s -H 'Accept: text/markdown' "$BASE$path")
   case "$ct" in text/markdown*) pass "Accept: text/markdown -> $ct" ;; *) fail "Accept: text/markdown -> '$ct'" ;; esac
   case "$vary" in *Accept*) pass "Vary: $vary" ;; *) fail "Vary missing Accept (got '$vary')" ;; esac
+  [ "$clang" = "$expected_lang" ] && pass "Markdown Content-Language: $clang" || fail "Markdown Content-Language '$clang' (want $expected_lang)"
+  [ -n "$tokens" ] && [ "$tokens" -gt 0 ] 2>/dev/null && pass "x-markdown-tokens: $tokens" || fail "x-markdown-tokens missing or invalid ('$tokens')"
   case "$body" in *'# '*) pass "markdown body has a heading" ;; *) fail "markdown body has no heading" ;; esac
   [ "${#body}" -ge 500 ] && pass "markdown body ${#body} chars" || fail "markdown body only ${#body} chars"
 
   ct=$(header_of content-type "$BASE$path" -H 'Accept: text/html')
   vary=$(header_of vary "$BASE$path" -H 'Accept: text/html')
+  clang=$(header_of content-language "$BASE$path" -H 'Accept: text/html')
   case "$ct" in text/html*) pass "Accept: text/html -> $ct" ;; *) fail "Accept: text/html -> '$ct'" ;; esac
   case "$vary" in *Accept*) pass "HTML Vary: $vary" ;; *) fail "HTML Vary missing Accept (got '$vary')" ;; esac
+  [ "$clang" = "$expected_lang" ] && pass "HTML Content-Language: $clang" || fail "HTML Content-Language '$clang' (want $expected_lang)"
+
+  md_path="${path}.md"
+  [ "$path" = "/" ] && md_path="/index.md"
+  md_code=$(status_of "$BASE$md_path")
+  md_ct=$(header_of content-type "$BASE$md_path")
+  md_robots=$(header_of x-robots-tag "$BASE$md_path")
+  md_link=$(header_of link "$BASE$md_path")
+  [ "$md_code" = 200 ] && pass "$md_path -> 200" || fail "$md_path -> $md_code"
+  case "$md_ct" in text/markdown*) pass "$md_path content-type $md_ct" ;; *) fail "$md_path content-type '$md_ct'" ;; esac
+  case "$md_robots" in *noindex*) pass "$md_path X-Robots-Tag: $md_robots" ;; *) fail "$md_path missing noindex (got '$md_robots')" ;; esac
+  case "$md_link" in *'rel="canonical"'*) pass "$md_path Link rel=canonical" ;; *) fail "$md_path missing canonical Link (got '$md_link')" ;; esac
 done
 
 echo "== Accept edge cases on /"
@@ -62,10 +82,11 @@ for path in /this-path-does-not-exist /en/this-path-does-not-exist; do
   case "$body" in *sitemap.xml*llms.txt*) pass "404 body points at sitemap.xml and llms.txt" ;; *) fail "404 body lacks sitemap/llms.txt links" ;; esac
   html=$(curl -s "$BASE$path")
   case "$html" in *'href="/sitemap.xml"'*'href="/llms.txt"'*) pass "HTML 404 links sitemap.xml and llms.txt" ;; *) fail "HTML 404 lacks sitemap/llms.txt links" ;; esac
+  case "$html" in *'name="robots" content="noindex, follow"'*) pass "HTML 404 sets robots noindex" ;; *) fail "HTML 404 missing robots noindex" ;; esac
 done
 
 echo "== trust-anchor aliases"
-for entry in "/about:/en/about" "/projects:/en/projects" "/contact:/en/contact" "/privacy:/en/privacy" "/security.txt:/.well-known/security.txt"; do
+for entry in "/about:/en/about" "/projects:/en/projects" "/contact:/en/contact" "/privacy:/en/privacy" "/security.txt:/.well-known/security.txt" "/.well-known/llms.txt:/llms.txt"; do
   path="${entry%%:*}"; target="${entry#*:}"
   code=$(status_of "$BASE$path")
   loc=$(header_of location "$BASE$path")
@@ -84,27 +105,50 @@ case "$body" in *"Contact: mailto:"*) pass "security.txt has Contact" ;; *) fail
 case "$body" in *"Expires: "*) pass "security.txt has Expires" ;; *) fail "security.txt lacks Expires" ;; esac
 case "$body" in *"Canonical: "*) pass "security.txt has Canonical" ;; *) fail "security.txt lacks Canonical" ;; esac
 
-echo "== alternate representation links"
+echo "== alternate representation and discovery links"
 lnk=$(header_of link "$BASE/")
 case "$lnk" in *'type="text/markdown"'*) pass "HTML Link header advertises markdown" ;; *) fail "HTML Link header missing markdown alternate (got '$lnk')" ;; esac
+case "$lnk" in *llms.txt*'rel="describedby"'*) pass "HTML Link header advertises llms.txt" ;; *) fail "HTML Link header missing llms.txt describedby (got '$lnk')" ;; esac
 lnk=$(header_of link "$BASE/" -H 'Accept: text/markdown')
 case "$lnk" in *'type="text/html"'*) pass "Markdown Link header advertises html" ;; *) fail "Markdown Link header missing html alternate (got '$lnk')" ;; esac
 html=$(curl -s "$BASE/maskera")
 case "$html" in *'type="text/markdown"'*) pass "HTML head has markdown alternate link" ;; *) fail "HTML head lacks markdown alternate link" ;; esac
 
-echo "== Organization JSON-LD"
+echo "== Schema.org Knowledge Graph & CSS leanness"
 home=$(curl -s "$BASE/")
 case "$home" in *'"@type":"ContactPoint"'*'"contactType"'*) pass "contactPoint present" ;; *) fail "contactPoint missing" ;; esac
 case "$home" in *'"@type":"PostalAddress"'*) pass "PostalAddress present" ;; *) fail "PostalAddress missing" ;; esac
+case "$home" in *'"iso6523Code":"0007:5595980110"'*) pass "ISO 6523 Swedish org id present" ;; *) fail "ISO 6523 org id missing" ;; esac
 case "$home" in *'"@id":"https://hagvall-labs.com/#founder"'*'"jobTitle"'*) pass "founder Person entity present" ;; *) fail "founder Person entity missing" ;; esac
+case "$home" in *'"@type":"Service"'*) pass "Service entities present on home" ;; *) fail "Service entities missing on home" ;; esac
+case "$home" in *'--tw-shadow:'*|*'--tw-ring-shadow:'*|*'--tw-backdrop-'*) fail "Tailwind @property shadow/ring/backdrop bloat leaked into inline CSS" ;; *) pass "inline CSS free of shadow/ring/backdrop @property bloat" ;; esac
+
 maskera=$(curl -s "$BASE/maskera")
 case "$maskera" in *'"@type":"SoftwareApplication"'*'"softwareVersion"'*) pass "SoftwareApplication has softwareVersion" ;; *) fail "SoftwareApplication lacks softwareVersion" ;; esac
 case "$maskera" in *'"@type":"SoftwareSourceCode"'*'"codeRepository"'*) pass "SoftwareSourceCode with codeRepository present" ;; *) fail "SoftwareSourceCode missing" ;; esac
+case "$maskera" in *'"@type":"BreadcrumbList"'*) pass "Maskera BreadcrumbList present" ;; *) fail "Maskera BreadcrumbList missing" ;; esac
 
-echo "== static files"
+projekt=$(curl -s "$BASE/projekt")
+case "$projekt" in *'"@type":"ItemList"'*'"numberOfItems":5'*) pass "Projects ItemList with 5 items present" ;; *) fail "Projects ItemList missing" ;; esac
+projekt_md=$(curl -s "$BASE/projekt.md")
+case "$projekt_md" in *'/projects/eneo-tvatt.webp'*'/projects/jarvis-panel.webp'*) pass "projekt.md preserves project screenshots" ;; *) fail "projekt.md missing project screenshots" ;; esac
+
+kontakt=$(curl -s "$BASE/kontakt")
+case "$kontakt" in *'"@type":"FAQPage"'*) pass "Contact FAQPage present" ;; *) fail "Contact FAQPage missing" ;; esac
+
+integritet=$(curl -s "$BASE/integritet")
+case "$integritet" in *'"@type":"WebPage"'*'"dateModified"'*) pass "Privacy WebPage with dateModified present" ;; *) fail "Privacy WebPage missing" ;; esac
+
+echo "== static discovery files"
 ct=$(header_of content-type "$BASE/llms.txt")
 code=$(status_of "$BASE/llms.txt")
 [ "$code" = 200 ] && pass "/llms.txt -> 200 ($ct)" || fail "/llms.txt -> $code"
+full_code=$(status_of "$BASE/llms-full.txt")
+full_robots=$(header_of x-robots-tag "$BASE/llms-full.txt")
+full_body=$(curl -s "$BASE/llms-full.txt")
+[ "$full_code" = 200 ] && pass "/llms-full.txt -> 200 (${#full_body} chars)" || fail "/llms-full.txt -> $full_code"
+case "$full_robots" in *noindex*) pass "/llms-full.txt X-Robots-Tag: $full_robots" ;; *) fail "/llms-full.txt missing noindex (got '$full_robots')" ;; esac
+case "$full_body" in *'Swedish Pages'*'English Pages'*) pass "/llms-full.txt includes both Swedish and English pages" ;; *) fail "/llms-full.txt missing bilingual sections" ;; esac
 code=$(status_of "$BASE/sitemap.xml")
 [ "$code" = 200 ] && pass "/sitemap.xml -> 200" || fail "/sitemap.xml -> $code"
 

@@ -6,8 +6,26 @@ import enCopy from '../src/i18n/en.json'
 import maskeraEnCopy from '../src/i18n/maskera/en.json'
 import maskeraSvCopy from '../src/i18n/maskera/sv.json'
 import svCopy from '../src/i18n/sv.json'
-import { maskeraJsonLd, maskeraSite, maskeraVersion, pagePaths, site } from '../src/seo'
-import { negotiate, notAcceptable } from '../scripts/site-http'
+import {
+  aboutJsonLd,
+  contactJsonLd,
+  homeJsonLd,
+  maskeraJsonLd,
+  maskeraSite,
+  maskeraVersion,
+  pageHead,
+  pagePaths,
+  privacyJsonLd,
+  projectsJsonLd,
+  selectedProjects,
+  site,
+} from '../src/seo'
+import {
+  estimateMarkdownTokens,
+  markdownEndpointFile,
+  negotiate,
+  notAcceptable,
+} from '../scripts/site-http'
 
 const repoRoot = path.resolve(import.meta.dir, '..')
 const productContractPath = path.resolve(repoRoot, '..', 'maskera', 'docs', 'product-contract.json')
@@ -129,8 +147,11 @@ describe('hagvall-labs offline contract and guard checks', () => {
 
     const ld = maskeraJsonLd('Test description')
     const appNode = ld['@graph'][0]
-    expect(appNode?.url).toBe(expectedPublicSite)
-    expect(appNode?.softwareVersion).toBe(maskeraVersion)
+    expect(appNode && '@type' in appNode ? appNode['@type'] : null).toBe('SoftwareApplication')
+    expect(appNode && 'url' in appNode ? appNode.url : null).toBe(expectedPublicSite)
+    expect(appNode && 'softwareVersion' in appNode ? appNode.softwareVersion : null).toBe(
+      maskeraVersion,
+    )
   })
 
   it('keeps Maskera prices and quotas out of hagvall-labs copy and MaskeraPage', () => {
@@ -211,14 +232,26 @@ describe('hagvall-labs offline contract and guard checks', () => {
 
     expect(sitemapRoutes).toEqual(expectedRoutes)
 
-    // Every <url> block in sitemap.xml must declare sv, en, and x-default hreflang alternates.
+    // Every <url> block in sitemap.xml must declare valid lastmod plus sv, en, and x-default hreflang alternates.
     const urlBlocks = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)]
     expect(urlBlocks.length).toBe(expectedRoutes.length)
     for (const block of urlBlocks) {
       const inner = block[1] as string
+      expect(inner).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)
       expect(inner).toContain('hreflang="sv"')
       expect(inner).toContain('hreflang="en"')
       expect(inner).toContain('hreflang="x-default"')
+    }
+
+    // Every <image:loc> in sitemap.xml must point to an existing asset under public/.
+    const imageLocs = [...sitemapXml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(
+      (match) => match[1] as string,
+    )
+    expect(imageLocs.length).toBeGreaterThanOrEqual(10)
+    for (const imgUrl of imageLocs) {
+      expect(imgUrl.startsWith(`${site}/`)).toBe(true)
+      const relPath = imgUrl.slice(site.length + 1)
+      expect(existsSync(path.join(repoRoot, 'public', relPath)), `Missing sitemap image: ${relPath}`).toBe(true)
     }
 
     const auditScript = readFileSync(path.join(repoRoot, 'scripts/audit.sh'), 'utf8')
@@ -332,5 +365,117 @@ describe('hagvall-labs offline contract and guard checks', () => {
       if (i % 3 === 0) parts.push('text/html;q=0', 'text/markdown;q=0')
       expect(negotiate(parts.join(', '))).toBeNull()
     }
+  })
+
+  it('builds a connected, localized Schema.org Knowledge Graph and complete head metadata for all 12 routes', () => {
+    const pages = ['home', 'maskera', 'projects', 'about', 'contact', 'privacy'] as const
+    const langs = ['sv', 'en'] as const
+
+    for (const lang of langs) {
+      const t = lang === 'sv' ? svCopy : enCopy
+      for (const page of pages) {
+        const meta = t.meta[page]
+        expect(meta.title.length, `${lang}.${page} title length`).toBeGreaterThanOrEqual(20)
+        expect(meta.title.length, `${lang}.${page} title length`).toBeLessThanOrEqual(65)
+        expect(meta.description.length, `${lang}.${page} description length`).toBeGreaterThanOrEqual(80)
+        expect(meta.description.length, `${lang}.${page} description length`).toBeLessThanOrEqual(165)
+
+        const head = pageHead({
+          lang,
+          page,
+          title: meta.title,
+          description: meta.description,
+          ogTitle: meta.ogTitle,
+          ogDescription: meta.ogDescription,
+        })
+        const metaByName = new Map(
+          head.meta
+            .filter((m): m is { name: string; content: string } => 'name' in m && typeof m.name === 'string')
+            .map((m) => [m.name, m.content]),
+        )
+        const metaByProp = new Map(
+          head.meta
+            .filter((m): m is { property: string; content: string } => 'property' in m && typeof m.property === 'string')
+            .map((m) => [m.property, m.content]),
+        )
+
+        expect(metaByName.get('robots')).toContain('max-image-preview:large')
+        expect(metaByName.get('twitter:card')).toBe('summary_large_image')
+        expect(metaByName.get('twitter:image')).toBe(`${site}/brand/og-image-${lang}.png`)
+        expect(metaByName.get('twitter:image:alt')).toBeTruthy()
+        expect(metaByProp.get('og:image:type')).toBe('image/png')
+        expect(head.links.some((l) => l.rel === 'canonical' && l.href === site + pagePaths[page][lang])).toBe(true)
+        expect(head.links.some((l) => l.rel === 'alternate' && 'type' in l && l.type === 'text/markdown')).toBe(true)
+      }
+
+      const home = homeJsonLd(lang)
+      const homeTypes = home['@graph'].map((n) => n['@type'])
+      expect(homeTypes).toContain('WebSite')
+      expect(homeTypes).toContain('Person')
+      expect(homeTypes).toContain('WebPage')
+      expect(homeTypes.filter((type) => type === 'Service')).toHaveLength(3)
+
+      const maskera = maskeraJsonLd(t.meta.maskera.schemaDescription, lang, ['Webbläsartillägg'])
+      const maskeraTypes = maskera['@graph'].map((n) => n['@type'])
+      expect(maskeraTypes).toContain('SoftwareApplication')
+      expect(maskeraTypes).toContain('SoftwareSourceCode')
+      expect(maskeraTypes).toContain('CreativeWork')
+      expect(maskeraTypes).toContain('WebPage')
+      expect(maskeraTypes).toContain('BreadcrumbList')
+
+      const projects = projectsJsonLd(t.meta.projects.schemaName, lang)
+      const itemList = projects['@graph'].find((n) => n['@type'] === 'ItemList')
+      expect(itemList && 'numberOfItems' in itemList ? itemList.numberOfItems : 0).toBe(
+        selectedProjects.length,
+      )
+      for (const project of selectedProjects) {
+        const rel = project.image.src[lang].slice(1)
+        expect(existsSync(path.join(repoRoot, 'public', rel))).toBe(true)
+      }
+
+      const contact = contactJsonLd(t.meta.contact.schemaName, lang)
+      const faqNode = contact['@graph'].find((n) => n['@type'] === 'FAQPage')
+      expect(faqNode && 'mainEntity' in faqNode && Array.isArray(faqNode.mainEntity) ? faqNode.mainEntity.length : 0).toBe(
+        t.contact.faq.length,
+      )
+
+      const about = aboutJsonLd(t.meta.about.schemaName, lang)
+      expect(about['@graph'].map((n) => n['@type'])).toEqual(['AboutPage', 'BreadcrumbList'])
+
+      const privacy = privacyJsonLd(t.meta.privacy.schemaName, lang)
+      expect(privacy['@graph'].map((n) => n['@type'])).toEqual(['WebPage', 'BreadcrumbList'])
+    }
+  })
+
+  it('keeps public/llms.txt, public/manifest.webmanifest, and direct .md URL resolution consistent', () => {
+    const llms = readFileSync(path.join(repoRoot, 'public/llms.txt'), 'utf8')
+    for (const pair of Object.values(pagePaths)) {
+      expect(llms).toContain(site + pair.sv)
+      expect(llms).toContain(site + pair.en)
+    }
+    expect(llms).toContain(`${site}/llms-full.txt`)
+    expect(llms).toContain(`${site}/sitemap.xml`)
+    expect(llms).toContain(`${site}/.well-known/security.txt`)
+
+    const manifest = JSON.parse(
+      readFileSync(path.join(repoRoot, 'public/manifest.webmanifest'), 'utf8'),
+    ) as { description: string; icons: Array<{ src: string }> }
+    expect(manifest.description).toContain('äldre och slutna')
+    for (const icon of manifest.icons) {
+      expect(existsSync(path.join(repoRoot, 'public', icon.src.slice(1)))).toBe(true)
+    }
+
+    expect(markdownEndpointFile('/index.md')).toEqual({ file: 'index', canonicalPath: '/' })
+    expect(markdownEndpointFile('/en.md')).toEqual({ file: 'en', canonicalPath: '/en' })
+    expect(markdownEndpointFile('/en/index.md')).toEqual({ file: 'en', canonicalPath: '/en' })
+    expect(markdownEndpointFile('/maskera.md')).toEqual({ file: 'maskera', canonicalPath: '/maskera' })
+    expect(markdownEndpointFile('/en/projects.md')).toEqual({
+      file: 'en/projects',
+      canonicalPath: '/en/projects',
+    })
+    expect(markdownEndpointFile('/_pages/index.md')).toBeNull()
+    expect(markdownEndpointFile('/../index.md')).toBeNull()
+    expect(markdownEndpointFile('/MASKERA.md')).toBeNull()
+    expect(estimateMarkdownTokens('hello world')).toBeGreaterThanOrEqual(3)
   })
 })

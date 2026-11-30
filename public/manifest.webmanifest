@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Hägvall Labs",
   "short_name": "Hägvall Labs",
-  "description": "Mjukvara, API:er och AI-automation med integriteten i grunden. Maskera maskerar personuppgifter i text innan de når AI-system, loggar eller analysverktyg.",
+  "description": "Automation av äldre och slutna verksamhetssystem med egna integrationer, reverse engineering och AI. Samt Maskera för lokal maskering av personuppgifter.",
   "lang": "sv",
   "dir": "ltr",
   "start_url": "/",

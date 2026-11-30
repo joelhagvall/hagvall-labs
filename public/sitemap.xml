@@ -1,76 +1,165 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hagvall-labs.com/</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/"/>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/joel-hagvall.webp</image:loc>
+      <image:title>Joel Hägvall</image:title>
+      <image:caption>Joel Hägvall, grundare och utvecklare på Hägvall Labs AB</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/brand/og-image-sv.png</image:loc>
+      <image:title>Hägvall Labs: automation av äldre och slutna system</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://hagvall-labs.com/en</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/"/>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/joel-hagvall.webp</image:loc>
+      <image:title>Joel Hägvall</image:title>
+      <image:caption>Joel Hägvall, founder and developer at Hägvall Labs AB</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/brand/og-image-en.png</image:loc>
+      <image:title>Hägvall Labs: automation for legacy and closed systems</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://hagvall-labs.com/maskera</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/maskera"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/maskera"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/maskera"/>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/brand/og-image-sv.png</image:loc>
+      <image:title>Maskera personuppgifter före AI | Hägvall Labs</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://hagvall-labs.com/en/maskera</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/maskera"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/maskera"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/maskera"/>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/brand/og-image-en.png</image:loc>
+      <image:title>Mask Personal Data Before AI | Hägvall Labs</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://hagvall-labs.com/kontakt</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/kontakt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/kontakt"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/en/contact</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/kontakt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/kontakt"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/integritet</loc>
+    <lastmod>2026-10-22</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/integritet"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/integritet"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/en/privacy</loc>
+    <lastmod>2026-10-22</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/integritet"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/integritet"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/om</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/om"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/om"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/en/about</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/om"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/om"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/projekt</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/projekt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/projekt"/>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/eneo-tvatt.webp</image:loc>
+      <image:title>Äldre bokningsportal till API och MCP</image:title>
+      <image:caption>Egen adapter och MCP-verktyg i Eneo ovanpå en ASP.NET Web Forms-portal</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/tillsyn-radar-sv.webp</image:loc>
+      <image:title>Tillsyn Radar</image:title>
+      <image:caption>Normaliserade tillsynsbeslut från IVO, Skolinspektionen, Arbetsmiljöverket och IMY</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/eneo-mcp.webp</image:loc>
+      <image:title>MCP-kopplingar mot reglerade API:er och AI-plattformar</image:title>
+      <image:caption>Eneo anropar Tillsyn Radar via MCP med tabellresultat och källänk</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/local-inbox.webp</image:loc>
+      <image:title>Lokal dokumentinkorg med read-only MCP</image:title>
+      <image:caption>Lokal sökbar inkorg för brev och kvitton med read-only MCP-koppling</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/jarvis-panel.webp</image:loc>
+      <image:title>Jarvis Panel</image:title>
+      <image:caption>Lokal 7-tumspanel med ESPHome, röststyrning och Home Assistant-integrationer</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://hagvall-labs.com/en/projects</loc>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/projekt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/projekt"/>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/eneo-tvatt.webp</image:loc>
+      <image:title>Legacy Booking Portal to API and MCP</image:title>
+      <image:caption>Custom adapter and MCP tool in Eneo on top of an ASP.NET Web Forms portal</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/tillsyn-radar-en.webp</image:loc>
+      <image:title>Tillsyn Radar</image:title>
+      <image:caption>Normalized supervisory decisions from IVO, Skolinspektionen, Arbetsmiljöverket and IMY</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/eneo-mcp.webp</image:loc>
+      <image:title>MCP Connectors for Regulated APIs and AI Platforms</image:title>
+      <image:caption>Eneo calling Tillsyn Radar over MCP with structured results and source link</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/local-inbox.webp</image:loc>
+      <image:title>Local Document Inbox With Read-Only MCP</image:title>
+      <image:caption>Local searchable inbox for letters and receipts with read-only MCP connector</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/projects/jarvis-panel.webp</image:loc>
+      <image:title>Jarvis Panel</image:title>
+      <image:caption>Local 7-inch ESPHome touchscreen panel with voice control and Home Assistant integrations</image:caption>
+    </image:image>
   </url>
 </urlset>
