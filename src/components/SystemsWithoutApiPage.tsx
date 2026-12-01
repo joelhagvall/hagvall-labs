@@ -120,6 +120,10 @@ export function SystemsWithoutApiPage({ lang }: { lang: Lang }) {
                 {t.proofMaskeraLink}
               </Link>
               {t.proofBodyAfter}
+              <Link to={pagePaths.mcpIntegration[lang]} className={linkCobalt}>
+                {t.proofMcpLink}
+              </Link>
+              {t.proofBodyAfterMcp}
               <Link to={pagePaths.about[lang]} className={linkCobalt}>
                 {t.proofAboutLink}
               </Link>

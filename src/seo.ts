@@ -52,6 +52,7 @@ export type Lang = 'sv' | 'en'
 export const pagePaths = {
   home: { sv: '/', en: '/en' },
   systemsWithoutApi: { sv: '/system-utan-api', en: '/en/systems-without-api' },
+  mcpIntegration: { sv: '/mcp-integration', en: '/en/mcp-integration' },
   maskera: { sv: '/maskera', en: '/en/maskera' },
   projects: { sv: '/projekt', en: '/en/projects' },
   contact: { sv: '/kontakt', en: '/en/contact' },
@@ -147,6 +148,7 @@ export function pageFromPath(pathname: string): PageKey {
   if (pathname.endsWith('/system-utan-api') || pathname.endsWith('/systems-without-api')) {
     return 'systemsWithoutApi'
   }
+  if (pathname.endsWith('/mcp-integration')) return 'mcpIntegration'
   if (pathname.endsWith('/maskera')) return 'maskera'
   if (pathname.endsWith('/projekt') || pathname.endsWith('/projects')) {
     return 'projects'
@@ -610,6 +612,54 @@ export function systemsWithoutApiJsonLd(
         url,
         name,
         serviceType: lang === 'sv' ? 'Systemintegration utan API' : 'Legacy System Integration Without an API',
+        description: meta.description,
+        inLanguage: lang,
+        provider: { '@id': `${site}/#organization` },
+        areaServed: { '@type': 'Country', name: 'Sweden' },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        inLanguage: lang,
+        isPartOf: { '@id': `${url}#webpage` },
+        mainEntity: faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  }
+}
+
+export function mcpIntegrationJsonLd(
+  name: string,
+  lang: Lang,
+  faq: ReadonlyArray<{ question: string; answer: string }>,
+) {
+  const url = site + pagePaths.mcpIntegration[lang]
+  const meta = copy[lang].meta.mcpIntegration
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      webPageNode({
+        type: 'WebPage',
+        page: 'mcpIntegration',
+        lang,
+        name,
+        description: meta.description,
+        extra: { mainEntity: { '@id': `${url}#service` } },
+      }),
+      breadcrumbNode('mcpIntegration', lang),
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        url,
+        name,
+        serviceType: lang === 'sv' ? 'MCP-integration och AI-adaptrar' : 'Model Context Protocol (MCP) Integration',
         description: meta.description,
         inLanguage: lang,
         provider: { '@id': `${site}/#organization` },

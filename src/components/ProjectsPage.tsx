@@ -145,6 +145,9 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             <Link to={pagePaths.systemsWithoutApi[lang]} className={linkCobalt}>
               {t.systemsLink}
             </Link>
+            <Link to={pagePaths.mcpIntegration[lang]} className={linkCobalt}>
+              {t.mcpLink}
+            </Link>
             <Link to={pagePaths.about[lang]} className={linkCobalt}>
               {t.aboutLink}
             </Link>

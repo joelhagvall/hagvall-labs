@@ -10,6 +10,8 @@ const ALL_PAGES = [
   ['/en', '/', 'sv'],
   ['/system-utan-api', '/en/systems-without-api', 'en'],
   ['/en/systems-without-api', '/system-utan-api', 'sv'],
+  ['/mcp-integration', '/en/mcp-integration', 'en'],
+  ['/en/mcp-integration', '/mcp-integration', 'sv'],
   ['/maskera', '/en/maskera', 'en'],
   ['/en/maskera', '/maskera', 'sv'],
   ['/projekt', '/en/projects', 'en'],

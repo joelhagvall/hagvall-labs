@@ -39,6 +39,7 @@
     ],
     "methodTitle": "Integration och reverse engineering",
     "systemsLink": "Så kopplar jag system utan API",
+    "mcpLink": "MCP-integration för svenska system",
     "deliveryTitle": "När lösningen ska tas i drift",
     "deliveryBody": "Jag kommer överens med er om behörigheter, datahantering och godkännanden. Loggar och kontroller hjälper till att upptäcka fel och ändrade gränssnitt. Jag dokumenterar integrationer och beroenden så att någon annan kan ta över."
   },
@@ -240,6 +241,7 @@
     "more": "Se fler projekt på min portfolio",
     "aboutLink": "Mer om hur jag jobbar med integration",
     "systemsLink": "Så kopplar jag system utan API",
+    "mcpLink": "MCP-integration för svenska system",
     "zoomLabel": "Förstora skärmdump",
     "close": "Stäng",
     "closing": "Har ni ett system som saknar API eller färdig koppling? Berätta vad ni gör för hand i dag.",
@@ -294,9 +296,17 @@
       "ogDescription": "Tre sätt att koppla ihop äldre system och slutna portaler utan öppet API, jämfört med RPA.",
       "schemaName": "Integrera system utan API, Hägvall Labs"
     },
+    "mcpIntegration": {
+      "title": "MCP-integration för svenska system | Hägvall Labs",
+      "description": "Skräddarsydda MCP-servrar för äldre system, reglerade API:er och svenska AI-plattformar som Eneo. Skilda läs- och skrivverktyg, loggar och lokal GDPR-maskering.",
+      "ogTitle": "Koppla era system till AI via MCP | Hägvall Labs",
+      "ogDescription": "Skräddarsydda MCP-servrar ovanpå API:er och äldre webbportaler för Eneo, Claude och ChatGPT.",
+      "schemaName": "MCP-integration, Hägvall Labs"
+    },
     "breadcrumbs": {
       "home": "Startsida",
       "systemsWithoutApi": "System utan API",
+      "mcpIntegration": "MCP-integration",
       "maskera": "Maskera",
       "projects": "Projekt",
       "about": "Om",

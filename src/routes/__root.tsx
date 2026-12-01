@@ -521,6 +521,7 @@ const notFoundCopy = {
     pages: {
       home: 'Startsidan',
       systemsWithoutApi: 'System utan API',
+      mcpIntegration: 'MCP-integration',
       maskera: 'Maskera',
       projects: 'Projekt',
       about: 'Om',
@@ -539,6 +540,7 @@ const notFoundCopy = {
     pages: {
       home: 'Home',
       systemsWithoutApi: 'Systems Without an API',
+      mcpIntegration: 'MCP Integration',
       maskera: 'Maskera',
       projects: 'Projects',
       about: 'About',

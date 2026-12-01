@@ -39,6 +39,7 @@
     ],
     "methodTitle": "Integration and Reverse Engineering",
     "systemsLink": "How I Connect Systems Without an API",
+    "mcpLink": "MCP Integration for Business Systems",
     "deliveryTitle": "Going Live",
     "deliveryBody": "You and I agree on permissions, data handling and approval steps. Logs and checks help detect failures and changed interfaces. I document integrations and dependencies so someone else can take over."
   },
@@ -240,6 +241,7 @@
     "more": "See More Projects on My Portfolio",
     "aboutLink": "More About My Integration Approach",
     "systemsLink": "How I Connect Systems Without an API",
+    "mcpLink": "MCP Integration for Business Systems",
     "zoomLabel": "Enlarge screenshot",
     "close": "Close",
     "closing": "Working with a system that lacks an API or off-the-shelf connector? Tell me what you still do by hand.",
@@ -294,9 +296,17 @@
       "ogDescription": "Three ways to connect legacy systems and closed web portals without an open API, compared with RPA.",
       "schemaName": "Integrate Systems Without an API, Hägvall Labs"
     },
+    "mcpIntegration": {
+      "title": "MCP Integration for Business Systems | Hägvall Labs",
+      "description": "Custom MCP servers for legacy systems, regulated APIs and AI platforms like Eneo. Separate read and write tools, audit logs and local GDPR personal-data masking.",
+      "ogTitle": "Connect Your Systems to AI Over MCP | Hägvall Labs",
+      "ogDescription": "Custom MCP servers on top of APIs and legacy web portals for Eneo, Claude and ChatGPT.",
+      "schemaName": "MCP Integration, Hägvall Labs"
+    },
     "breadcrumbs": {
       "home": "Home",
       "systemsWithoutApi": "Systems Without an API",
+      "mcpIntegration": "MCP Integration",
       "maskera": "Maskera",
       "projects": "Projects",
       "about": "About",

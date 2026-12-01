@@ -5,6 +5,8 @@ import path from 'node:path'
 import enCopy from '../src/i18n/en.json'
 import maskeraEnCopy from '../src/i18n/maskera/en.json'
 import maskeraSvCopy from '../src/i18n/maskera/sv.json'
+import mcpEnCopy from '../src/i18n/mcp/en.json'
+import mcpSvCopy from '../src/i18n/mcp/sv.json'
 import systemsEnCopy from '../src/i18n/systems/en.json'
 import systemsSvCopy from '../src/i18n/systems/sv.json'
 import svCopy from '../src/i18n/sv.json'
@@ -16,6 +18,7 @@ import {
   maskeraModelMb,
   maskeraSite,
   maskeraVersion,
+  mcpIntegrationJsonLd,
   pageHead,
   pagePaths,
   privacyJsonLd,
@@ -214,10 +217,11 @@ describe('hagvall-labs offline contract and guard checks', () => {
     expect(offenders).toEqual([])
   })
 
-  it('maintains strict SV/EN i18n parity for root, Maskera, and Systems bundles', () => {
+  it('maintains strict SV/EN i18n parity for root, Maskera, Systems, and MCP bundles', () => {
     expect(collectShapeIssues(svCopy, enCopy)).toEqual([])
     expect(collectShapeIssues(maskeraSvCopy, maskeraEnCopy)).toEqual([])
     expect(collectShapeIssues(systemsSvCopy, systemsEnCopy)).toEqual([])
+    expect(collectShapeIssues(mcpSvCopy, mcpEnCopy)).toEqual([])
   })
 
   it('keeps routes in lockstep across pagePaths, public/sitemap.xml, and scripts/audit.sh', () => {
@@ -395,8 +399,8 @@ describe('hagvall-labs offline contract and guard checks', () => {
     }
   })
 
-  it('builds a connected, localized Schema.org Knowledge Graph and complete head metadata for all 14 routes', () => {
-    const pages = ['home', 'systemsWithoutApi', 'maskera', 'projects', 'about', 'contact', 'privacy'] as const
+  it('builds a connected, localized Schema.org Knowledge Graph and complete head metadata for all 16 routes', () => {
+    const pages = ['home', 'systemsWithoutApi', 'mcpIntegration', 'maskera', 'projects', 'about', 'contact', 'privacy'] as const
     const langs = ['sv', 'en'] as const
 
     for (const lang of langs) {
@@ -483,6 +487,15 @@ describe('hagvall-labs offline contract and guard checks', () => {
       const sysCopy = lang === 'sv' ? systemsSvCopy : systemsEnCopy
       const systems = systemsWithoutApiJsonLd(t.meta.systemsWithoutApi.schemaName, lang, sysCopy.faq)
       expect(systems['@graph'].map((n) => n['@type'])).toEqual([
+        'WebPage',
+        'BreadcrumbList',
+        'Service',
+        'FAQPage',
+      ])
+
+      const mcpLangCopy = lang === 'sv' ? mcpSvCopy : mcpEnCopy
+      const mcp = mcpIntegrationJsonLd(t.meta.mcpIntegration.schemaName, lang, mcpLangCopy.faq)
+      expect(mcp['@graph'].map((n) => n['@type'])).toEqual([
         'WebPage',
         'BreadcrumbList',
         'Service',

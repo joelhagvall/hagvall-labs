@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as IntegritetRouteImport } from './routes/integritet'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as MaskeraRouteImport } from './routes/maskera'
+import { Route as McpIntegrationRouteImport } from './routes/mcp-integration'
 import { Route as OmRouteImport } from './routes/om'
 import { Route as ProjektRouteImport } from './routes/projekt'
 import { Route as SystemUtanApiRouteImport } from './routes/system-utan-api'
@@ -20,6 +21,7 @@ import { Route as EnIndexRouteImport } from './routes/en/index'
 import { Route as EnAboutRouteImport } from './routes/en/about'
 import { Route as EnContactRouteImport } from './routes/en/contact'
 import { Route as EnMaskeraRouteImport } from './routes/en/maskera'
+import { Route as EnMcpIntegrationRouteImport } from './routes/en/mcp-integration'
 import { Route as EnPrivacyRouteImport } from './routes/en/privacy'
 import { Route as EnProjectsRouteImport } from './routes/en/projects'
 import { Route as EnSystemsWithoutApiRouteImport } from './routes/en/systems-without-api'
@@ -42,6 +44,11 @@ const KontaktRoute = KontaktRouteImport.update({
 const MaskeraRoute = MaskeraRouteImport.update({
   id: '/maskera',
   path: '/maskera',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpIntegrationRoute = McpIntegrationRouteImport.update({
+  id: '/mcp-integration',
+  path: '/mcp-integration',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OmRoute = OmRouteImport.update({
@@ -79,6 +86,11 @@ const EnMaskeraRoute = EnMaskeraRouteImport.update({
   path: '/en/maskera',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnMcpIntegrationRoute = EnMcpIntegrationRouteImport.update({
+  id: '/en/mcp-integration',
+  path: '/en/mcp-integration',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnPrivacyRoute = EnPrivacyRouteImport.update({
   id: '/en/privacy',
   path: '/en/privacy',
@@ -100,12 +112,14 @@ export interface FileRoutesByFullPath {
   '/integritet': typeof IntegritetRoute
   '/kontakt': typeof KontaktRoute
   '/maskera': typeof MaskeraRoute
+  '/mcp-integration': typeof McpIntegrationRoute
   '/om': typeof OmRoute
   '/projekt': typeof ProjektRoute
   '/system-utan-api': typeof SystemUtanApiRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
   '/en/maskera': typeof EnMaskeraRoute
+  '/en/mcp-integration': typeof EnMcpIntegrationRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/projects': typeof EnProjectsRoute
   '/en/systems-without-api': typeof EnSystemsWithoutApiRoute
@@ -116,12 +130,14 @@ export interface FileRoutesByTo {
   '/integritet': typeof IntegritetRoute
   '/kontakt': typeof KontaktRoute
   '/maskera': typeof MaskeraRoute
+  '/mcp-integration': typeof McpIntegrationRoute
   '/om': typeof OmRoute
   '/projekt': typeof ProjektRoute
   '/system-utan-api': typeof SystemUtanApiRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
   '/en/maskera': typeof EnMaskeraRoute
+  '/en/mcp-integration': typeof EnMcpIntegrationRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/projects': typeof EnProjectsRoute
   '/en/systems-without-api': typeof EnSystemsWithoutApiRoute
@@ -133,12 +149,14 @@ export interface FileRoutesById {
   '/integritet': typeof IntegritetRoute
   '/kontakt': typeof KontaktRoute
   '/maskera': typeof MaskeraRoute
+  '/mcp-integration': typeof McpIntegrationRoute
   '/om': typeof OmRoute
   '/projekt': typeof ProjektRoute
   '/system-utan-api': typeof SystemUtanApiRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
   '/en/maskera': typeof EnMaskeraRoute
+  '/en/mcp-integration': typeof EnMcpIntegrationRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/projects': typeof EnProjectsRoute
   '/en/systems-without-api': typeof EnSystemsWithoutApiRoute
@@ -151,12 +169,14 @@ export interface FileRouteTypes {
     | '/integritet'
     | '/kontakt'
     | '/maskera'
+    | '/mcp-integration'
     | '/om'
     | '/projekt'
     | '/system-utan-api'
     | '/en/about'
     | '/en/contact'
     | '/en/maskera'
+    | '/en/mcp-integration'
     | '/en/privacy'
     | '/en/projects'
     | '/en/systems-without-api'
@@ -167,12 +187,14 @@ export interface FileRouteTypes {
     | '/integritet'
     | '/kontakt'
     | '/maskera'
+    | '/mcp-integration'
     | '/om'
     | '/projekt'
     | '/system-utan-api'
     | '/en/about'
     | '/en/contact'
     | '/en/maskera'
+    | '/en/mcp-integration'
     | '/en/privacy'
     | '/en/projects'
     | '/en/systems-without-api'
@@ -183,12 +205,14 @@ export interface FileRouteTypes {
     | '/integritet'
     | '/kontakt'
     | '/maskera'
+    | '/mcp-integration'
     | '/om'
     | '/projekt'
     | '/system-utan-api'
     | '/en/about'
     | '/en/contact'
     | '/en/maskera'
+    | '/en/mcp-integration'
     | '/en/privacy'
     | '/en/projects'
     | '/en/systems-without-api'
@@ -200,12 +224,14 @@ export interface RootRouteChildren {
   IntegritetRoute: typeof IntegritetRoute
   KontaktRoute: typeof KontaktRoute
   MaskeraRoute: typeof MaskeraRoute
+  McpIntegrationRoute: typeof McpIntegrationRoute
   OmRoute: typeof OmRoute
   ProjektRoute: typeof ProjektRoute
   SystemUtanApiRoute: typeof SystemUtanApiRoute
   EnAboutRoute: typeof EnAboutRoute
   EnContactRoute: typeof EnContactRoute
   EnMaskeraRoute: typeof EnMaskeraRoute
+  EnMcpIntegrationRoute: typeof EnMcpIntegrationRoute
   EnPrivacyRoute: typeof EnPrivacyRoute
   EnProjectsRoute: typeof EnProjectsRoute
   EnSystemsWithoutApiRoute: typeof EnSystemsWithoutApiRoute
@@ -240,6 +266,13 @@ declare module '@tanstack/react-router' {
       path: '/maskera'
       fullPath: '/maskera'
       preLoaderRoute: typeof MaskeraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp-integration': {
+      id: '/mcp-integration'
+      path: '/mcp-integration'
+      fullPath: '/mcp-integration'
+      preLoaderRoute: typeof McpIntegrationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/om': {
@@ -291,6 +324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnMaskeraRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/mcp-integration': {
+      id: '/en/mcp-integration'
+      path: '/en/mcp-integration'
+      fullPath: '/en/mcp-integration'
+      preLoaderRoute: typeof EnMcpIntegrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/privacy': {
       id: '/en/privacy'
       path: '/en/privacy'
@@ -320,12 +360,14 @@ const rootRouteChildren: RootRouteChildren = {
   IntegritetRoute: IntegritetRoute,
   KontaktRoute: KontaktRoute,
   MaskeraRoute: MaskeraRoute,
+  McpIntegrationRoute: McpIntegrationRoute,
   OmRoute: OmRoute,
   ProjektRoute: ProjektRoute,
   SystemUtanApiRoute: SystemUtanApiRoute,
   EnAboutRoute: EnAboutRoute,
   EnContactRoute: EnContactRoute,
   EnMaskeraRoute: EnMaskeraRoute,
+  EnMcpIntegrationRoute: EnMcpIntegrationRoute,
   EnPrivacyRoute: EnPrivacyRoute,
   EnProjectsRoute: EnProjectsRoute,
   EnSystemsWithoutApiRoute: EnSystemsWithoutApiRoute,

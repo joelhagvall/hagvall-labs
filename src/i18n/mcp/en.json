@@ -1,0 +1,77 @@
+{
+  "heroTitle": "Connect Your Systems to AI Over MCP.",
+  "heroBody": "Model Context Protocol (MCP) lets an AI assistant or AI platform read data and perform bounded actions in your own systems through explicit tools instead of manual copy-pasting. I build custom MCP servers on top of both modern APIs and legacy web portals without an API, compatible with platforms like Eneo, Claude and ChatGPT.",
+  "ctaPrimary": "Tell Me About Your Systems",
+  "ctaSecondary": "See Selected Projects",
+  "offerTitle": "What I Build With MCP",
+  "offerItems": [
+    {
+      "title": "Read-Only MCP Connectors",
+      "body": "Read-only MCP servers for regulated APIs, authority feeds, case systems or local document inboxes so AI assistants can retrieve the right source material without write permissions."
+    },
+    {
+      "title": "MCP on Top of Systems Without an API",
+      "body": "When a legacy business system or closed web portal lacks an open API, I build the custom adapter first and expose it as clean, validated MCP tools."
+    },
+    {
+      "title": "Swedish AI Platforms and Agents",
+      "body": "MCP connectors built to work directly inside Swedish AI platforms such as Eneo as well as agents like Claude Code and Codex, with machine-readable error codes."
+    }
+  ],
+  "safeguardsTitle": "Safeguards in Every MCP Server",
+  "safeguardsIntro": "An AI model should never receive open-ended access to a business system. Rules and boundaries live in the tool code, not only in a prompt.",
+  "safeguardsHeaders": {
+    "control": "Safeguard",
+    "prevents": "What It Prevents",
+    "implementation": "How It Is Built"
+  },
+  "safeguardsRows": [
+    {
+      "control": "Separate read and write tools",
+      "prevents": "Unintended changes when a user only asks a question.",
+      "implementation": "Write tools are isolated from read tools and paired with approval steps and explicit parameters."
+    },
+    {
+      "control": "Deterministic personal-data gate",
+      "prevents": "Names, personal ID numbers or contact details leaking to external models or logs.",
+      "implementation": "Deterministic checks reject sensitive fields before storage, or Maskera masks text locally before AI calls."
+    },
+    {
+      "control": "Quota checks and read-after-write",
+      "prevents": "Silent failures, double bookings or partial updates in legacy systems.",
+      "implementation": "Tools validate preconditions before writing and re-read system state to verify every change."
+    },
+    {
+      "control": "Synthetic test data and audit logs",
+      "prevents": "Developing against real production data and missing interface changes.",
+      "implementation": "Offline demos on synthetic data, structured call logs and early failure alerts."
+    }
+  ],
+  "proofTitle": "Built and Run in Practice",
+  "proofBodyBefore": "On ",
+  "proofProjectsLink": "selected projects",
+  "proofBodyMid1": " I show screenshots from four personal MCP builds: an ASP.NET Web Forms booking portal called from Eneo, Tillsyn Radar for supervisory decisions with a deterministic personal-data gate, a read-only MCP server for Cambio Open Services (synthetic test patients) and a local document inbox. If your closed system lacks an API first, read ",
+  "proofSystemsLink": "how I connect systems without an API",
+  "proofBodyMid2": ". When personal data needs local masking in front of agents or AI chats, there is ",
+  "proofMaskeraLink": "Maskera",
+  "proofBodyAfter": ", and details on feasibility studies and handover live on the ",
+  "proofAboutLink": "about page",
+  "proofBodyEnd": ".",
+  "faqTitle": "Common Questions About MCP Integration",
+  "faq": [
+    {
+      "question": "Does MCP work with Swedish AI platforms like Eneo?",
+      "answer": "Yes. I have built MCP connectors called directly from inside Eneo against custom databases, authority feeds and legacy web portals, returning structured tables and source links."
+    },
+    {
+      "question": "Can you build an MCP server even if our system has no API?",
+      "answer": "Yes. I analyze the system’s exports or web traffic within your agreed access, build a custom adapter and expose the MCP tools on top of it."
+    },
+    {
+      "question": "How do we start an MCP integration without risking production data?",
+      "answer": "We start with a free initial call and a fixed-price technical feasibility study, typically delivered in 3–5 business days. A first pilot usually begins read-only against synthetic or scoped data before any write tool is enabled."
+    }
+  ],
+  "closing": "Want to give your AI tools controlled access to an internal system? Write a few lines about the system and how you want to use it.",
+  "closingCta": "Tell Me About Your Systems"
+}

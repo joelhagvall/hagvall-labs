@@ -20,7 +20,7 @@ header_of() {
   curl -s -D - -o /dev/null "$@" | tr -d '\r' | awk -v n="$name" 'tolower($1)==tolower(n)":" {sub(/^[^:]*: */, ""); print}'
 }
 
-for path in / /en /system-utan-api /en/systems-without-api /maskera /en/maskera /projekt /en/projects /kontakt /en/contact /integritet /en/privacy /om /en/about; do
+for path in / /en /system-utan-api /en/systems-without-api /mcp-integration /en/mcp-integration /maskera /en/maskera /projekt /en/projects /kontakt /en/contact /integritet /en/privacy /om /en/about; do
   echo "== $path"
   expected_lang="sv"
   case "$path" in /en|/en/*) expected_lang="en" ;; esac

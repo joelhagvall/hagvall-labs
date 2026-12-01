@@ -78,11 +78,14 @@ export function AboutPage({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <p className="mt-6 leading-relaxed">
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 leading-relaxed">
             <Link to={pagePaths.systemsWithoutApi[lang]} className={linkCobalt}>
               {t.systemsLink}
             </Link>
-          </p>
+            <Link to={pagePaths.mcpIntegration[lang]} className={linkCobalt}>
+              {t.mcpLink}
+            </Link>
+          </div>
           <h2 className={`mt-12 ${sectionTitleSm}`}>{t.deliveryTitle}</h2>
           <p className={itemBody}>{t.deliveryBody}</p>
 

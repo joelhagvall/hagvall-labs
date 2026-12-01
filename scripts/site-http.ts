@@ -156,6 +156,8 @@ const localePathPairs: Record<string, { sv: string; en: string }> = {
   '/en': { sv: '/', en: '/en' },
   '/system-utan-api': { sv: '/system-utan-api', en: '/en/systems-without-api' },
   '/en/systems-without-api': { sv: '/system-utan-api', en: '/en/systems-without-api' },
+  '/mcp-integration': { sv: '/mcp-integration', en: '/en/mcp-integration' },
+  '/en/mcp-integration': { sv: '/mcp-integration', en: '/en/mcp-integration' },
   '/maskera': { sv: '/maskera', en: '/en/maskera' },
   '/en/maskera': { sv: '/maskera', en: '/en/maskera' },
   '/projekt': { sv: '/projekt', en: '/en/projects' },
