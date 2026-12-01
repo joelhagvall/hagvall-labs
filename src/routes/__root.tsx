@@ -467,7 +467,7 @@ function RootLayout() {
             >
               Joel Hägvall
             </a>
-            . {t.noCookies}
+            .
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link
@@ -520,6 +520,7 @@ const notFoundCopy = {
     next: 'Leta vidare här:',
     pages: {
       home: 'Startsidan',
+      systemsWithoutApi: 'System utan API',
       maskera: 'Maskera',
       projects: 'Projekt',
       about: 'Om',
@@ -537,6 +538,7 @@ const notFoundCopy = {
     next: 'Where to look next:',
     pages: {
       home: 'Home',
+      systemsWithoutApi: 'Systems Without an API',
       maskera: 'Maskera',
       projects: 'Projects',
       about: 'About',

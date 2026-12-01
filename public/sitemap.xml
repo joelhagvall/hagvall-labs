@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hagvall-labs.com/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/"/>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://hagvall-labs.com/en</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/"/>
@@ -43,6 +43,20 @@
       <image:title>Maskera in an AI chat</image:title>
       <image:caption>Maskera replaces names, personal identity numbers and phone numbers with placeholders before the question is sent to AI.</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://hagvall-labs.com/system-utan-api</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/system-utan-api"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/systems-without-api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/system-utan-api"/>
+  </url>
+  <url>
+    <loc>https://hagvall-labs.com/en/systems-without-api</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/system-utan-api"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/systems-without-api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/system-utan-api"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/maskera</loc>
@@ -68,14 +82,14 @@
   </url>
   <url>
     <loc>https://hagvall-labs.com/kontakt</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/kontakt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/kontakt"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/en/contact</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/kontakt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/kontakt"/>
@@ -96,21 +110,21 @@
   </url>
   <url>
     <loc>https://hagvall-labs.com/om</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/om"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/om"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/en/about</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/om"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/om"/>
   </url>
   <url>
     <loc>https://hagvall-labs.com/projekt</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/projekt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/projekt"/>
@@ -142,7 +156,7 @@
   </url>
   <url>
     <loc>https://hagvall-labs.com/en/projects</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="sv" href="https://hagvall-labs.com/projekt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hagvall-labs.com/en/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hagvall-labs.com/projekt"/>

@@ -603,5 +603,15 @@ describe('hagvall-labs adversarial Worker, HTTP, and HTML-to-Markdown security f
     expect(mdFig.markdown).toContain('![Eneo screenshot](https://hagvall-labs.com/projects/eneo-tvatt.webp)')
     expect(mdFig.markdown).toContain('Caption text')
     expect(mdFig.markdown).not.toContain('ZOOM_BTN_TEXT')
+
+    // Regression 10: non-image <figure> (e.g. DemoStage on home page) preserves its full markup and code blocks while stripping aria-hidden chrome
+    const mdDemo = htmlToMarkdown(
+      '<main><figure><figcaption>ASP.NET Web Forms demo</figcaption><div aria-hidden="true">CHROME_SECRET</div><dl><dt>Objekt</dt><dd>Tvättstuga 1</dd></dl><pre><code>lediga_pass(datum: "2026-12-03")</code></pre></figure></main>',
+      SITE,
+    )
+    expect(mdDemo.markdown).toContain('ASP.NET Web Forms demo')
+    expect(mdDemo.markdown).toContain('- **Objekt:** Tvättstuga 1')
+    expect(mdDemo.markdown).toContain('lediga_pass(datum: "2026-12-03")')
+    expect(mdDemo.markdown).not.toContain('CHROME_SECRET')
   })
 })

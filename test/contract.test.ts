@@ -5,6 +5,8 @@ import path from 'node:path'
 import enCopy from '../src/i18n/en.json'
 import maskeraEnCopy from '../src/i18n/maskera/en.json'
 import maskeraSvCopy from '../src/i18n/maskera/sv.json'
+import systemsEnCopy from '../src/i18n/systems/en.json'
+import systemsSvCopy from '../src/i18n/systems/sv.json'
 import svCopy from '../src/i18n/sv.json'
 import {
   aboutJsonLd,
@@ -20,6 +22,7 @@ import {
   projectsJsonLd,
   selectedProjects,
   site,
+  systemsWithoutApiJsonLd,
 } from '../src/seo'
 import {
   estimateMarkdownTokens,
@@ -211,9 +214,10 @@ describe('hagvall-labs offline contract and guard checks', () => {
     expect(offenders).toEqual([])
   })
 
-  it('maintains strict SV/EN i18n parity for both root and Maskera bundles', () => {
+  it('maintains strict SV/EN i18n parity for root, Maskera, and Systems bundles', () => {
     expect(collectShapeIssues(svCopy, enCopy)).toEqual([])
     expect(collectShapeIssues(maskeraSvCopy, maskeraEnCopy)).toEqual([])
+    expect(collectShapeIssues(systemsSvCopy, systemsEnCopy)).toEqual([])
   })
 
   it('keeps routes in lockstep across pagePaths, public/sitemap.xml, and scripts/audit.sh', () => {
@@ -391,8 +395,8 @@ describe('hagvall-labs offline contract and guard checks', () => {
     }
   })
 
-  it('builds a connected, localized Schema.org Knowledge Graph and complete head metadata for all 12 routes', () => {
-    const pages = ['home', 'maskera', 'projects', 'about', 'contact', 'privacy'] as const
+  it('builds a connected, localized Schema.org Knowledge Graph and complete head metadata for all 14 routes', () => {
+    const pages = ['home', 'systemsWithoutApi', 'maskera', 'projects', 'about', 'contact', 'privacy'] as const
     const langs = ['sv', 'en'] as const
 
     for (const lang of langs) {
@@ -437,7 +441,11 @@ describe('hagvall-labs offline contract and guard checks', () => {
       expect(homeTypes).toContain('WebSite')
       expect(homeTypes).toContain('Person')
       expect(homeTypes).toContain('WebPage')
-      expect(homeTypes.filter((type) => type === 'Service')).toHaveLength(3)
+      const homeServices = home['@graph'].filter((n) => n['@type'] === 'Service')
+      expect(homeServices).toHaveLength(3)
+      for (const svc of homeServices) {
+        expect('url' in svc ? svc.url : '').toBe(`${site}${pagePaths.home[lang]}#services`)
+      }
 
       const maskera = maskeraJsonLd(t.meta.maskera.schemaDescription, lang, ['Webbläsartillägg'])
       const maskeraTypes = maskera['@graph'].map((n) => n['@type'])
@@ -464,10 +472,22 @@ describe('hagvall-labs offline contract and guard checks', () => {
       )
 
       const about = aboutJsonLd(t.meta.about.schemaName, lang)
-      expect(about['@graph'].map((n) => n['@type'])).toEqual(['AboutPage', 'BreadcrumbList'])
+      expect(about['@graph'].map((n) => n['@type'])).toEqual(['Person', 'AboutPage', 'BreadcrumbList'])
+      const aboutFounder = about['@graph'][0]
+      expect(aboutFounder && '@id' in aboutFounder ? aboutFounder['@id'] : '').toBe(`${site}/#founder`)
+      expect(aboutFounder && 'jobTitle' in aboutFounder ? aboutFounder.jobTitle : '').toBeTruthy()
 
       const privacy = privacyJsonLd(t.meta.privacy.schemaName, lang)
       expect(privacy['@graph'].map((n) => n['@type'])).toEqual(['WebPage', 'BreadcrumbList'])
+
+      const sysCopy = lang === 'sv' ? systemsSvCopy : systemsEnCopy
+      const systems = systemsWithoutApiJsonLd(t.meta.systemsWithoutApi.schemaName, lang, sysCopy.faq)
+      expect(systems['@graph'].map((n) => n['@type'])).toEqual([
+        'WebPage',
+        'BreadcrumbList',
+        'Service',
+        'FAQPage',
+      ])
     }
   })
 

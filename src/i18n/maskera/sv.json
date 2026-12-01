@@ -50,7 +50,7 @@
     },
     {
       "title": "Strukturerade uppgifter",
-      "body": "Regler med formatkontroller och checksummor, så att något som 2019-2024 aldrig tas för ett bankgironummer. Egna format, som ärende- eller kundnummer, läggs till som egna regler.",
+      "body": "Regler med formatkontroller och checksummor. Egna format, som ärende- eller kundnummer, läggs till som egna regler.",
       "items": {
         "PERSONNUMMER": "Personnummer",
         "SAMORDNINGSNUMMER": "Samordningsnummer",
@@ -84,7 +84,7 @@
     }
   ],
   "openTitle": "Granska själv",
-  "openBody": "Kärnan i Maskera är öppen. Läs koden och kör modellen själv.",
+  "openBody": "Kärnan i Maskera är öppen.",
   "openLinks": {
     "github": "Källkod på GitHub",
     "npm": "Paketet på npm",

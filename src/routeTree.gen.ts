@@ -15,12 +15,14 @@ import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as MaskeraRouteImport } from './routes/maskera'
 import { Route as OmRouteImport } from './routes/om'
 import { Route as ProjektRouteImport } from './routes/projekt'
+import { Route as SystemUtanApiRouteImport } from './routes/system-utan-api'
 import { Route as EnIndexRouteImport } from './routes/en/index'
 import { Route as EnAboutRouteImport } from './routes/en/about'
 import { Route as EnContactRouteImport } from './routes/en/contact'
 import { Route as EnMaskeraRouteImport } from './routes/en/maskera'
 import { Route as EnPrivacyRouteImport } from './routes/en/privacy'
 import { Route as EnProjectsRouteImport } from './routes/en/projects'
+import { Route as EnSystemsWithoutApiRouteImport } from './routes/en/systems-without-api'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -50,6 +52,11 @@ const OmRoute = OmRouteImport.update({
 const ProjektRoute = ProjektRouteImport.update({
   id: '/projekt',
   path: '/projekt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemUtanApiRoute = SystemUtanApiRouteImport.update({
+  id: '/system-utan-api',
+  path: '/system-utan-api',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnIndexRoute = EnIndexRouteImport.update({
@@ -82,6 +89,11 @@ const EnProjectsRoute = EnProjectsRouteImport.update({
   path: '/en/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnSystemsWithoutApiRoute = EnSystemsWithoutApiRouteImport.update({
+  id: '/en/systems-without-api',
+  path: '/en/systems-without-api',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -90,11 +102,13 @@ export interface FileRoutesByFullPath {
   '/maskera': typeof MaskeraRoute
   '/om': typeof OmRoute
   '/projekt': typeof ProjektRoute
+  '/system-utan-api': typeof SystemUtanApiRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
   '/en/maskera': typeof EnMaskeraRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/projects': typeof EnProjectsRoute
+  '/en/systems-without-api': typeof EnSystemsWithoutApiRoute
   '/en/': typeof EnIndexRoute
 }
 export interface FileRoutesByTo {
@@ -104,11 +118,13 @@ export interface FileRoutesByTo {
   '/maskera': typeof MaskeraRoute
   '/om': typeof OmRoute
   '/projekt': typeof ProjektRoute
+  '/system-utan-api': typeof SystemUtanApiRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
   '/en/maskera': typeof EnMaskeraRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/projects': typeof EnProjectsRoute
+  '/en/systems-without-api': typeof EnSystemsWithoutApiRoute
   '/en': typeof EnIndexRoute
 }
 export interface FileRoutesById {
@@ -119,11 +135,13 @@ export interface FileRoutesById {
   '/maskera': typeof MaskeraRoute
   '/om': typeof OmRoute
   '/projekt': typeof ProjektRoute
+  '/system-utan-api': typeof SystemUtanApiRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
   '/en/maskera': typeof EnMaskeraRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/projects': typeof EnProjectsRoute
+  '/en/systems-without-api': typeof EnSystemsWithoutApiRoute
   '/en/': typeof EnIndexRoute
 }
 export interface FileRouteTypes {
@@ -135,11 +153,13 @@ export interface FileRouteTypes {
     | '/maskera'
     | '/om'
     | '/projekt'
+    | '/system-utan-api'
     | '/en/about'
     | '/en/contact'
     | '/en/maskera'
     | '/en/privacy'
     | '/en/projects'
+    | '/en/systems-without-api'
     | '/en/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -149,11 +169,13 @@ export interface FileRouteTypes {
     | '/maskera'
     | '/om'
     | '/projekt'
+    | '/system-utan-api'
     | '/en/about'
     | '/en/contact'
     | '/en/maskera'
     | '/en/privacy'
     | '/en/projects'
+    | '/en/systems-without-api'
     | '/en'
   id:
     | '__root__'
@@ -163,11 +185,13 @@ export interface FileRouteTypes {
     | '/maskera'
     | '/om'
     | '/projekt'
+    | '/system-utan-api'
     | '/en/about'
     | '/en/contact'
     | '/en/maskera'
     | '/en/privacy'
     | '/en/projects'
+    | '/en/systems-without-api'
     | '/en/'
   fileRoutesById: FileRoutesById
 }
@@ -178,11 +202,13 @@ export interface RootRouteChildren {
   MaskeraRoute: typeof MaskeraRoute
   OmRoute: typeof OmRoute
   ProjektRoute: typeof ProjektRoute
+  SystemUtanApiRoute: typeof SystemUtanApiRoute
   EnAboutRoute: typeof EnAboutRoute
   EnContactRoute: typeof EnContactRoute
   EnMaskeraRoute: typeof EnMaskeraRoute
   EnPrivacyRoute: typeof EnPrivacyRoute
   EnProjectsRoute: typeof EnProjectsRoute
+  EnSystemsWithoutApiRoute: typeof EnSystemsWithoutApiRoute
   EnIndexRoute: typeof EnIndexRoute
 }
 
@@ -230,6 +256,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjektRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/system-utan-api': {
+      id: '/system-utan-api'
+      path: '/system-utan-api'
+      fullPath: '/system-utan-api'
+      preLoaderRoute: typeof SystemUtanApiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/': {
       id: '/en/'
       path: '/en'
@@ -272,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/systems-without-api': {
+      id: '/en/systems-without-api'
+      path: '/en/systems-without-api'
+      fullPath: '/en/systems-without-api'
+      preLoaderRoute: typeof EnSystemsWithoutApiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -282,11 +322,13 @@ const rootRouteChildren: RootRouteChildren = {
   MaskeraRoute: MaskeraRoute,
   OmRoute: OmRoute,
   ProjektRoute: ProjektRoute,
+  SystemUtanApiRoute: SystemUtanApiRoute,
   EnAboutRoute: EnAboutRoute,
   EnContactRoute: EnContactRoute,
   EnMaskeraRoute: EnMaskeraRoute,
   EnPrivacyRoute: EnPrivacyRoute,
   EnProjectsRoute: EnProjectsRoute,
+  EnSystemsWithoutApiRoute: EnSystemsWithoutApiRoute,
   EnIndexRoute: EnIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -151,19 +151,21 @@ export function markdownEndpointFile(
 
 export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes'
 
-const alternateLocalePaths: Record<string, { locale: 'sv' | 'en'; path: string }> = {
-  '/': { locale: 'en', path: '/en' },
-  '/en': { locale: 'sv', path: '/' },
-  '/maskera': { locale: 'en', path: '/en/maskera' },
-  '/en/maskera': { locale: 'sv', path: '/maskera' },
-  '/projekt': { locale: 'en', path: '/en/projects' },
-  '/en/projects': { locale: 'sv', path: '/projekt' },
-  '/om': { locale: 'en', path: '/en/about' },
-  '/en/about': { locale: 'sv', path: '/om' },
-  '/kontakt': { locale: 'en', path: '/en/contact' },
-  '/en/contact': { locale: 'sv', path: '/kontakt' },
-  '/integritet': { locale: 'en', path: '/en/privacy' },
-  '/en/privacy': { locale: 'sv', path: '/integritet' },
+const localePathPairs: Record<string, { sv: string; en: string }> = {
+  '/': { sv: '/', en: '/en' },
+  '/en': { sv: '/', en: '/en' },
+  '/system-utan-api': { sv: '/system-utan-api', en: '/en/systems-without-api' },
+  '/en/systems-without-api': { sv: '/system-utan-api', en: '/en/systems-without-api' },
+  '/maskera': { sv: '/maskera', en: '/en/maskera' },
+  '/en/maskera': { sv: '/maskera', en: '/en/maskera' },
+  '/projekt': { sv: '/projekt', en: '/en/projects' },
+  '/en/projects': { sv: '/projekt', en: '/en/projects' },
+  '/om': { sv: '/om', en: '/en/about' },
+  '/en/about': { sv: '/om', en: '/en/about' },
+  '/kontakt': { sv: '/kontakt', en: '/en/contact' },
+  '/en/contact': { sv: '/kontakt', en: '/en/contact' },
+  '/integritet': { sv: '/integritet', en: '/en/privacy' },
+  '/en/privacy': { sv: '/integritet', en: '/en/privacy' },
 }
 
 // Headers for the Markdown representation of a page (either via Accept
@@ -233,9 +235,13 @@ export function markHtmlPage(
     `<${site + pathname}>; rel="canonical"`,
     `<${site + pathname}>; rel="alternate"; type="text/markdown"`,
   ]
-  const alt = alternateLocalePaths[pathname]
-  if (alt) {
-    links.push(`<${site + alt.path}>; rel="alternate"; hreflang="${alt.locale}"`)
+  const pair = localePathPairs[pathname]
+  if (pair) {
+    links.push(
+      `<${site + pair.sv}>; rel="alternate"; hreflang="sv"`,
+      `<${site + pair.en}>; rel="alternate"; hreflang="en"`,
+      `<${site + pair.sv}>; rel="alternate"; hreflang="x-default"`,
+    )
   }
   links.push(
     `<${site}/llms.txt>; rel="describedby"; type="text/plain"`,
@@ -251,6 +257,7 @@ export function markHtmlPage(
 const aliases: Record<string, string> = {
   '/about': '/en/about',
   '/projects': '/en/projects',
+  '/systems-without-api': '/en/systems-without-api',
   '/contact': '/en/contact',
   '/privacy': '/en/privacy',
   '/security.txt': '/.well-known/security.txt',

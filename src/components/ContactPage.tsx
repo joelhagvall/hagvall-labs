@@ -1,6 +1,7 @@
+import { Link } from '@tanstack/react-router'
 import { copy as translations } from '../i18n'
-import { useEffect, useRef, useState } from 'react'
-import { contactEmail } from '../seo'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import { contactEmail, pagePaths } from '../seo'
 import type { Lang } from '../seo'
 import {
   btnPrimary,
@@ -10,6 +11,8 @@ import {
   heroTitle,
   itemBody,
   itemTitle,
+  linkCobalt,
+  linkInk,
   pageBody,
   pageHero,
   pageSection,
@@ -18,6 +21,24 @@ import {
 } from './ui'
 
 const copy = { sv: translations.sv.contact, en: translations.en.contact }
+
+/** Turns literal "Maskera" mentions in plain i18n strings into internal Links
+    so the JSON stays plain text for FAQPage JSON-LD while the rendered page
+    passes contextual link equity to /maskera. */
+function linkMaskeraMentions(text: string, to: string) {
+  const parts = text.split('Maskera')
+  if (parts.length === 1) return text
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 ? (
+        <Link to={to} translate="no" className={linkInk}>
+          Maskera
+        </Link>
+      ) : null}
+      {part}
+    </Fragment>
+  ))
+}
 
 function CopyEmailButton({ label, copied }: { label: string; copied: string }) {
   const [isCopied, setIsCopied] = useState(false)
@@ -65,12 +86,9 @@ export function ContactPage({ lang }: { lang: Lang }) {
           </div>
 
           <div className="rounded-md border border-neutral-200 bg-neutral-50 p-6 sm:p-8">
-            <p className="text-sm font-medium text-neutral-500">
-              {t.emailLabel}
-            </p>
             <a
               href={`mailto:${contactEmail}`}
-              className="mt-2 block break-all text-2xl font-semibold tracking-tight text-ink underline-offset-4 transition-colors hover:text-cobalt sm:text-3xl"
+              className="block break-all text-2xl font-semibold tracking-tight text-ink underline-offset-4 transition-colors hover:text-cobalt sm:text-3xl"
             >
               {contactEmail}
             </a>
@@ -98,7 +116,9 @@ export function ContactPage({ lang }: { lang: Lang }) {
                   {i + 1}
                 </span>
                 <h3 className={`mt-3 ${itemTitle}`}>{step.title}</h3>
-                <p className={itemBody}>{step.body}</p>
+                <p className={itemBody}>
+                  {linkMaskeraMentions(step.body, pagePaths.maskera[lang])}
+                </p>
               </li>
             ))}
           </ol>
@@ -106,14 +126,27 @@ export function ContactPage({ lang }: { lang: Lang }) {
 
         <section className={pageSection}>
           <h2 className={sectionTitle}>{t.faqTitle}</h2>
-          <dl className="mt-10 grid gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-10">
+          <dl className="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-8">
             {t.faq.map((item) => (
               <div key={item.question}>
                 <dt className={itemTitle}>{item.question}</dt>
-                <dd className={itemBody}>{item.answer}</dd>
+                <dd className={itemBody}>
+                  {linkMaskeraMentions(item.answer, pagePaths.maskera[lang])}
+                </dd>
               </div>
             ))}
           </dl>
+          <p className="mt-10 text-pretty text-neutral-600">
+            {t.exploreBefore}
+            <Link to={pagePaths.projects[lang]} className={linkCobalt}>
+              {t.exploreProjects}
+            </Link>
+            {t.exploreMid}
+            <Link to={pagePaths.about[lang]} className={linkCobalt}>
+              {t.exploreAbout}
+            </Link>
+            {t.exploreAfter}
+          </p>
         </section>
       </div>
     </>

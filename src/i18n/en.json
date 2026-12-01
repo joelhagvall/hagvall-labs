@@ -38,13 +38,13 @@
       }
     ],
     "methodTitle": "Integration and Reverse Engineering",
+    "systemsLink": "How I Connect Systems Without an API",
     "deliveryTitle": "Going Live",
     "deliveryBody": "You and I agree on permissions, data handling and approval steps. Logs and checks help detect failures and changed interfaces. I document integrations and dependencies so someone else can take over."
   },
   "contact": {
     "title": "Which Systems Do You Want to Connect?",
     "body": "Tell me which systems you use, what you do by hand and how often the task comes up. A few lines are enough. You write directly to me, Joel.",
-    "emailLabel": "Email me at",
     "copyBtn": "Copy Address",
     "copiedBtn": "Copied!",
     "openBtn": "Open in Mail App",
@@ -56,7 +56,7 @@
       },
       {
         "title": "A Paid Feasibility Study",
-        "body": "You get my assessment of access, feasibility and how much maintenance a solution would need."
+        "body": "Fixed price, typically delivered in 3–5 business days. You receive a written assessment of access, feasibility, risks and how much maintenance a solution would need."
       },
       {
         "title": "You Choose the Next Step",
@@ -74,14 +74,15 @@
         "answer": "You and I agree on permissions, data handling and approval steps before anything is built. If text needs to reach AI without exposing names or personal ID numbers, I can place Maskera locally in front of the calls."
       },
       {
-        "question": "What do you get from a technical feasibility study?",
-        "answer": "You get a concrete assessment of access, technical feasibility, risks and expected maintenance needs. If the study shows a practical path forward you get a separate quote for a pilot, or you can stop after the study."
-      },
-      {
         "question": "What happens if a system changes its interface later?",
         "answer": "Integrations ship with logs, validation and checks that catch interface changes early. I document all dependencies so someone else can take over, or you can agree on ongoing maintenance with me."
       }
-    ]
+    ],
+    "exploreBefore": "Want to see examples first? Browse ",
+    "exploreProjects": "selected projects",
+    "exploreMid": " or read ",
+    "exploreAbout": "how I approach integration and operations",
+    "exploreAfter": "."
   },
   "navigation": {
     "menu": "Menu",
@@ -94,7 +95,6 @@
     "about": "About",
     "orgNr": "org. no.",
     "runBy": "Founded and run by",
-    "noCookies": "No cookies.",
     "skip": "Skip to Content",
     "homeAria": "Hägvall Labs, Home"
   },
@@ -104,7 +104,7 @@
     "ctaPrimary": "Tell Me About Your Systems",
     "ctaSecondary": "See What I’ve Built",
     "demo": {
-      "note": "A booking portal in ASP.NET Web Forms, with no API. On the left as it looks, on the right as MCP tools.",
+      "note": "An ASP.NET Web Forms booking portal without an API, replaced with MCP tools.",
       "url": "book.example.se/Booking.aspx",
       "before": "Before",
       "after": "After",
@@ -145,8 +145,9 @@
       "label": "Example: a booking portal without an API, before and after a custom MCP adapter"
     },
     "buildsTitle": "Systems Without an API Can Still Be Connected.",
-    "buildsBody": "When a legacy web portal, a business system or a public agency site lacks a ready-made connector, I analyze the interface and build it myself. Always with your access.",
+    "buildsBody": "When a legacy web portal, a business system or a public agency site lacks a ready-made connector, I analyze the interface and build it myself.",
     "buildsLink": "See Selected Projects",
+    "buildsGuideLink": "How I Connect Systems Without an API",
     "buildsItems": [
       {
         "title": "Legacy Web Portal Without an API",
@@ -162,11 +163,11 @@
       }
     ],
     "pilotTitle": "Start With a Technical Feasibility Study.",
-    "pilotIntro": "The first call is free. You then decide whether to commission a paid technical feasibility study.",
+    "pilotIntro": "The first call is free. You then decide whether to commission a fixed-price technical feasibility study, typically delivered in 3–5 business days.",
     "pilotSteps": [
       {
         "title": "Investigate",
-        "body": "I assess access, feasibility and maintenance needs."
+        "body": "In 3–5 business days I assess access, feasibility, risks and maintenance needs in a written report."
       },
       {
         "title": "Test",
@@ -182,7 +183,7 @@
     "maskeraMore": "It also works for AI agents and as an npm package.",
     "maskeraLink": "Read About Maskera",
     "maskeraImageAlt": "Maskera in an AI chat: the name, personal identity number, town and phone number in a Swedish employment law question are replaced with placeholders before it is sent.",
-    "maskeraCaption": "Fictional data in a Swedish example. Masking runs locally in the browser.",
+    "maskeraCaption": "Masking runs locally in the browser.",
     "aboutTitle": "You Work Directly With Me.",
     "aboutP1": "I take the first call, carry out the feasibility study and build the integration.",
     "aboutMore": "More About Me and My Approach",
@@ -237,6 +238,8 @@
       }
     },
     "more": "See More Projects on My Portfolio",
+    "aboutLink": "More About My Integration Approach",
+    "systemsLink": "How I Connect Systems Without an API",
     "zoomLabel": "Enlarge screenshot",
     "close": "Close",
     "closing": "Working with a system that lacks an API or off-the-shelf connector? Tell me what you still do by hand.",
@@ -264,7 +267,7 @@
       "schemaName": "Contact Hägvall Labs"
     },
     "about": {
-      "title": "Why I Started Hägvall Labs",
+      "title": "Why I Started Hägvall Labs | Joel Hägvall",
       "description": "Joel Hägvall on removing manual work between legacy and closed systems with custom integrations, reverse engineering and AI.",
       "ogTitle": "Why I Started Hägvall Labs",
       "ogDescription": "When the connection is missing, a person becomes the integration. I investigate systems and remove manual steps.",
@@ -284,8 +287,16 @@
       "ogDescription": "Clear information about visitor analytics, hosting, retention periods and your rights.",
       "schemaName": "Privacy and Personal Data, Hägvall Labs"
     },
+    "systemsWithoutApi": {
+      "title": "Integrate Systems Without an API | Hägvall Labs",
+      "description": "How I connect legacy business systems and closed web portals that lack an API: custom adapters, reverse engineering, MCP tools and clear safeguards.",
+      "ogTitle": "Integrate Systems That Lack an API | Hägvall Labs",
+      "ogDescription": "Three ways to connect legacy systems and closed web portals without an open API, compared with RPA.",
+      "schemaName": "Integrate Systems Without an API, Hägvall Labs"
+    },
     "breadcrumbs": {
       "home": "Home",
+      "systemsWithoutApi": "Systems Without an API",
       "maskera": "Maskera",
       "projects": "Projects",
       "about": "About",
@@ -301,7 +312,7 @@
       {
         "name": "Technical Feasibility Study",
         "serviceType": "Technical feasibility study",
-        "description": "Paid technical assessment of access, feasibility, risks and maintenance needs following a free initial call."
+        "description": "Fixed-price technical assessment, typically delivered in 3–5 business days after a free initial call, covering access, feasibility, risks and maintenance needs in writing."
       },
       {
         "name": "Automation Pilot and Maintenance",

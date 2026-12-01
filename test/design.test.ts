@@ -56,4 +56,11 @@ describe('design system guard', () => {
       'pages open with pageHero/heroInner on white; cobalt is an accent (AGENTS.md)',
     ).toEqual([])
   })
+
+  it('keeps white text off light surfaces', () => {
+    expect(
+      offenders(/\btext-white(?:\/\d+)?\b/, /\bbg-(?:ink|cobalt)\b|<figcaption\b[^>]*text-white\/85/),
+      'text-white only belongs on bg-ink/bg-cobalt (or the DemoStage figcaption); white heroes use neutral/ink text',
+    ).toEqual([])
+  })
 })

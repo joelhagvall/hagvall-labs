@@ -437,16 +437,24 @@ function renderBlocks(nodes: Node[], ctx: Ctx): string[] {
           return imgs
         }
         const seen = new Set<string>()
-        for (const imgMd of collectFigureImages(node.children)) {
-          if (!seen.has(imgMd)) {
-            seen.add(imgMd)
-            blocks.push(imgMd)
+        const figureImages = collectFigureImages(node.children)
+        if (figureImages.length > 0) {
+          for (const imgMd of figureImages) {
+            if (!seen.has(imgMd)) {
+              seen.add(imgMd)
+              blocks.push(imgMd)
+            }
           }
-        }
-        for (const child of node.children) {
-          if (child.type === 'element' && child.tag === 'figcaption' && !isSkipped(child)) {
-            blocks.push(...renderBlocks(child.children, ctx))
+          for (const child of node.children) {
+            if (child.type === 'element' && child.tag === 'figcaption' && !isSkipped(child)) {
+              blocks.push(...renderBlocks(child.children, ctx))
+            }
           }
+        } else {
+          // Non-image figures (such as the HTML/code DemoStage on the home
+          // page) carry their whole illustration as semantic markup: render
+          // every visible child block so Markdown and llms-full.txt keep it.
+          blocks.push(...renderBlocks(node.children, ctx))
         }
         break
       }

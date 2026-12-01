@@ -20,6 +20,7 @@ import {
   heroInner,
   heroTitle,
   itemTitle,
+  linkCobalt,
   linkInk,
   pageBody,
   pageHero,
@@ -140,16 +141,24 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
             })}
           </ul>
 
-          <a
-            href={portfolioUrl}
-            {...externalLinkProps}
-            className={`group mt-14 inline-block ${linkInk}`}
-          >
-            {t.more}
-            <span aria-hidden="true" className={`ml-1 inline-block ${btnArrow}`}>
-              ↗
-            </span>
-          </a>
+          <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Link to={pagePaths.systemsWithoutApi[lang]} className={linkCobalt}>
+              {t.systemsLink}
+            </Link>
+            <Link to={pagePaths.about[lang]} className={linkCobalt}>
+              {t.aboutLink}
+            </Link>
+            <a
+              href={portfolioUrl}
+              {...externalLinkProps}
+              className={`group ${linkInk}`}
+            >
+              {t.more}
+              <span aria-hidden="true" className={`ml-1 inline-block ${btnArrow}`}>
+                ↗
+              </span>
+            </a>
+          </div>
 
           <p className="mt-16 text-pretty text-lg leading-relaxed text-neutral-700">
             {t.closing}

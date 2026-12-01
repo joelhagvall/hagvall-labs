@@ -171,7 +171,7 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
           <p className={`mb-4 ${kicker}`}>{t.kicker}</p>
           <h1 className={`${heroTitle} sm:text-5xl`}>{t.title}</h1>
           <p className={heroBody}>{t.intro}</p>
-          <p className="mt-6 text-sm text-white/75">
+          <p className="mt-6 text-sm text-neutral-500">
             {t.updatedLabel}:{' '}
             <time dateTime={privacyUpdatedIso}>{updated}</time>
           </p>

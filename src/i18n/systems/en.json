@@ -1,0 +1,90 @@
+{
+  "heroTitle": "Integrate Systems That Lack an API.",
+  "heroBody": "A legacy business system or closed web portal without an open API can often be connected without replacing the system. I analyze the interfaces, exports or requests available within your agreed access and build a custom adapter, API or MCP connector.",
+  "ctaPrimary": "Tell Me About Your Systems",
+  "ctaSecondary": "See Selected Projects",
+  "methodsTitle": "Three Ways to Connect a Closed System",
+  "methods": [
+    {
+      "title": "Exports and Files",
+      "body": "When the system can already produce CSV, XML, PDF or scheduled reports, I build a reliable ingestion layer with validation. I use AI only where free text or emails need interpreting."
+    },
+    {
+      "title": "Custom Adapter Over Web Traffic",
+      "body": "When no open API exists, I analyze how the web interface talks to its server, such as ASP.NET Web Forms or internal JSON endpoints, and wrap the workflow in a custom API or MCP tool."
+    },
+    {
+      "title": "Controlled Interface Automation",
+      "body": "When a workflow is only reachable through a browser, I build explicit steps with login handling, quota checks, read-after-write verification and alerts so failures are caught immediately."
+    }
+  ],
+  "compareTitle": "Custom Adapter vs. RPA",
+  "compareIntro": "RPA tools like Power Automate and UiPath can be the right choice in some settings, but when a workflow targets a web portal or needs to be called by other systems or AI, a custom adapter is often more reliable and simpler to maintain.",
+  "compareHeaders": {
+    "aspect": "Aspect",
+    "rpa": "RPA (UI Bot)",
+    "adapter": "Custom Adapter or MCP"
+  },
+  "compareRows": [
+    {
+      "aspect": "Best fit",
+      "rpa": "Short, stable desktop workflows inside an existing RPA environment.",
+      "adapter": "Web portals, legacy business systems and workflows exposed as an API or AI tool."
+    },
+    {
+      "aspect": "Sensitivity to changes",
+      "rpa": "Sensitive to moved buttons, layout shifts and screen resolution.",
+      "adapter": "Talks to underlying fields and requests, with automatic checks when structures change."
+    },
+    {
+      "aspect": "Licenses and ownership",
+      "rpa": "Often ongoing per-bot or platform license fees.",
+      "adapter": "Plain code you own, documented so another developer can take over."
+    },
+    {
+      "aspect": "Verification and safeguards",
+      "rpa": "Often relies on visual checks in the user interface.",
+      "adapter": "Separate read and write tools, machine-readable errors and read-after-write confirmation."
+    }
+  ],
+  "notFitTitle": "When Not to Build a Custom Adapter",
+  "notFitItems": [
+    {
+      "title": "A working API or export already exists",
+      "body": "Then we use that first. Reverse engineering is for when documented interfaces are missing, not an end in itself."
+    },
+    {
+      "title": "The contract prohibits automated access",
+      "body": "I only work within your actual permissions and agreed access. If the vendor agreement rules it out, we catch that during the feasibility study."
+    },
+    {
+      "title": "The task happens too rarely",
+      "body": "If a manual step only takes half an hour a month, building and maintaining a custom integration rarely pays back."
+    }
+  ],
+  "proofTitle": "Built in Practice and Ready for GDPR",
+  "proofBodyBefore": "On ",
+  "proofProjectsLink": "selected projects",
+  "proofBodyMid": " I show screenshots of an ASP.NET Web Forms portal without an API turned into an MCP tool in Eneo, supervisory decision collection across four Swedish agencies and a local document inbox. When a workflow needs to send free text to AI without exposing names or personal ID numbers, I place ",
+  "proofMaskeraLink": "Maskera",
+  "proofBodyAfter": " locally in front of the calls. Read more about approach, permissions and handover on the ",
+  "proofAboutLink": "about page",
+  "proofBodyEnd": ".",
+  "faqTitle": "Common Questions About Systems Without an API",
+  "faq": [
+    {
+      "question": "Do we need to replace our legacy business system to automate?",
+      "answer": "No. Building a thin integration layer around the steps that require the most manual handling is often enough to remove bottlenecks while keeping the core system running."
+    },
+    {
+      "question": "How does this differ from RPA like Power Automate or UiPath?",
+      "answer": "A UI bot mimics mouse clicks and keystrokes on screen. A custom adapter talks directly to the system’s exports or web requests, runs faster without bot licenses and verifies outcomes programmatically."
+    },
+    {
+      "question": "How do we know whether our system can be connected at all?",
+      "answer": "We start with a free initial call. After that you can commission a fixed-price technical feasibility study, typically delivered in 3–5 business days, giving you a written assessment of access, feasibility, risks and maintenance needs before deciding on a pilot."
+    }
+  ],
+  "closing": "Working with a system without an API that requires manual effort every week? Tell me briefly which systems are involved.",
+  "closingCta": "Tell Me About Your Systems"
+}

@@ -50,7 +50,7 @@
     },
     {
       "title": "Structured Data",
-      "body": "Rules with format checks and checksums, so something like 2019-2024 is never mistaken for a bankgiro number. Your own formats, like case or customer numbers, join as rules of their own.",
+      "body": "Rules with format checks and checksums. Your own formats, like case or customer numbers, join as rules of their own.",
       "items": {
         "PERSONNUMMER": "Personal identity numbers",
         "SAMORDNINGSNUMMER": "Coordination numbers",
@@ -84,7 +84,7 @@
     }
   ],
   "openTitle": "Inspect It Yourself",
-  "openBody": "The core of Maskera is open. Read the code and run the model yourself.",
+  "openBody": "The core of Maskera is open.",
   "openLinks": {
     "github": "Source on GitHub",
     "npm": "Package on npm",

@@ -65,7 +65,7 @@ export const itemTitle = 'text-lg font-semibold tracking-tight'
 
 export const itemBody = 'mt-2 text-pretty leading-relaxed text-neutral-600'
 
-/** Every page opens with a white hero (pageHero, its inner container is
+/** Every page opens with a white hero (pageHero, with inner wrapper
     heroInner) and continues in pageBody, which stretches (flex-1) so the
     footer sits at the bottom on tall screens. */
 export const pageHero = 'bg-white'

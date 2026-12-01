@@ -1,0 +1,90 @@
+{
+  "heroTitle": "Integrera system som saknar API.",
+  "heroBody": "Ett äldre verksamhetssystem eller en sluten webbportal utan öppet API går ofta att koppla ihop utan att byta ut systemet. Jag analyserar de gränssnitt, exporter eller anrop som finns inom er avtalade åtkomst och bygger en egen adapter, ett API eller en MCP-koppling.",
+  "ctaPrimary": "Berätta om era system",
+  "ctaSecondary": "Se utvalda projekt",
+  "methodsTitle": "Tre sätt att koppla ett slutet system",
+  "methods": [
+    {
+      "title": "Exporter och filer",
+      "body": "När systemet redan kan lämna ifrån sig CSV, XML, PDF eller schemalagda rapporter bygger jag en stabil mottagare med validering. AI använder jag bara där fri text eller mejl behöver tolkas."
+    },
+    {
+      "title": "Egen adapter mot webbtrafiken",
+      "body": "När öppet API saknas analyserar jag hur webbgränssnittet kommunicerar med servern, till exempel i ASP.NET Web Forms eller interna JSON-anrop, och kapslar in flödet i ett eget API eller MCP-verktyg."
+    },
+    {
+      "title": "Kontrollerad gränssnittsautomation",
+      "body": "När flödet bara kan köras via webbläsaren bygger jag tydliga steg med inloggning, kvotkontroll, läs-tillbaka-verifiering och larm så att fel fångas direkt."
+    }
+  ],
+  "compareTitle": "Egen adapter jämfört med RPA",
+  "compareIntro": "RPA-verktyg som Power Automate och UiPath passar ibland bra, men när ett flöde körs mot en webbportal eller ska anropas av andra system eller AI blir en egen adapter ofta både stabilare och enklare att förvalta.",
+  "compareHeaders": {
+    "aspect": "Aspekt",
+    "rpa": "RPA (klickrobot)",
+    "adapter": "Egen adapter eller MCP"
+  },
+  "compareRows": [
+    {
+      "aspect": "Passar bäst när",
+      "rpa": "Korta, stabila skrivbordsflöden i en befintlig RPA-miljö.",
+      "adapter": "Webbportaler, äldre verksamhetssystem och flöden som ska bli API eller AI-verktyg."
+    },
+    {
+      "aspect": "Känslighet vid ändringar",
+      "rpa": "Känslig för flyttade knappar, layout och skärmupplösning.",
+      "adapter": "Pratar mot underliggande fält och anrop, med automatisk kontroll om strukturen ändras."
+    },
+    {
+      "aspect": "Licenser och ägande",
+      "rpa": "Ofta löpande robot- eller plattformslicenser.",
+      "adapter": "Vanlig kod ni äger själva, med dokumentation så att vem som helst kan ta över."
+    },
+    {
+      "aspect": "Verifiering och säkerhet",
+      "rpa": "Bygger ofta på visuell kontroll i gränssnittet.",
+      "adapter": "Skilda läs- och skrivverktyg, maskinläsbara felkoder och läs-tillbaka efter varje ändring."
+    }
+  ],
+  "notFitTitle": "När du inte ska bygga en egen koppling",
+  "notFitItems": [
+    {
+      "title": "Det finns redan ett fungerande API eller export",
+      "body": "Då använder vi det i första hand. Reverse engineering är en lösning när dokumenterade vägar saknas, inte ett mål i sig."
+    },
+    {
+      "title": "Avtalet förbjuder automatiserad åtkomst",
+      "body": "Jag arbetar bara inom er faktiska behörighet och avtalade åtkomst. Om leverantörsavtalet säger stopp fångar vi det i förstudien."
+    },
+    {
+      "title": "Uppgiften händer för sällan",
+      "body": "Om ett manuellt steg bara tar en halvtimme i månaden lönar det sig sällan att bygga och underhålla en koppling."
+    }
+  ],
+  "proofTitle": "Byggt i praktiken och säkrat för GDPR",
+  "proofBodyBefore": "På sidan ",
+  "proofProjectsLink": "utvalda projekt",
+  "proofBodyMid": " visar jag skärmdumpar från en ASP.NET Web Forms-portal utan API som blivit MCP-verktyg i Eneo, insamling av myndighetsbeslut från fyra källor och en lokal dokumentinkorg. Behöver flödet skicka fri text mot AI utan att exponera namn eller personnummer lägger jag ",
+  "proofMaskeraLink": "Maskera",
+  "proofBodyAfter": " lokalt framför anropen. Läs mer om arbetssätt, behörigheter och överlämning på ",
+  "proofAboutLink": "om-sidan",
+  "proofBodyEnd": ".",
+  "faqTitle": "Vanliga frågor om system utan API",
+  "faq": [
+    {
+      "question": "Behöver vi byta ut vårt äldre affärssystem för att automatisera?",
+      "answer": "Nej. Ofta räcker det att bygga ett tunt integrationslager runt de steg som kostar mest handpåläggning, så att det befintliga systemet kan rulla vidare medan manuella flaskhalsar försvinner."
+    },
+    {
+      "question": "Vad är skillnaden mot RPA som Power Automate eller UiPath?",
+      "answer": "En klickrobot härmar mus och tangentbord på skärmen. En egen adapter går direkt mot systemets exporter eller webbanrop, ger snabbare körningar utan robotlicenser och verifierar resultatet programmatiskt."
+    },
+    {
+      "question": "Hur vet vi om vårt system ens går att koppla ihop?",
+      "answer": "Vi börjar med ett kostnadsfritt första samtal. Därefter kan ni beställa en teknisk förstudie till fast pris, normalt klar på 3–5 arbetsdagar, där ni får en skriftlig bedömning av åtkomst, genomförbarhet, risker och underhållsbehov innan ni bestämmer er för en pilot."
+    }
+  ],
+  "closing": "Har ni ett system utan API som kräver manuellt arbete varje vecka? Beskriv kort vilka system det gäller.",
+  "closingCta": "Berätta om era system"
+}

@@ -8,6 +8,8 @@ const SITE = 'https://hagvall-labs.com'
 const ALL_PAGES = [
   ['/', '/en', 'en'],
   ['/en', '/', 'sv'],
+  ['/system-utan-api', '/en/systems-without-api', 'en'],
+  ['/en/systems-without-api', '/system-utan-api', 'sv'],
   ['/maskera', '/en/maskera', 'en'],
   ['/en/maskera', '/maskera', 'sv'],
   ['/projekt', '/en/projects', 'en'],
@@ -66,9 +68,13 @@ describe('Worker AI SEO & Agent Readiness headers', () => {
       expect(htmlRes.status, path).toBe(200)
       expect(htmlRes.headers.get('content-signal'), path).toBe(CONTENT_SIGNAL)
       const link = htmlRes.headers.get('link') ?? ''
+      const svPath = altLocale === 'en' ? path : altPath
+      const enPath = altLocale === 'en' ? altPath : path
       expect(link, path).toContain(`<${SITE}${path}>; rel="canonical"`)
       expect(link, path).toContain(`<${SITE}${path}>; rel="alternate"; type="text/markdown"`)
-      expect(link, path).toContain(`<${SITE}${altPath}>; rel="alternate"; hreflang="${altLocale}"`)
+      expect(link, path).toContain(`<${SITE}${svPath}>; rel="alternate"; hreflang="sv"`)
+      expect(link, path).toContain(`<${SITE}${enPath}>; rel="alternate"; hreflang="en"`)
+      expect(link, path).toContain(`<${SITE}${svPath}>; rel="alternate"; hreflang="x-default"`)
       expect(link, path).toContain(`<${SITE}/llms.txt>; rel="describedby"; type="text/plain"`)
       expect(link, path).toContain(`<${SITE}/sitemap.xml>; rel="sitemap"; type="application/xml"`)
 

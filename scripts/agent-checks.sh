@@ -20,7 +20,7 @@ header_of() {
   curl -s -D - -o /dev/null "$@" | tr -d '\r' | awk -v n="$name" 'tolower($1)==tolower(n)":" {sub(/^[^:]*: */, ""); print}'
 }
 
-for path in / /en /maskera /en/maskera /projekt /en/projects /kontakt /en/contact /integritet /en/privacy /om /en/about; do
+for path in / /en /system-utan-api /en/systems-without-api /maskera /en/maskera /projekt /en/projects /kontakt /en/contact /integritet /en/privacy /om /en/about; do
   echo "== $path"
   expected_lang="sv"
   case "$path" in /en|/en/*) expected_lang="en" ;; esac
@@ -86,7 +86,7 @@ for path in /this-path-does-not-exist /en/this-path-does-not-exist; do
 done
 
 echo "== trust-anchor aliases"
-for entry in "/about:/en/about" "/projects:/en/projects" "/contact:/en/contact" "/privacy:/en/privacy" "/security.txt:/.well-known/security.txt" "/.well-known/llms.txt:/llms.txt"; do
+for entry in "/about:/en/about" "/projects:/en/projects" "/systems-without-api:/en/systems-without-api" "/contact:/en/contact" "/privacy:/en/privacy" "/security.txt:/.well-known/security.txt" "/.well-known/llms.txt:/llms.txt"; do
   path="${entry%%:*}"; target="${entry#*:}"
   code=$(status_of "$BASE$path")
   loc=$(header_of location "$BASE$path")
@@ -116,7 +116,7 @@ case "$lnk" in *'rel="canonical"'*) pass "HTML Link header advertises canonical"
 html_canon=$(curl -s "$BASE/" | grep -o '<link rel="canonical" href="[^"]*"' | sed 's/.*href="//; s/"$//')
 case "$lnk" in *"<$html_canon>; rel=\"canonical\""*) pass "Link canonical matches HTML canonical ($html_canon)" ;; *) fail "Link canonical differs from HTML canonical '$html_canon' (got '$lnk')" ;; esac
 case "$lnk" in *'type="text/markdown"'*) pass "HTML Link header advertises markdown" ;; *) fail "HTML Link header missing markdown alternate (got '$lnk')" ;; esac
-case "$lnk" in *'hreflang="en"'*) pass "HTML Link header advertises hreflang alternate" ;; *) fail "HTML Link header missing hreflang alternate (got '$lnk')" ;; esac
+case "$lnk" in *'hreflang="sv"'*'hreflang="en"'*'hreflang="x-default"'*) pass "HTML Link header advertises full reciprocal hreflang set" ;; *) fail "HTML Link header missing full reciprocal hreflang set (got '$lnk')" ;; esac
 case "$lnk" in *llms.txt*'rel="describedby"'*) pass "HTML Link header advertises llms.txt" ;; *) fail "HTML Link header missing llms.txt describedby (got '$lnk')" ;; esac
 case "$lnk" in *sitemap.xml*'rel="sitemap"'*) pass "HTML Link header advertises sitemap" ;; *) fail "HTML Link header missing sitemap (got '$lnk')" ;; esac
 [ "$sig" = "search=yes, ai-input=yes, ai-train=yes" ] && pass "HTML Content-Signal header present" || fail "HTML Content-Signal missing or wrong ('$sig')"
@@ -145,6 +145,8 @@ projekt=$(curl -s "$BASE/projekt")
 case "$projekt" in *'"@type":"ItemList"'*'"numberOfItems":5'*) pass "Projects ItemList with 5 items present" ;; *) fail "Projects ItemList missing" ;; esac
 projekt_md=$(curl -s "$BASE/projekt.md")
 case "$projekt_md" in *'/projects/eneo-tvatt.webp'*'/projects/jarvis-panel.webp'*) pass "projekt.md preserves project screenshots" ;; *) fail "projekt.md missing project screenshots" ;; esac
+home_md=$(curl -s "$BASE/index.md")
+case "$home_md" in *'__VIEWSTATE'*'lediga_pass'*) pass "index.md preserves DemoStage markup" ;; *) fail "index.md missing DemoStage content" ;; esac
 
 kontakt=$(curl -s "$BASE/kontakt")
 case "$kontakt" in *'"@type":"FAQPage"'*) pass "Contact FAQPage present" ;; *) fail "Contact FAQPage missing" ;; esac

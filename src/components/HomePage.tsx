@@ -156,9 +156,14 @@ export function HomePage({ lang }: { lang: Lang }) {
               )
             })}
           </ul>
-          <Link to={pagePaths.projects[lang]} className={`mt-12 ${btnSecondary}`}>
-            {t.buildsLink}
-          </Link>
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link to={pagePaths.projects[lang]} className={btnSecondary}>
+              {t.buildsLink}
+            </Link>
+            <Link to={pagePaths.systemsWithoutApi[lang]} className={linkCobalt}>
+              {t.buildsGuideLink}
+            </Link>
+          </div>
         </section>
 
         {/* The product next to the services: a real extension capture

@@ -38,13 +38,13 @@
       }
     ],
     "methodTitle": "Integration och reverse engineering",
+    "systemsLink": "Så kopplar jag system utan API",
     "deliveryTitle": "När lösningen ska tas i drift",
     "deliveryBody": "Jag kommer överens med er om behörigheter, datahantering och godkännanden. Loggar och kontroller hjälper till att upptäcka fel och ändrade gränssnitt. Jag dokumenterar integrationer och beroenden så att någon annan kan ta över."
   },
   "contact": {
     "title": "Vilka system vill ni koppla ihop?",
     "body": "Beskriv vilka system ni använder, vad ni gör för hand och hur ofta arbetet återkommer. Några rader räcker. Du skriver direkt till mig, Joel.",
-    "emailLabel": "Mejla mig på",
     "copyBtn": "Kopiera adressen",
     "copiedBtn": "Kopierat!",
     "openBtn": "Öppna i mejlprogram",
@@ -56,7 +56,7 @@
       },
       {
         "title": "En betald förstudie",
-        "body": "Ni får min bedömning av åtkomst, genomförbarhet och hur mycket underhåll en lösning skulle kräva."
+        "body": "Fast pris och normalt klar på 3–5 arbetsdagar. Ni får en skriftlig bedömning av åtkomst, genomförbarhet, risker och hur mycket underhåll en lösning skulle kräva."
       },
       {
         "title": "Ni väljer nästa steg",
@@ -74,14 +74,15 @@
         "answer": "Jag kommer överens med er om behörigheter, datahantering och godkännanden innan något byggs. Behöver ni skicka text mot AI utan att exponera namn eller personnummer kan jag lägga Maskera lokalt framför anropen."
       },
       {
-        "question": "Vad får ni ut av en teknisk förstudie?",
-        "answer": "Ni får en konkret bedömning av åtkomst, teknisk genomförbarhet, risker och förväntat underhållsbehov. Visar förstudien en rimlig väg framåt får ni en separat offert för en pilot, annars stannar ni vid bedömningen."
-      },
-      {
         "question": "Vad händer om systemet ändrar sitt gränssnitt senare?",
         "answer": "Integrationer byggs med loggar, validering och kontroller som fångar ändrade gränssnitt tidigt. Jag dokumenterar alla beroenden så att någon annan kan ta över, eller så avtalar ni löpande förvaltning med mig."
       }
-    ]
+    ],
+    "exploreBefore": "Vill du se exempel först? Kolla ",
+    "exploreProjects": "utvalda projekt",
+    "exploreMid": " eller läs ",
+    "exploreAbout": "hur jag jobbar med integration och drift",
+    "exploreAfter": "."
   },
   "navigation": {
     "menu": "Meny",
@@ -94,7 +95,6 @@
     "about": "Om",
     "orgNr": "org.nr",
     "runBy": "Drivs av",
-    "noCookies": "Inga cookies.",
     "skip": "Hoppa till innehållet",
     "homeAria": "Hägvall Labs, startsida"
   },
@@ -104,7 +104,7 @@
     "ctaPrimary": "Berätta om era system",
     "ctaSecondary": "Se vad jag byggt",
     "demo": {
-      "note": "En bokningsportal i ASP.NET Web Forms, utan API. Till vänster som den ser ut, till höger som MCP-verktyg.",
+      "note": "En bokningsportal i ASP.NET Web Forms utan API, ersatt med MCP-verktyg.",
       "url": "boka.exempel.se/Bokning.aspx",
       "before": "Före",
       "after": "Efter",
@@ -145,8 +145,9 @@
       "label": "Exempel: en bokningsportal utan API före och efter en egen MCP-adapter"
     },
     "buildsTitle": "System utan API går ändå att koppla ihop.",
-    "buildsBody": "När en äldre webbportal, ett affärssystem eller en myndighetssida saknar färdig koppling analyserar jag gränssnittet och bygger den själv. Alltid med er åtkomst.",
+    "buildsBody": "När en äldre webbportal, ett affärssystem eller en myndighetssida saknar färdig koppling analyserar jag gränssnittet och bygger den själv.",
     "buildsLink": "Se utvalda projekt",
+    "buildsGuideLink": "Så kopplar jag system utan API",
     "buildsItems": [
       {
         "title": "Äldre webbportal utan API",
@@ -162,11 +163,11 @@
       }
     ],
     "pilotTitle": "Börja med en teknisk förstudie.",
-    "pilotIntro": "Ett första samtal är kostnadsfritt. Därefter väljer ni om ni vill beställa en betald teknisk förstudie.",
+    "pilotIntro": "Ett första samtal är kostnadsfritt. Därefter väljer ni om ni vill beställa en teknisk förstudie till fast pris, normalt klar på 3–5 arbetsdagar.",
     "pilotSteps": [
       {
         "title": "Undersök",
-        "body": "Jag kartlägger åtkomst, genomförbarhet och underhållsbehov."
+        "body": "På 3–5 arbetsdagar kartlägger jag åtkomst, genomförbarhet, risker och underhållsbehov i en skriftlig bedömning."
       },
       {
         "title": "Testa",
@@ -182,7 +183,7 @@
     "maskeraMore": "Finns också för AI-agenter och som npm-paket.",
     "maskeraLink": "Läs om Maskera",
     "maskeraImageAlt": "Maskera i en AI-chatt: namn, personnummer, ort och telefonnummer i en fråga om LAS byts mot platshållare innan frågan skickas.",
-    "maskeraCaption": "Fiktiva uppgifter. Maskeringen körs lokalt i webbläsaren.",
+    "maskeraCaption": "Maskeringen körs lokalt i webbläsaren.",
     "aboutTitle": "Du arbetar direkt med mig.",
     "aboutP1": "Jag tar första samtalet, gör förstudien och bygger integrationen.",
     "aboutMore": "Mer om mig och arbetssättet",
@@ -237,6 +238,8 @@
       }
     },
     "more": "Se fler projekt på min portfolio",
+    "aboutLink": "Mer om hur jag jobbar med integration",
+    "systemsLink": "Så kopplar jag system utan API",
     "zoomLabel": "Förstora skärmdump",
     "close": "Stäng",
     "closing": "Har ni ett system som saknar API eller färdig koppling? Berätta vad ni gör för hand i dag.",
@@ -264,7 +267,7 @@
       "schemaName": "Kontakta Hägvall Labs"
     },
     "about": {
-      "title": "Därför startade jag Hägvall Labs",
+      "title": "Därför startade jag Hägvall Labs | Joel Hägvall",
       "description": "Joel Hägvall om att bygga bort manuellt arbete mellan äldre och slutna system med egna integrationer, reverse engineering och AI.",
       "ogTitle": "Därför startade jag Hägvall Labs",
       "ogDescription": "När kopplingen saknas blir en människa integrationen. Jag undersöker systemen och bygger bort manuella steg.",
@@ -284,8 +287,16 @@
       "ogDescription": "Tydlig information om besöksstatistik, drift, lagringstider och dina rättigheter.",
       "schemaName": "Integritet och personuppgifter, Hägvall Labs"
     },
+    "systemsWithoutApi": {
+      "title": "Integrera system utan API | Hägvall Labs",
+      "description": "Så kopplar jag ihop äldre verksamhetssystem och slutna webbportaler som saknar API: egna adaptrar, reverse engineering, MCP och tydliga kontroller.",
+      "ogTitle": "Integrera system som saknar API | Hägvall Labs",
+      "ogDescription": "Tre sätt att koppla ihop äldre system och slutna portaler utan öppet API, jämfört med RPA.",
+      "schemaName": "Integrera system utan API, Hägvall Labs"
+    },
     "breadcrumbs": {
       "home": "Startsida",
+      "systemsWithoutApi": "System utan API",
       "maskera": "Maskera",
       "projects": "Projekt",
       "about": "Om",
@@ -301,7 +312,7 @@
       {
         "name": "Teknisk förstudie",
         "serviceType": "Teknisk förstudie",
-        "description": "Betald teknisk kartläggning av åtkomst, genomförbarhet, risker och underhållsbehov efter ett kostnadsfritt första samtal."
+        "description": "Teknisk kartläggning till fast pris, normalt klar på 3–5 arbetsdagar efter ett kostnadsfritt första samtal, med skriftlig bedömning av åtkomst, genomförbarhet, risker och underhållsbehov."
       },
       {
         "name": "Pilot och förvaltning av automation",

@@ -51,6 +51,7 @@ export type Lang = 'sv' | 'en'
 // and every internal link read from it.
 export const pagePaths = {
   home: { sv: '/', en: '/en' },
+  systemsWithoutApi: { sv: '/system-utan-api', en: '/en/systems-without-api' },
   maskera: { sv: '/maskera', en: '/en/maskera' },
   projects: { sv: '/projekt', en: '/en/projects' },
   contact: { sv: '/kontakt', en: '/en/contact' },
@@ -143,6 +144,9 @@ export const selectedProjects: readonly SelectedProjectMeta[] = [
 ]
 
 export function pageFromPath(pathname: string): PageKey {
+  if (pathname.endsWith('/system-utan-api') || pathname.endsWith('/systems-without-api')) {
+    return 'systemsWithoutApi'
+  }
   if (pathname.endsWith('/maskera')) return 'maskera'
   if (pathname.endsWith('/projekt') || pathname.endsWith('/projects')) {
     return 'projects'
@@ -367,6 +371,7 @@ export function homeJsonLd(lang: Lang = 'sv') {
       ...services.map((service, index) => ({
         '@type': 'Service',
         '@id': `${site}${pagePaths.home[lang]}#service-${index + 1}`,
+        url: `${site}${pagePaths.home[lang]}#services`,
         name: service.name,
         serviceType: service.serviceType,
         description: service.description,
@@ -488,6 +493,7 @@ export function aboutJsonLd(name: string, lang: Lang) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      founderNode(lang),
       webPageNode({
         type: 'AboutPage',
         page: 'about',
@@ -575,6 +581,54 @@ export function privacyJsonLd(name: string, lang: Lang) {
         extra: { dateModified: privacyUpdatedIso },
       }),
       breadcrumbNode('privacy', lang),
+    ],
+  }
+}
+
+export function systemsWithoutApiJsonLd(
+  name: string,
+  lang: Lang,
+  faq: ReadonlyArray<{ question: string; answer: string }>,
+) {
+  const url = site + pagePaths.systemsWithoutApi[lang]
+  const meta = copy[lang].meta.systemsWithoutApi
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      webPageNode({
+        type: 'WebPage',
+        page: 'systemsWithoutApi',
+        lang,
+        name,
+        description: meta.description,
+        extra: { mainEntity: { '@id': `${url}#service` } },
+      }),
+      breadcrumbNode('systemsWithoutApi', lang),
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        url,
+        name,
+        serviceType: lang === 'sv' ? 'Systemintegration utan API' : 'Legacy System Integration Without an API',
+        description: meta.description,
+        inLanguage: lang,
+        provider: { '@id': `${site}/#organization` },
+        areaServed: { '@type': 'Country', name: 'Sweden' },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        inLanguage: lang,
+        isPartOf: { '@id': `${url}#webpage` },
+        mainEntity: faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      },
     ],
   }
 }
