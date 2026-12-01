@@ -40,7 +40,7 @@
   "detectGroups": [
     {
       "title": "Free Text",
-      "body": "My own 43 MB Swedish AI model catches what rules miss, even in lowercase, all caps and genitive forms.",
+      "body": "My own 68 MB Swedish AI model catches what rules miss, even in lowercase, all caps and genitive forms.",
       "items": {
         "NAMN": "Names",
         "PLATS": "Places",

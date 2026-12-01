@@ -5,14 +5,16 @@ import type { Lang } from '../seo'
 import {
   btnPrimary,
   btnSecondary,
-  heroBand,
-  heroBodyOnCobalt,
+  heroBody,
+  heroInner,
   heroTitle,
   itemBody,
   itemTitle,
+  pageBody,
+  pageHero,
   pageSection,
   sectionTitle,
-  sheet,
+  stepMarker,
 } from './ui'
 
 const copy = { sv: translations.sv.contact, en: translations.en.contact }
@@ -52,21 +54,17 @@ export function ContactPage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      {/* Hero on the cobalt band: the invitation on the left, the address
-          itself on the right. Same static headline rule as the other pages:
-          nothing may delay the LCP paint. */}
-      <section className={heroBand}>
-        <div className="mx-auto grid w-full max-w-5xl gap-10 px-6 pb-28 pt-24 md:grid-cols-2 md:items-center md:gap-12">
+      {/* The invitation on the left, the address itself on the right. Same
+          static headline rule as the other pages: nothing may delay the LCP
+          paint. */}
+      <section className={pageHero}>
+        <div className={`${heroInner} grid gap-10 md:grid-cols-2 md:items-center md:gap-12`}>
           <div>
             <h1 className={`${heroTitle} sm:text-5xl`}>{t.title}</h1>
-            <p className={heroBodyOnCobalt}>{t.body}</p>
+            <p className={heroBody}>{t.body}</p>
           </div>
 
-          {/* text-ink and on-white: the card sits on the cobalt band, so the
-              inherited text color and focus indicator are white; uncolored
-              text (the copy button) and focus indicators must stay visible
-              on white. */}
-          <div className="on-white rounded-2xl bg-white p-6 text-ink sm:p-8">
+          <div className="rounded-md border border-neutral-200 bg-neutral-50 p-6 sm:p-8">
             <p className="text-sm font-medium text-neutral-500">
               {t.emailLabel}
             </p>
@@ -86,26 +84,20 @@ export function ContactPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* The white sheet rolls over the band. What happens next is a real
-          sequence, so it is an ordered list drawn as a timeline: the numbers
-          and the rule between them carry the order (decorative, the <ol>
-          carries it for assistive tech and the Markdown rendering). */}
-      <div className={sheet}>
+      {/* What happens next is a real sequence, so it is an ordered list: the
+          numbers carry the order (decorative, the <ol> carries it for
+          assistive tech and the Markdown rendering). */}
+      <div className={pageBody}>
         <section className={pageSection}>
           <h2 className={sectionTitle}>{t.stepsTitle}</h2>
           {/* role="list": Safari drops list semantics under list-style: none. */}
           <ol role="list" className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {t.steps.map((step, i) => (
               <li key={step.title}>
-                <div aria-hidden="true" className="flex items-center gap-4">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-cobalt text-sm font-semibold text-cobalt tabular-nums">
-                    {i + 1}
-                  </span>
-                  {i < t.steps.length - 1 ? (
-                    <span className="hidden h-0.5 flex-1 bg-cobalt/20 sm:block" />
-                  ) : null}
-                </div>
-                <h3 className={`mt-5 ${itemTitle}`}>{step.title}</h3>
+                <span aria-hidden="true" className={stepMarker}>
+                  {i + 1}
+                </span>
+                <h3 className={`mt-3 ${itemTitle}`}>{step.title}</h3>
                 <p className={itemBody}>{step.body}</p>
               </li>
             ))}

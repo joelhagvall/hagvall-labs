@@ -16,12 +16,13 @@ import {
   btnPrimary,
   btnSecondary,
   externalLinkProps,
-  heroBand,
-  heroBodyOnCobalt,
+  heroBody,
+  heroInner,
   heroTitle,
   itemTitle,
   linkInk,
-  sheet,
+  pageBody,
+  pageHero,
 } from './ui'
 
 const portfolioUrl = 'https://joelhagvall.com/projects'
@@ -33,15 +34,15 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <section className={heroBand}>
-        <div className="mx-auto w-full max-w-5xl px-6 pb-28 pt-24">
+      <section className={pageHero}>
+        <div className={heroInner}>
           <h1 className={`${heroTitle} sm:text-5xl`}>{t.title}</h1>
-          <p className={heroBodyOnCobalt}>{t.intro}</p>
+          <p className={heroBody}>{t.intro}</p>
         </div>
       </section>
 
-      <div className={sheet}>
-        <div className="mx-auto w-full max-w-3xl px-6 py-20">
+      <div className={pageBody}>
+        <div className="mx-auto w-full max-w-6xl px-6 py-16 *:max-w-3xl">
           {/* role="list": Safari drops list semantics under list-style: none. */}
           <ul role="list" className="space-y-16">
             {selectedProjects.map((project) => {
@@ -89,7 +90,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
                     <Dialog>
                       <DialogTrigger
                         aria-label={`${t.zoomLabel}: ${item.name}`}
-                        className="block w-full cursor-zoom-in rounded-2xl text-left"
+                        className="block w-full cursor-zoom-in rounded-md text-left"
                       >
                         <img
                           src={project.image.src[lang]}
@@ -98,11 +99,11 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
                           height={project.image.height}
                           loading="lazy"
                           decoding="async"
-                          className="w-full rounded-2xl border border-neutral-200 transition-colors duration-200 hover:border-cobalt motion-reduce:transition-none"
+                          className="w-full rounded-md border border-neutral-200 transition-colors duration-200 hover:border-cobalt motion-reduce:transition-none"
                         />
                       </DialogTrigger>
                       <DialogBackdrop className="fixed inset-0 z-40 bg-ink/70" />
-                      <DialogContent className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[min(92vw,1120px)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6">
+                      <DialogContent className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[min(92vw,1120px)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-md border border-neutral-200 bg-white p-4 sm:p-6">
                         <div className="flex items-center justify-between gap-4">
                           <DialogTitle
                             className="text-base font-semibold tracking-tight text-ink"
@@ -119,7 +120,7 @@ export function ProjectsPage({ lang }: { lang: Lang }) {
                           alt={item.imageAlt}
                           width={project.image.width}
                           height={project.image.height}
-                          className="mx-auto mt-4 max-h-[72vh] w-auto max-w-full rounded-xl border border-neutral-200"
+                          className="mx-auto mt-4 max-h-[72vh] w-auto max-w-full rounded-md border border-neutral-200"
                         />
                         {caption ? (
                           <DialogDescription className="mt-3 text-sm text-neutral-600">

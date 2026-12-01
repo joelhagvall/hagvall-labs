@@ -6,15 +6,16 @@ import {
   btnArrow,
   btnPrimary,
   externalLinkProps,
-  heroBand,
-  heroBodyOnCobalt,
+  heroBody,
+  heroInner,
   heroTitle,
+  itemBody,
+  itemTitle,
   linkCobalt,
   linkInk,
-  itemTitle,
-  itemBody,
+  pageBody,
+  pageHero,
   sectionTitleSm,
-  sheet,
 } from './ui'
 
 const copy = { sv: translations.sv.about, en: translations.en.about }
@@ -24,18 +25,18 @@ export function AboutPage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      {/* Static headline and intro on the band, like every page: nothing
+      {/* Static headline and intro, like every page: nothing
           may delay the LCP paint. */}
-      <section className={heroBand}>
-        <div className="mx-auto w-full max-w-5xl px-6 pb-28 pt-24">
+      <section className={pageHero}>
+        <div className={heroInner}>
           <h1 className={`${heroTitle} sm:text-5xl`}>{t.title}</h1>
-          <p className={heroBodyOnCobalt}>{t.intro}</p>
+          <p className={heroBody}>{t.intro}</p>
         </div>
       </section>
 
       {/* Personal introduction, followed by working methods and projects. */}
-      <div className={sheet}>
-        <article className="mx-auto w-full max-w-3xl px-6 py-20">
+      <div className={pageBody}>
+        <article className="mx-auto w-full max-w-6xl px-6 py-16 *:max-w-3xl">
           <div className="space-y-6 text-pretty text-lg leading-relaxed text-neutral-700">
             {t.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

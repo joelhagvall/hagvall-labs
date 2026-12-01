@@ -99,11 +99,51 @@
     "homeAria": "Hägvall Labs, Home"
   },
   "home": {
-    "heroKicker": "Custom Integrations and Reverse Engineering",
     "heroTitle": "Automation for Systems Without Off‑the‑Shelf Integrations.",
     "heroBody": "I connect legacy business systems, closed customer portals and modern tools, and automate steps that are still done by hand. I use AI where emails and documents need interpreting.",
     "ctaPrimary": "Tell Me About Your Systems",
     "ctaSecondary": "See What I’ve Built",
+    "demo": {
+      "note": "A booking portal in ASP.NET Web Forms, with no API. On the left as it looks, on the right as MCP tools.",
+      "url": "book.example.se/Booking.aspx",
+      "before": "Before",
+      "after": "After",
+      "formTitle": "Booking, step 2 of 4",
+      "fields": [
+        {
+          "label": "Room",
+          "value": "Laundry room 1"
+        },
+        {
+          "label": "Date",
+          "value": "2026-12-03"
+        },
+        {
+          "label": "Slot",
+          "value": "-- Choose slot --"
+        }
+      ],
+      "hint": "__VIEWSTATE must be posted back on every step.",
+      "next": "Next >",
+      "calls": [
+        {
+          "call": "available_slots",
+          "args": "date: \"2026-12-03\"",
+          "result": [
+            "07–10, 13–16, 19–22"
+          ]
+        },
+        {
+          "call": "book",
+          "args": "slot: \"19–22\"",
+          "result": [
+            "booked, quota 2 of 4 left",
+            "verified against the booking list"
+          ]
+        }
+      ],
+      "label": "Example: a booking portal without an API, before and after a custom MCP adapter"
+    },
     "buildsTitle": "Systems Without an API Can Still Be Connected.",
     "buildsBody": "When a legacy web portal, a business system or a public agency site lacks a ready-made connector, I analyze the interface and build it myself. Always with your access.",
     "buildsLink": "See Selected Projects",
@@ -137,8 +177,12 @@
         "body": "After evaluating the pilot, you decide whether to put the solution into operation with an agreed maintenance plan."
       }
     ],
-    "productBody": "I also build Maskera, which masks personal data before it reaches AI, right inside ChatGPT and Claude or in your own code.",
-    "productLink": "Read About Maskera",
+    "maskeraTitle": "I Also Build Maskera.",
+    "maskeraBody": "A browser extension that hides personal data before you send it to ChatGPT, Claude or Copilot. A Swedish AI model I trained myself finds the names, places and organizations that rules miss.",
+    "maskeraMore": "It also works for AI agents and as an npm package.",
+    "maskeraLink": "Read About Maskera",
+    "maskeraImageAlt": "Maskera in an AI chat: the name, personal identity number, town and phone number in a Swedish employment law question are replaced with placeholders before it is sent.",
+    "maskeraCaption": "Fictional data in a Swedish example. Masking runs locally in the browser.",
     "aboutTitle": "You Work Directly With Me.",
     "aboutP1": "I take the first call, carry out the feasibility study and build the integration.",
     "aboutMore": "More About Me and My Approach",

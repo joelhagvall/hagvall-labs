@@ -99,11 +99,51 @@
     "homeAria": "Hägvall Labs, startsida"
   },
   "home": {
-    "heroKicker": "Egna integrationer och reverse engineering",
     "heroTitle": "Automation där färdiga integrationer saknas.",
     "heroBody": "Jag kopplar ihop äldre verksamhetssystem, slutna kundportaler och moderna verktyg och automatiserar steg som i dag görs för hand. AI använder jag där mejl och dokument behöver tolkas.",
     "ctaPrimary": "Berätta om era system",
     "ctaSecondary": "Se vad jag byggt",
+    "demo": {
+      "note": "En bokningsportal i ASP.NET Web Forms, utan API. Till vänster som den ser ut, till höger som MCP-verktyg.",
+      "url": "boka.exempel.se/Bokning.aspx",
+      "before": "Före",
+      "after": "Efter",
+      "formTitle": "Bokning, steg 2 av 4",
+      "fields": [
+        {
+          "label": "Objekt",
+          "value": "Tvättstuga 1"
+        },
+        {
+          "label": "Datum",
+          "value": "2026-12-03"
+        },
+        {
+          "label": "Pass",
+          "value": "-- Välj pass --"
+        }
+      ],
+      "hint": "__VIEWSTATE måste skickas med varje postback.",
+      "next": "Nästa >",
+      "calls": [
+        {
+          "call": "lediga_pass",
+          "args": "datum: \"2026-12-03\"",
+          "result": [
+            "07–10, 13–16, 19–22"
+          ]
+        },
+        {
+          "call": "boka",
+          "args": "pass: \"19–22\"",
+          "result": [
+            "bokad, kvot 2 av 4 kvar",
+            "kontrollerat mot bokningslistan"
+          ]
+        }
+      ],
+      "label": "Exempel: en bokningsportal utan API före och efter en egen MCP-adapter"
+    },
     "buildsTitle": "System utan API går ändå att koppla ihop.",
     "buildsBody": "När en äldre webbportal, ett affärssystem eller en myndighetssida saknar färdig koppling analyserar jag gränssnittet och bygger den själv. Alltid med er åtkomst.",
     "buildsLink": "Se utvalda projekt",
@@ -137,8 +177,12 @@
         "body": "När piloten är utvärderad bestämmer ni om lösningen ska tas i drift med avtalad förvaltning."
       }
     ],
-    "productBody": "Jag bygger också Maskera, som maskerar personuppgifter innan de når AI, direkt i ChatGPT och Claude eller i egen kod.",
-    "productLink": "Läs om Maskera",
+    "maskeraTitle": "Jag bygger också Maskera.",
+    "maskeraBody": "Ett webbläsartillägg som döljer personuppgifter innan du skickar till ChatGPT, Claude eller Copilot. En svensk AI-modell som jag har tränat själv hittar namn, platser och organisationer som regler missar.",
+    "maskeraMore": "Finns också för AI-agenter och som npm-paket.",
+    "maskeraLink": "Läs om Maskera",
+    "maskeraImageAlt": "Maskera i en AI-chatt: namn, personnummer, ort och telefonnummer i en fråga om LAS byts mot platshållare innan frågan skickas.",
+    "maskeraCaption": "Fiktiva uppgifter. Maskeringen körs lokalt i webbläsaren.",
     "aboutTitle": "Du arbetar direkt med mig.",
     "aboutP1": "Jag tar första samtalet, gör förstudien och bygger integrationen.",
     "aboutMore": "Mer om mig och arbetssättet",

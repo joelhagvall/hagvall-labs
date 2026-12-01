@@ -10,7 +10,7 @@
     "generate-routes": "tsr generate",
     "build": "vite build && bun scripts/build-static.ts",
     "preview": "vite preview",
-    "serve:prod": "wrangler dev --port 4173",
+    "serve:prod": "wrangler dev --port 4173 --local-upstream localhost:4173",
     "deploy": "wrangler deploy",
     "build:brand": "bun scripts/build-brand.ts",
     "test": "bun test",
@@ -27,8 +27,7 @@
     "@ui-sdk/react": "0.1.0-beta.16",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwindcss": "^4.1.18",
-    "three": "^0.186.1"
+    "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
     "@tanstack/devtools-vite": "0.8.3",
@@ -38,7 +37,6 @@
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "@types/three": "^0.186.0",
     "@vitejs/plugin-react": "^6.0.1",
     "fontkit": "^2.0.4",
     "playwright-core": "^1.65.1",

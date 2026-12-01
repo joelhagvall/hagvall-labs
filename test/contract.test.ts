@@ -11,6 +11,7 @@ import {
   contactJsonLd,
   homeJsonLd,
   maskeraJsonLd,
+  maskeraModelMb,
   maskeraSite,
   maskeraVersion,
   pageHead,
@@ -262,6 +263,29 @@ describe('hagvall-labs offline contract and guard checks', () => {
       .sort()
 
     expect(auditRoutes).toEqual(expectedRoutes)
+  })
+
+  it('states the Maskera model size from maskeraModelMb everywhere', () => {
+    // The model size is copy in three places and JSON-LD in one; a stale
+    // hand-typed figure (43 MB after the 68 MB model shipped) is what this
+    // catches. CI checks maskeraModelMb itself against the maskera release.
+    const sources = {
+      'src/i18n/sv.json': JSON.stringify(svCopy),
+      'src/i18n/en.json': JSON.stringify(enCopy),
+      'src/i18n/maskera/sv.json': JSON.stringify(maskeraSvCopy),
+      'src/i18n/maskera/en.json': JSON.stringify(maskeraEnCopy),
+      'public/llms.txt': readFileSync(path.join(repoRoot, 'public/llms.txt'), 'utf8'),
+      'maskeraJsonLd(sv)': JSON.stringify(maskeraJsonLd('', 'sv')),
+      'maskeraJsonLd(en)': JSON.stringify(maskeraJsonLd('', 'en')),
+    }
+    let mentions = 0
+    for (const [source, text] of Object.entries(sources)) {
+      for (const match of text.matchAll(/\b(\d+) ?MB\b/g)) {
+        mentions++
+        expect(Number(match[1]), `${source}: "${match[0]}" should be ${maskeraModelMb} MB (maskeraModelMb in src/seo.ts)`).toBe(maskeraModelMb)
+      }
+    }
+    expect(mentions).toBeGreaterThanOrEqual(5)
   })
 
   it('keeps public/.well-known/security.txt Expires in the future', () => {

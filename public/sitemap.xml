@@ -17,6 +17,11 @@
       <image:loc>https://hagvall-labs.com/brand/og-image-sv.png</image:loc>
       <image:title>Hägvall Labs: automation av äldre och slutna system</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/maskera/extension-preview-1368.webp</image:loc>
+      <image:title>Maskera i en AI-chatt</image:title>
+      <image:caption>Maskera byter namn, personnummer och telefonnummer mot platshållare innan frågan skickas till AI.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://hagvall-labs.com/en</loc>
@@ -32,6 +37,11 @@
     <image:image>
       <image:loc>https://hagvall-labs.com/brand/og-image-en.png</image:loc>
       <image:title>Hägvall Labs: automation for legacy and closed systems</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hagvall-labs.com/maskera/extension-preview-1368.webp</image:loc>
+      <image:title>Maskera in an AI chat</image:title>
+      <image:caption>Maskera replaces names, personal identity numbers and phone numbers with placeholders before the question is sent to AI.</image:caption>
     </image:image>
   </url>
   <url>

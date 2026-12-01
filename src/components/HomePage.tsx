@@ -1,158 +1,202 @@
-import { useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { founderLinks, pagePaths } from '../seo'
 import type { Lang } from '../seo'
 import { copy } from '../i18n'
-import { BrandSymbol } from './BrandSymbol'
 import {
-  brandOnCobalt,
   btnPrimary,
-  btnPrimaryOnCobalt,
   btnSecondary,
-  btnSecondaryOnCobalt,
   externalLinkProps,
-  heroBand,
-  heroBodyOnCobalt,
   heroTitle,
   itemBody,
   itemTitle,
-  kickerOnCobalt,
   linkCobalt,
   linkInk,
+  pageBody,
+  pageHero,
   pageSection,
   sectionTitle,
-  sheet,
+  stepMarker,
 } from './ui'
 
-/** The hero symbol. SSR and first paint show the static SVG; once the page
-    has loaded and the browser is idle, the three.js scene (BrandScene.tsx,
-    its own lazily imported chunk) mounts over it and crossfades in. Only on
-    lg screens; small screens, Save-Data, reduced motion and browsers
-    without WebGL keep the SVG. The box has a
-    fixed aspect ratio, so the swap never shifts layout, and a canvas is
-    never an LCP candidate. */
-function BrandHero() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [ready, setReady] = useState(false)
+/* Screenshots for the three builds, in buildsItems order. They sit far
+   below the fold on every viewport and load lazily, so they never touch
+   LCP. The alt texts are the Projects page's, the same images. */
+const buildShots = [
+  { project: 'webForms', src: { sv: '/projects/eneo-tvatt.webp', en: '/projects/eneo-tvatt.webp' }, width: 1440, height: 977 },
+  { project: 'tillsynRadar', src: { sv: '/projects/tillsyn-radar-sv.webp', en: '/projects/tillsyn-radar-en.webp' }, width: 1440, height: 888 },
+  { project: 'localInbox', src: { sv: '/projects/local-inbox.webp', en: '/projects/local-inbox.webp' }, width: 1120, height: 560 },
+] as const
 
-  useEffect(() => {
-    const host = ref.current
-    // Only where the symbol is large (lg, the two-column hero): on a phone it
-    // is 128px, not worth 143 KB of three.js and a GPU context. Save-Data
-    // and reduced motion keep the SVG too.
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection
-    if (
-      !host ||
-      !window.matchMedia('(min-width: 1024px)').matches ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      connection?.saveData
-    ) {
-      return
-    }
-    let cancelled = false
-    let dispose: (() => void) | undefined
-    let cancelIdle = () => {}
-    const mount = () => {
-      import('./BrandScene')
-        .then(({ mountBrandScene }) => {
-          if (!cancelled) dispose = mountBrandScene(host, () => setReady(true))
-        })
-        .catch(() => {
-          // Chunk failed to load: the SVG stays, nothing else to do.
-        })
-    }
-    const whenIdle = () => {
-      if (typeof window.requestIdleCallback === 'function') {
-        const id = window.requestIdleCallback(mount, { timeout: 3000 })
-        cancelIdle = () => window.cancelIdleCallback(id)
-      } else {
-        const id = window.setTimeout(mount, 1500)
-        cancelIdle = () => window.clearTimeout(id)
-      }
-    }
-    if (document.readyState === 'complete') whenIdle()
-    else window.addEventListener('load', whenIdle, { once: true })
-    return () => {
-      cancelled = true
-      window.removeEventListener('load', whenIdle)
-      cancelIdle()
-      dispose?.()
-    }
-  }, [])
-
+/** The hero's demo: a legacy Web Forms booking step next to the MCP calls
+    that replace it, on the one cobalt surface of the site. Plain markup,
+    no image and no form controls (it is an illustration, nothing here is
+    interactive), so it paints with the text and costs no request. */
+function DemoStage({ lang }: { lang: Lang }) {
+  const d = copy[lang].home.demo
   return (
-    <div ref={ref} className="relative aspect-square w-32 sm:w-44 lg:w-full">
-      {/* p-[5%]: the SVG's viewBox gives the symbol 89% of the box, the 3D
-          camera 80%, so the two match through the crossfade. */}
-      <div
-        className={`absolute inset-0 p-[5%] transition-opacity duration-500 motion-reduce:transition-none ${brandOnCobalt} ${ready ? 'opacity-0' : ''}`}
-      >
-        <BrandSymbol size={352} className="size-full" />
+    <figure
+      aria-label={d.label}
+      className="m-0 overflow-hidden rounded-md bg-cobalt px-4 pt-6 sm:px-10 sm:pt-10 lg:px-14 lg:pt-12"
+    >
+      <figcaption className="mb-5 max-w-2xl text-pretty text-sm leading-relaxed text-white/85 sm:text-[15px]">
+        {d.note}
+      </figcaption>
+      <div className="rounded-t-md bg-white text-ink shadow-stage">
+        <div
+          aria-hidden="true"
+          className="flex items-center gap-2 border-b border-neutral-200 px-4 py-2.5 font-mono text-xs text-neutral-500"
+        >
+          <span className="size-2 rounded-full bg-neutral-200" />
+          <span className="size-2 rounded-full bg-neutral-200" />
+          <span className="mr-1 size-2 rounded-full bg-neutral-200" />
+          {d.url}
+        </div>
+        <div className="grid md:grid-cols-2">
+          <div className="px-5 pb-8 pt-5 sm:px-7">
+            <p className="mb-3.5 text-xs font-medium text-neutral-500">{d.before}</p>
+            {/* An old-school Web Forms step, drawn in its own period style. */}
+            <div className="border border-neutral-300 font-[Tahoma,Verdana,sans-serif] text-xs">
+              <p className="border-b border-neutral-300 bg-neutral-200 px-2 py-1.5 font-bold">
+                {d.formTitle}
+              </p>
+              <dl className="m-0 grid gap-2 px-2 py-2.5">
+                {d.fields.map((field) => (
+                  <div key={field.label} className="flex items-center justify-between gap-2">
+                    <dt>{field.label}</dt>
+                    <dd className="m-0 w-32 border border-neutral-400 bg-white px-1 py-0.5">
+                      {field.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="px-2 text-[11px] text-neutral-600">{d.hint}</p>
+              <p className="flex justify-end px-2 pb-2.5 pt-2">
+                <span className="border border-neutral-500 bg-neutral-100 px-3 py-0.5">
+                  {d.next}
+                </span>
+              </p>
+            </div>
+          </div>
+          <div className="border-t border-neutral-200 bg-neutral-50 px-5 pb-8 pt-5 sm:px-7 md:border-l md:border-t-0">
+            <p className="mb-3.5 text-xs font-medium text-neutral-500">{d.after}</p>
+            <pre className="m-0 whitespace-pre-wrap font-mono text-[13px] leading-[1.75]">
+              {d.calls.map((c, i) => (
+                <code key={c.call} className="block">
+                  {i > 0 ? '\n' : ''}
+                  <span className="font-semibold">{c.call}</span>({c.args})
+                  {c.result.map((line) => (
+                    <span key={line} className="block text-neutral-600">
+                      → {line}
+                    </span>
+                  ))}
+                </code>
+              ))}
+            </pre>
+          </div>
+        </div>
       </div>
-    </div>
+    </figure>
   )
 }
 
 export function HomePage({ lang }: { lang: Lang }) {
   const t = copy[lang].home
+  const projects = copy[lang].projects.items
 
   return (
     <>
-      <section className={heroBand}>
-        <div className="mx-auto grid w-full max-w-5xl gap-10 px-6 pb-24 pt-12 md:pb-28 md:pt-20 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-center">
+      <section className={pageHero}>
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 pb-12 pt-14 md:pt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-14">
+          <h1 className={`${heroTitle} sm:text-5xl lg:text-6xl`}>{t.heroTitle}</h1>
           <div>
-            <p className={`mb-4 ${kickerOnCobalt}`}>{t.heroKicker}</p>
-            <h1 className={`${heroTitle} sm:text-6xl`}>{t.heroTitle}</h1>
-            <p className={heroBodyOnCobalt}>{t.heroBody}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link to={pagePaths.contact[lang]} className={btnPrimaryOnCobalt}>
+            <p className="max-w-xl text-pretty leading-relaxed text-neutral-600 sm:text-lg">{t.heroBody}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link to={pagePaths.contact[lang]} className={btnPrimary}>
                 {t.ctaPrimary}
               </Link>
-              <Link
-                to={pagePaths.projects[lang]}
-                className={btnSecondaryOnCobalt}
-              >
+              <Link to={pagePaths.projects[lang]} className={btnSecondary}>
                 {t.ctaSecondary}
               </Link>
             </div>
           </div>
-          <div aria-hidden="true" className="hidden lg:block">
-            <BrandHero />
-          </div>
+        </div>
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <DemoStage lang={lang} />
         </div>
       </section>
 
-      <div className={sheet}>
-        <section
-          className={`${pageSection} grid gap-10 md:grid-cols-2 md:items-start md:gap-16`}
-        >
-          <div>
+      <div className={pageBody}>
+        <section className={pageSection}>
+          <div className="max-w-2xl">
             <h2 className={sectionTitle}>{t.buildsTitle}</h2>
             <p className="mt-5 text-pretty text-lg leading-relaxed text-neutral-600">
               {t.buildsBody}
             </p>
-            <Link
-              to={pagePaths.projects[lang]}
-              className={`mt-8 ${btnSecondary}`}
-            >
-              {t.buildsLink}
+          </div>
+          {/* role="list": Safari drops list semantics under list-style: none. */}
+          <ul role="list" className="mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
+            {t.buildsItems.map((item, index) => {
+              const shot = buildShots[index]
+              return (
+                <li key={item.title}>
+                  {shot ? (
+                    <img
+                      src={shot.src[lang]}
+                      alt={projects[shot.project].imageAlt}
+                      width={shot.width}
+                      height={shot.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full rounded-md border border-neutral-200 object-cover object-left-top"
+                    />
+                  ) : null}
+                  <h3 className={`mt-5 ${itemTitle}`}>{item.title}</h3>
+                  <p className={itemBody}>{item.body}</p>
+                </li>
+              )
+            })}
+          </ul>
+          <Link to={pagePaths.projects[lang]} className={`mt-12 ${btnSecondary}`}>
+            {t.buildsLink}
+          </Link>
+        </section>
+
+        {/* The product next to the services: a real extension capture
+            (public/maskera/, copied from the maskera repo's capture:hero
+            output). Both languages show the Swedish example, like the
+            Maskera page: the product masks Swedish data. Below the fold,
+            so the lazy image never touches LCP. */}
+        <section
+          className={`${pageSection} grid gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:items-center md:gap-14`}
+        >
+          <div>
+            <h2 className={sectionTitle}>{t.maskeraTitle}</h2>
+            <p className="mt-5 text-pretty text-lg leading-relaxed text-neutral-600">
+              {t.maskeraBody}
+            </p>
+            <p className="mt-4 text-pretty leading-relaxed text-neutral-600">
+              {t.maskeraMore}
+            </p>
+            <Link to={pagePaths.maskera[lang]} className={`mt-8 ${btnSecondary}`}>
+              {t.maskeraLink}
             </Link>
           </div>
-          <div className="rounded-3xl bg-neutral-50 p-6 sm:p-8">
-            {/* role="list": Safari drops list semantics under list-style: none. */}
-            <ul role="list" className="space-y-6">
-              {t.buildsItems.map((item) => (
-                <li key={item.title}>
-                  <h3 className="font-semibold">{item.title}</h3>
-                  <p className="mt-1 text-pretty text-sm leading-relaxed text-neutral-600">
-                    {item.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <figure className="m-0">
+            <img
+              src="/maskera/extension-preview-1368.webp"
+              srcSet="/maskera/extension-preview-660.webp 660w, /maskera/extension-preview-1368.webp 1368w"
+              sizes="(min-width: 1024px) 640px, (min-width: 768px) 60vw, 100vw"
+              alt={t.maskeraImageAlt}
+              width={1368}
+              height={834}
+              loading="lazy"
+              decoding="async"
+              className="w-full rounded-md border border-neutral-200"
+            />
+            <figcaption className="mt-3 text-sm text-neutral-600">
+              {t.maskeraCaption}
+            </figcaption>
+          </figure>
         </section>
 
         <section id="services" className={`${pageSection} scroll-mt-20`}>
@@ -163,15 +207,10 @@ export function HomePage({ lang }: { lang: Lang }) {
           <ol role="list" className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {t.pilotSteps.map((step, index) => (
               <li key={step.title}>
-                <div aria-hidden="true" className="flex items-center gap-4">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-cobalt text-sm font-semibold text-cobalt tabular-nums">
-                    {index + 1}
-                  </span>
-                  {index < t.pilotSteps.length - 1 ? (
-                    <span className="hidden h-0.5 flex-1 bg-cobalt/20 sm:block" />
-                  ) : null}
-                </div>
-                <h3 className={`mt-5 ${itemTitle}`}>{step.title}</h3>
+                <span aria-hidden="true" className={stepMarker}>
+                  {index + 1}
+                </span>
+                <h3 className={`mt-3 ${itemTitle}`}>{step.title}</h3>
                 <p className={itemBody}>{step.body}</p>
               </li>
             ))}
@@ -179,30 +218,10 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         <section className={pageSection}>
-          <h2 className={sectionTitle}>{t.aboutTitle}</h2>
-          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-            <img
-              src="/joel-hagvall.webp"
-              alt="Joel Hägvall"
-              width={112}
-              height={112}
-              loading="lazy"
-              decoding="async"
-              className="h-28 w-28 shrink-0 rounded-2xl object-cover"
-            />
+          <div className="grid gap-8 border-t border-ink pt-10 md:grid-cols-2 md:gap-14">
             <div>
-              <p className="font-medium">
-                <a
-                  href={founderLinks.site}
-                  {...externalLinkProps}
-                  className={linkInk}
-                  translate="no"
-                >
-                  Joel Hägvall
-                </a>
-              </p>
-              <p className="text-sm text-neutral-600">{t.aboutRole}</p>
-              <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-neutral-600">
+              <h2 className={sectionTitle}>{t.aboutTitle}</h2>
+              <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-neutral-600">
                 {t.aboutP1}
               </p>
               <p className="mt-4 leading-relaxed">
@@ -210,16 +229,33 @@ export function HomePage({ lang }: { lang: Lang }) {
                   {t.aboutMore}
                 </Link>
               </p>
-              <p className="mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-neutral-600">
-                {t.productBody}{' '}
-                <Link to={pagePaths.maskera[lang]} className={linkCobalt}>
-                  {t.productLink}
-                </Link>
-              </p>
-              <Link
-                to={pagePaths.contact[lang]}
-                className={`mt-8 ${btnPrimary}`}
-              >
+            </div>
+            <div className="flex flex-col gap-6 md:pt-2">
+              <div className="flex items-center gap-4">
+                <img
+                  src="/joel-hagvall.webp"
+                  alt="Joel Hägvall"
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-16 shrink-0 rounded-full object-cover"
+                />
+                <div>
+                  <p className="font-medium">
+                    <a
+                      href={founderLinks.site}
+                      {...externalLinkProps}
+                      className={linkInk}
+                      translate="no"
+                    >
+                      Joel Hägvall
+                    </a>
+                  </p>
+                  <p className="text-sm text-neutral-600">{t.aboutRole}</p>
+                </div>
+              </div>
+              <Link to={pagePaths.contact[lang]} className={`self-start ${btnPrimary}`}>
                 {t.aboutCta}
               </Link>
             </div>

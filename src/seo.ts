@@ -32,6 +32,14 @@ export const maskeraSite = {
 // (scripts/check-maskera-version.ts), so bump it then.
 export const maskeraVersion = '0.15.0'
 
+// Size in MB (bytes / 1e6, rounded) of the shipped maskera-sv-ner q4 ONNX
+// file, the figure maskera.dev shows. CI compares it with
+// artifact.bytes in the maskera repo's docs/benchmark-release.json
+// (scripts/check-maskera-version.ts), and a contract test requires every
+// "NN MB" in the copy and llms.txt to match it, so bump it with a model
+// release.
+export const maskeraModelMb = 68
+
 export const privacyUpdatedIso = '2026-10-22'
 
 export const automatePostUrl = 'https://joelhagvall.com/blog/automate-everything'
@@ -420,8 +428,8 @@ export function maskeraJsonLd(
         inLanguage: 'sv',
         description:
           lang === 'sv'
-            ? 'Svensk NER-modell på 43 MB för lokal detektion av namn, platser, organisationer och gatuadresser i fri text.'
-            : '43 MB Swedish NER model for local detection of names, places, organizations and street addresses in free text.',
+            ? `Svensk NER-modell på ${maskeraModelMb} MB för lokal detektion av namn, platser, organisationer och gatuadresser i fri text.`
+            : `${maskeraModelMb} MB Swedish NER model for local detection of names, places, organizations and street addresses in free text.`,
         creator: { '@id': `${site}/#founder` },
         publisher: { '@id': `${site}/#organization` },
         isPartOf: { '@id': appId },

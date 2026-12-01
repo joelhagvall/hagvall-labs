@@ -2,13 +2,14 @@ import { contactEmail, privacyUpdatedIso } from '../seo'
 import type { Lang } from '../seo'
 import {
   externalLinkProps,
-  heroBand,
-  heroBodyOnCobalt,
+  heroBody,
+  heroInner,
   heroTitle,
-  kickerOnCobalt,
+  kicker,
   linkInk,
+  pageBody,
+  pageHero,
   sectionTitleSm,
-  sheet,
 } from './ui'
 
 const updatedAt = new Date(`${privacyUpdatedIso}T12:00:00Z`)
@@ -165,11 +166,11 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <section className={heroBand}>
-        <div className="mx-auto w-full max-w-5xl px-6 pb-28 pt-24">
-          <p className={`mb-4 ${kickerOnCobalt}`}>{t.kicker}</p>
+      <section className={pageHero}>
+        <div className={heroInner}>
+          <p className={`mb-4 ${kicker}`}>{t.kicker}</p>
           <h1 className={`${heroTitle} sm:text-5xl`}>{t.title}</h1>
-          <p className={heroBodyOnCobalt}>{t.intro}</p>
+          <p className={heroBody}>{t.intro}</p>
           <p className="mt-6 text-sm text-white/75">
             {t.updatedLabel}:{' '}
             <time dateTime={privacyUpdatedIso}>{updated}</time>
@@ -177,9 +178,8 @@ export function PrivacyPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* The white sheet rolls over the band. */}
-      <div className={sheet}>
-        <article className="mx-auto w-full max-w-3xl px-6 py-20">
+      <div className={pageBody}>
+        <article className="mx-auto w-full max-w-6xl px-6 py-16 *:max-w-3xl">
           {sections.map((section, index) => (
             <section
               key={section.title}

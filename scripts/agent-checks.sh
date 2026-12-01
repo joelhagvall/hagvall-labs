@@ -109,6 +109,12 @@ echo "== alternate representation and discovery links"
 lnk=$(header_of link "$BASE/")
 sig=$(header_of content-signal "$BASE/")
 case "$lnk" in *'rel="canonical"'*) pass "HTML Link header advertises canonical" ;; *) fail "HTML Link header missing canonical (got '$lnk')" ;; esac
+# The header canonical must equal the HTML <link rel="canonical">. Plain
+# `wrangler dev` rewrites the route host to localhost in response headers,
+# which splits them and drops Lighthouse SEO to 92: serve:prod passes
+# --local-upstream so the local server answers exactly like production.
+html_canon=$(curl -s "$BASE/" | grep -o '<link rel="canonical" href="[^"]*"' | sed 's/.*href="//; s/"$//')
+case "$lnk" in *"<$html_canon>; rel=\"canonical\""*) pass "Link canonical matches HTML canonical ($html_canon)" ;; *) fail "Link canonical differs from HTML canonical '$html_canon' (got '$lnk')" ;; esac
 case "$lnk" in *'type="text/markdown"'*) pass "HTML Link header advertises markdown" ;; *) fail "HTML Link header missing markdown alternate (got '$lnk')" ;; esac
 case "$lnk" in *'hreflang="en"'*) pass "HTML Link header advertises hreflang alternate" ;; *) fail "HTML Link header missing hreflang alternate (got '$lnk')" ;; esac
 case "$lnk" in *llms.txt*'rel="describedby"'*) pass "HTML Link header advertises llms.txt" ;; *) fail "HTML Link header missing llms.txt describedby (got '$lnk')" ;; esac

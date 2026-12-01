@@ -40,7 +40,7 @@
   "detectGroups": [
     {
       "title": "Fri text",
-      "body": "Min egen svenska AI-modell på 43 MB hittar det som regler missar, även i gemener, versaler och genitiv.",
+      "body": "Min egen svenska AI-modell på 68 MB hittar det som regler missar, även i gemener, versaler och genitiv.",
       "items": {
         "NAMN": "Namn",
         "PLATS": "Platser",

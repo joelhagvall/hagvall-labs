@@ -9,19 +9,18 @@ import type { Lang } from '../seo'
 import {
   btnArrow,
   btnPrimary,
-  btnPrimaryOnCobalt,
   btnSecondary,
-  btnSecondaryOnCobalt,
   externalLinkProps,
-  heroBand,
-  heroBodyOnCobalt,
+  heroBody,
+  heroInner,
   heroTitle,
   itemBody,
   itemTitle,
   linkInk,
+  pageBody,
+  pageHero,
   pageSection,
   sectionTitle,
-  sheet,
 } from './ui'
 
 /* The preview uses Maskera’s token colours and placeholders. Each pill
@@ -113,13 +112,13 @@ function MaskPreview({ lang }: { lang: Lang }) {
   }, [])
 
   return (
-    <div ref={ref} className="on-white min-w-0 rounded-xl border border-neutral-200 bg-white p-5 text-ink">
+    <div ref={ref} className="min-w-0 rounded-md border border-neutral-200 bg-white p-5 text-ink">
       <div className="mask-demo-control mb-5">
         <SegmentedControl<keyof typeof examples>
           aria-label={t.example}
           value={example}
           onValueChange={value => { if (value !== null) setExample(value) }}
-          className="grid grid-cols-[2fr_3fr] gap-1 rounded-lg border border-neutral-200 p-1"
+          className="grid grid-cols-[2fr_3fr] gap-1 rounded-md border border-neutral-200 p-1"
         >
           {(['freeText', 'structured'] as const).map(key => (
             <SegmentedControlItem
@@ -133,7 +132,7 @@ function MaskPreview({ lang }: { lang: Lang }) {
         </SegmentedControl>
       </div>
       <Tabs defaultValue="masked">
-        <TabsList aria-label={t.view} className="mask-demo-control inline-flex rounded-lg bg-neutral-100 p-1">
+        <TabsList aria-label={t.view} className="mask-demo-control inline-flex rounded-md bg-neutral-100 p-1">
           {views.map(view => (
             <TabsTab key={view} value={view} className="rounded-md px-3 py-2 text-sm font-medium hover:text-cobalt aria-selected:bg-white aria-selected:text-cobalt aria-selected:shadow-flat-sm">
               {t[view]}
@@ -306,19 +305,18 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      {/* Hero with the masking preview on the cobalt band. The headline
-          stays static so nothing delays the LCP paint; the white preview
-          card pops straight off the band. */}
-      <section className={heroBand}>
-        <div className="mx-auto grid w-full max-w-5xl items-center gap-12 px-6 pb-28 pt-24 md:grid-cols-2">
+      {/* Hero with the masking preview. The headline stays static so
+          nothing delays the LCP paint. */}
+      <section className={pageHero}>
+        <div className={`${heroInner} grid items-center gap-12 md:grid-cols-2`}>
           <div>
             <h1 className={`${heroTitle} sm:text-5xl`}>{t.heroTitle}</h1>
-            <p className={heroBodyOnCobalt}>{t.heroBody}</p>
+            <p className={heroBody}>{t.heroBody}</p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href={maskeraSite.home[lang]}
                 {...externalLinkProps}
-                className={btnPrimaryOnCobalt}
+                className={btnPrimary}
                 translate="no"
               >
                 {t.ctaVisit}
@@ -326,7 +324,7 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
                   ↗
                 </span>
               </a>
-              <Link to={pagePaths.contact[lang]} className={btnSecondaryOnCobalt}>
+              <Link to={pagePaths.contact[lang]} className={btnSecondary}>
                 {t.ctaDemo}
               </Link>
             </div>
@@ -335,9 +333,7 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* The white sheet rolls over the band. Sections are separated by
-          space, not rules. */}
-      <div className={sheet}>
+      <div className={pageBody}>
         {/* The three products, plain text with one link out to the plan
             comparison: prices and quotas live on maskera.dev only. */}
         <section className={pageSection}>
@@ -368,7 +364,7 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
         <section className={pageSection}>
           <h2 className={sectionTitle}>{t.fitTitle}</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-[minmax(0,16rem)_auto_minmax(0,1fr)] md:items-center md:gap-8">
-            <div className="rounded-xl border border-neutral-200 p-5">
+            <div className="rounded-md border border-neutral-200 p-5">
               <p className="text-xs font-medium text-neutral-500">
                 {t.previewBefore}
               </p>
@@ -386,7 +382,7 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
               <FlowArrow />
               <span
                 translate="no"
-                className="rounded-full bg-cobalt px-4 py-2 text-sm font-medium text-white"
+                className="rounded-md bg-cobalt px-4 py-2 text-sm font-medium text-white"
               >
                 Maskera
               </span>
@@ -464,8 +460,8 @@ export function MaskeraPage({ lang }: { lang: Lang }) {
         {/* Open source: the trust argument is that the code, package and model
             are public, so the links are the content of this section. The
             page's one tinted surface. */}
-        <section className="mx-auto w-full max-w-5xl px-6">
-          <div className="rounded-3xl bg-neutral-50 p-6 sm:p-10 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-12">
+        <section className="mx-auto w-full max-w-6xl px-6">
+          <div className="rounded-md bg-neutral-50 p-6 sm:p-10 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-12">
             <div>
               <h2 className={sectionTitle}>{t.openTitle}</h2>
               <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-neutral-600">
