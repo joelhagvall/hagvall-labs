@@ -1,7 +1,6 @@
 {
   "heroTitle": "Can Your System Without an API Be Connected?",
-  "heroBody": "Answer six short questions for an instant assessment of integration path, risks and safeguards. No signup and nothing is stored.",
-  "formTitle": "Describe the Workflow",
+  "heroBody": "Six questions give an instant assessment of integration path, risks and safeguards. Answers stay in your browser.",
   "questions": {
     "access": {
       "label": "1. How do you access the system today?",
@@ -52,7 +51,6 @@
       }
     }
   },
-  "resultTitle": "Instant Assessment",
   "verdicts": {
     "blocked": {
       "title": "Pause and Clarify Contract Terms First",
@@ -84,19 +82,18 @@
     "termsCheck": "Review of permissions, data handling and vendor terms as step 1 of the feasibility study.",
     "monitoring": "Structured logs and schema checks that alert early if the upstream interface changes."
   },
-  "linksHeading": "Related Reading",
   "links": {
     "systems": "How I Connect Systems Without an API",
     "mcp": "MCP Integration for Business Systems",
     "maskera": "Mask Personal Data Before AI",
     "projects": "See Selected Projects"
   },
-  "briefHeading": "Ready-to-Send Email Brief",
   "copyBriefBtn": "Copy Summary",
   "copiedBriefBtn": "Copied!",
   "openMailBtn": "Open in Mail App",
   "mailSubject": "Feasibility check: system integration",
   "briefIntro": "Hi Joel, here is our situation from the feasibility check on hagvall-labs.com:",
-  "briefOutro": "Systems we use (fill in): ",
-  "noJsNote": "This checklist runs entirely in your browser without signup. Without JavaScript, you can email your answers to the questions above directly to me."
+  "briefVerdictLabel": "Assessment",
+  "briefOutro": "Systems we use: ",
+  "noJsNote": "Email your answers to the questions above directly if you browse without JavaScript."
 }

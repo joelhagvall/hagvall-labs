@@ -19,7 +19,7 @@
     }
   ],
   "safeguardsTitle": "Säkerhetskontroller i varje MCP-server",
-  "safeguardsIntro": "En AI-modell ska aldrig få fri åtkomst mot ett verksamhetssystem. Regler och begränsningar ligger i koden runt verktyget, inte bara i en prompt.",
+  "safeguardsIntro": "Regler och begränsningar ligger i koden runt verktyget, inte i en prompt.",
   "safeguardsHeaders": {
     "control": "Kontroll",
     "prevents": "Vad den förhindrar",
@@ -64,7 +64,7 @@
       "answer": "Ja. Jag har byggt MCP-kopplingar som anropas direkt inifrån Eneo mot både egna databaser, myndighetsdata och äldre webbportaler, med strukturerade tabellsvar och källänkar."
     },
     {
-      "question": "Kan ni bygga en MCP-server även om vårt system saknar API?",
+      "question": "Kan du bygga en MCP-server även om vårt system saknar API?",
       "answer": "Ja. Då analyserar jag systemets exporter eller webbtrafik inom er avtalade åtkomst, bygger en egen adapter och lägger MCP-verktygen ovanpå den."
     },
     {
@@ -72,7 +72,7 @@
       "answer": "Vi börjar med ett kostnadsfritt samtal och en betald teknisk förstudie till fast pris, normalt klar på 3–5 arbetsdagar. En första pilot byggs ofta som read-only mot testdata eller avgränsad åtkomst innan något skrivande verktyg aktiveras."
     }
   ],
-  "closing": "Vill ni ge era AI-verktyg kontrollerad åtkomst till ett internt system? Skriv några rader om systemet och hur det ska användas.",
+  "closing": "Vill ni ge era AI-verktyg kontrollerad åtkomst till ett internt system?",
   "closingCta": "Berätta om era system",
   "toolCta": "Gör en snabb förstudie-koll"
 }

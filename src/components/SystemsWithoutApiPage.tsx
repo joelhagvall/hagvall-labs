@@ -53,12 +53,7 @@ export function SystemsWithoutApiPage({ lang }: { lang: Lang }) {
         </section>
 
         <section className={pageSection}>
-          <div className="max-w-2xl">
-            <h2 className={sectionTitle}>{t.compareTitle}</h2>
-            <p className="mt-5 text-pretty text-lg leading-relaxed text-neutral-600">
-              {t.compareIntro}
-            </p>
-          </div>
+          <h2 className={sectionTitle}>{t.compareTitle}</h2>
           <div className="mt-10 overflow-x-auto">
             <table className="w-full min-w-[36rem] border-collapse text-left text-sm leading-relaxed">
               <thead>

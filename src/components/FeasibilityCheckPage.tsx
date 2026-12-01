@@ -19,7 +19,6 @@ import {
   pageBody,
   pageHero,
   pageSection,
-  sectionTitle,
 } from './ui'
 
 type QuestionKey = keyof FeasibilityAnswers
@@ -59,7 +58,7 @@ export function FeasibilityCheckPage({ lang }: { lang: Lang }) {
       return `- ${q.label} ${optionLabel}`
     }),
     '',
-    `${t.resultTitle}: ${verdict.title}`,
+    `${t.briefVerdictLabel}: ${verdict.title}`,
     '',
     t.briefOutro,
   ]
@@ -90,8 +89,7 @@ export function FeasibilityCheckPage({ lang }: { lang: Lang }) {
         <section className={pageSection}>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
             <div>
-              <h2 className={sectionTitle}>{t.formTitle}</h2>
-              <div className="mt-8 space-y-8">
+              <div className="space-y-8">
                 {questionOrder.map((key) => {
                   const q = t.questions[key]
                   const entries = Object.entries(q.options) as Array<[string, string]>
@@ -138,10 +136,7 @@ export function FeasibilityCheckPage({ lang }: { lang: Lang }) {
                 copyable email brief, sticky on large screens. */}
             <aside className="rounded-md border border-neutral-200 bg-neutral-50 p-6 sm:p-8 lg:sticky lg:top-24">
               <div aria-live="polite">
-                <p className="text-xs font-medium text-neutral-500">
-                  {t.resultTitle}
-                </p>
-                <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight text-ink">
+                <h2 className="text-balance text-2xl font-semibold tracking-tight text-ink">
                   {verdict.title}
                 </h2>
                 <p className="mt-3 text-pretty leading-relaxed text-neutral-700">
@@ -163,10 +158,7 @@ export function FeasibilityCheckPage({ lang }: { lang: Lang }) {
               )}
 
               <div className="mt-6 border-t border-neutral-200 pt-6">
-                <h3 className="text-sm font-semibold text-ink">
-                  {t.linksHeading}
-                </h3>
-                <ul role="list" className="mt-3 space-y-2 text-sm">
+                <ul role="list" className="space-y-2 text-sm">
                   <li>
                     <Link to={pagePaths.systemsWithoutApi[lang]} className={linkCobalt}>
                       {t.links.systems}
@@ -195,10 +187,7 @@ export function FeasibilityCheckPage({ lang }: { lang: Lang }) {
               </div>
 
               <div className="mt-6 border-t border-neutral-200 pt-6">
-                <h3 className="text-sm font-semibold text-ink">
-                  {t.briefHeading}
-                </h3>
-                <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-md border border-neutral-200 bg-white p-3 font-mono text-xs leading-relaxed text-neutral-700">
+                <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-md border border-neutral-200 bg-white p-3 font-mono text-xs leading-relaxed text-neutral-700">
                   {briefText}
                 </pre>
                 <div className="mt-4 flex flex-wrap items-center gap-3">

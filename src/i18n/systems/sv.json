@@ -19,7 +19,6 @@
     }
   ],
   "compareTitle": "Egen adapter jämfört med RPA",
-  "compareIntro": "RPA-verktyg som Power Automate och UiPath passar ibland bra, men när ett flöde körs mot en webbportal eller ska anropas av andra system eller AI blir en egen adapter ofta både stabilare och enklare att förvalta.",
   "compareHeaders": {
     "aspect": "Aspekt",
     "rpa": "RPA (klickrobot)",
@@ -51,7 +50,7 @@
   "notFitItems": [
     {
       "title": "Det finns redan ett fungerande API eller export",
-      "body": "Då använder vi det i första hand. Reverse engineering är en lösning när dokumenterade vägar saknas, inte ett mål i sig."
+      "body": "Då bygger jag mot det i första hand."
     },
     {
       "title": "Avtalet förbjuder automatiserad åtkomst",
@@ -87,7 +86,7 @@
       "answer": "Vi börjar med ett kostnadsfritt första samtal. Därefter kan ni beställa en teknisk förstudie till fast pris, normalt klar på 3–5 arbetsdagar, där ni får en skriftlig bedömning av åtkomst, genomförbarhet, risker och underhållsbehov innan ni bestämmer er för en pilot."
     }
   ],
-  "closing": "Har ni ett system utan API som kräver manuellt arbete varje vecka? Beskriv kort vilka system det gäller.",
+  "closing": "Har ni ett system utan API som kräver manuellt arbete varje vecka?",
   "closingCta": "Berätta om era system",
   "toolCta": "Gör en snabb förstudie-koll"
 }

@@ -1,7 +1,6 @@
 {
   "heroTitle": "Går ert system utan API att koppla ihop?",
-  "heroBody": "Svara på sex korta frågor för en direkt bedömning av integrationsspår, risker och säkerhetskontroller. Ingen inloggning och inget sparas.",
-  "formTitle": "Beskriv arbetsflödet",
+  "heroBody": "Sex frågor ger direkt bedömning av integrationsspår, risker och kontroller. Svaren stannar i webbläsaren.",
   "questions": {
     "access": {
       "label": "1. Hur kommer ni åt systemet i dag?",
@@ -52,7 +51,6 @@
       }
     }
   },
-  "resultTitle": "Direkt bedömning",
   "verdicts": {
     "blocked": {
       "title": "Avvakta och klarlägg avtalet först",
@@ -84,19 +82,18 @@
     "termsCheck": "Genomgång av behörighet, datahantering och leverantörsvillkor som steg 1 i förstudien.",
     "monitoring": "Strukturerade loggar och schema-kontroller som larmar direkt om gränssnittet ändras."
   },
-  "linksHeading": "Relevanta fördjupningar",
   "links": {
     "systems": "Så kopplar jag system utan API",
     "mcp": "MCP-integration för svenska system",
     "maskera": "Maskera personuppgifter före AI",
     "projects": "Se utvalda projekt"
   },
-  "briefHeading": "Färdig text att mejla mig",
   "copyBriefBtn": "Kopiera sammanfattning",
   "copiedBriefBtn": "Kopierat!",
   "openMailBtn": "Öppna i mejlprogram",
   "mailSubject": "Förstudie-koll: systemintegration",
   "briefIntro": "Hej Joel, här är vårt läge från förstudie-kollen på hagvall-labs.com:",
-  "briefOutro": "System vi använder (fyll i): ",
-  "noJsNote": "Verktyget körs helt i webbläsaren utan inloggning. Utan JavaScript kan du mejla svaren på frågorna ovan direkt till mig."
+  "briefVerdictLabel": "Bedömning",
+  "briefOutro": "System vi använder: ",
+  "noJsNote": "Mejla svaren på frågorna ovan direkt till mig om du kör utan JavaScript."
 }

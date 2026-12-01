@@ -19,7 +19,6 @@
     }
   ],
   "compareTitle": "Custom Adapter vs. RPA",
-  "compareIntro": "RPA tools like Power Automate and UiPath can be the right choice in some settings, but when a workflow targets a web portal or needs to be called by other systems or AI, a custom adapter is often more reliable and simpler to maintain.",
   "compareHeaders": {
     "aspect": "Aspect",
     "rpa": "RPA (UI Bot)",
@@ -51,7 +50,7 @@
   "notFitItems": [
     {
       "title": "A working API or export already exists",
-      "body": "Then we use that first. Reverse engineering is for when documented interfaces are missing, not an end in itself."
+      "body": "Then I build against that first."
     },
     {
       "title": "The contract prohibits automated access",
@@ -87,7 +86,7 @@
       "answer": "We start with a free initial call. After that you can commission a fixed-price technical feasibility study, typically delivered in 3–5 business days, giving you a written assessment of access, feasibility, risks and maintenance needs before deciding on a pilot."
     }
   ],
-  "closing": "Working with a system without an API that requires manual effort every week? Tell me briefly which systems are involved.",
+  "closing": "Working with a system without an API that takes manual effort every week?",
   "closingCta": "Tell Me About Your Systems",
   "toolCta": "Run the Feasibility Check"
 }

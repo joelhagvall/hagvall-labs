@@ -19,7 +19,7 @@
     }
   ],
   "safeguardsTitle": "Safeguards in Every MCP Server",
-  "safeguardsIntro": "An AI model should never receive open-ended access to a business system. Rules and boundaries live in the tool code, not only in a prompt.",
+  "safeguardsIntro": "Rules and boundaries live in the tool code, not in a prompt.",
   "safeguardsHeaders": {
     "control": "Safeguard",
     "prevents": "What It Prevents",
@@ -72,7 +72,7 @@
       "answer": "We start with a free initial call and a fixed-price technical feasibility study, typically delivered in 3–5 business days. A first pilot usually begins read-only against synthetic or scoped data before any write tool is enabled."
     }
   ],
-  "closing": "Want to give your AI tools controlled access to an internal system? Write a few lines about the system and how you want to use it.",
+  "closing": "Want to give your AI tools controlled access to an internal system?",
   "closingCta": "Tell Me About Your Systems",
   "toolCta": "Run the Feasibility Check"
 }
