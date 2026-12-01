@@ -20,7 +20,7 @@ header_of() {
   curl -s -D - -o /dev/null "$@" | tr -d '\r' | awk -v n="$name" 'tolower($1)==tolower(n)":" {sub(/^[^:]*: */, ""); print}'
 }
 
-for path in / /en /system-utan-api /en/systems-without-api /mcp-integration /en/mcp-integration /maskera /en/maskera /projekt /en/projects /kontakt /en/contact /integritet /en/privacy /om /en/about; do
+for path in / /en /system-utan-api /en/systems-without-api /mcp-integration /en/mcp-integration /verktyg/forstudie-koll /en/tools/feasibility-check /maskera /en/maskera /projekt /en/projects /kontakt /en/contact /integritet /en/privacy /om /en/about; do
   echo "== $path"
   expected_lang="sv"
   case "$path" in /en|/en/*) expected_lang="en" ;; esac
@@ -86,7 +86,7 @@ for path in /this-path-does-not-exist /en/this-path-does-not-exist; do
 done
 
 echo "== trust-anchor aliases"
-for entry in "/about:/en/about" "/projects:/en/projects" "/systems-without-api:/en/systems-without-api" "/contact:/en/contact" "/privacy:/en/privacy" "/security.txt:/.well-known/security.txt" "/.well-known/llms.txt:/llms.txt"; do
+for entry in "/about:/en/about" "/projects:/en/projects" "/systems-without-api:/en/systems-without-api" "/tools/feasibility-check:/en/tools/feasibility-check" "/contact:/en/contact" "/privacy:/en/privacy" "/security.txt:/.well-known/security.txt" "/.well-known/llms.txt:/llms.txt"; do
   path="${entry%%:*}"; target="${entry#*:}"
   code=$(status_of "$BASE$path")
   loc=$(header_of location "$BASE$path")

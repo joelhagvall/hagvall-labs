@@ -1,0 +1,102 @@
+{
+  "heroTitle": "Går ert system utan API att koppla ihop?",
+  "heroBody": "Svara på sex korta frågor för en direkt bedömning av integrationsspår, risker och säkerhetskontroller. Ingen inloggning och inget sparas.",
+  "formTitle": "Beskriv arbetsflödet",
+  "questions": {
+    "access": {
+      "label": "1. Hur kommer ni åt systemet i dag?",
+      "options": {
+        "export": "Öppet API eller schemalagd fil-export finns",
+        "webPortal": "Endast webbportal (inloggning i webbläsare)",
+        "desktop": "Äldre skrivbordsprogram eller stängd klient"
+      }
+    },
+    "mode": {
+      "label": "2. Ska kopplingen bara läsa data eller även skriva?",
+      "options": {
+        "readOnly": "Bara läsa och hämta underlag",
+        "writeApproved": "Skapa eller uppdatera poster med godkännande",
+        "writeAuto": "Helautomatiska skrivningar utan manuell granskning"
+      }
+    },
+    "data": {
+      "label": "3. Finns personuppgifter som ska tolkas av AI?",
+      "options": {
+        "noPii": "Nej, bara teknisk eller strukturerad data",
+        "piiMaskera": "Ja, men texten kan maskeras lokalt före AI",
+        "piiLocal": "Ja, strikt sekretess utan extern moln-AI"
+      }
+    },
+    "frequency": {
+      "label": "4. Hur ofta görs det manuella arbetet?",
+      "options": {
+        "daily": "Dagligen eller flera gånger i veckan",
+        "weekly": "Varje vecka eller månad, men många timmar",
+        "rare": "Bara några gånger per år"
+      }
+    },
+    "terms": {
+      "label": "5. Hur ser åtkomst och leverantörsavtal ut?",
+      "options": {
+        "clear": "Egen behörighet och inget känt avtalshinder",
+        "check": "Osäkert, behöver kontrolleras i förstudien",
+        "blocked": "Avtalet förbjuder automatiserad åtkomst"
+      }
+    },
+    "dest": {
+      "label": "6. Var ska datan eller åtgärden landa?",
+      "options": {
+        "system": "Annat affärssystem, databas eller mejlflöde",
+        "mcp": "AI-plattform eller assistent via MCP (t.ex. Eneo, Claude)",
+        "local": "Lokal sökbar vy, larm eller rapport"
+      }
+    }
+  },
+  "resultTitle": "Direkt bedömning",
+  "verdicts": {
+    "blocked": {
+      "title": "Avvakta och klarlägg avtalet först",
+      "body": "Jag bygger bara integrationer inom er faktiska behörighet och avtalade åtkomst. Börja med att stämma av med leverantören om export, partner-API eller skriftligt godkännande."
+    },
+    "lowRoi": {
+      "title": "Troligen inte värt en egen koppling",
+      "body": "När ett steg bara händer några gånger per år kostar byggande och underhåll ofta mer än arbetet det sparar. Fortsätt bara om felfrekvensen eller efterlevnadskraven gör manuell hantering oacceptabel."
+    },
+    "exportAdapter": {
+      "title": "Bygg mot befintlig export eller API",
+      "body": "Det stabilaste spåret. Jag bygger en deterministisk mottagare med validering ovanpå exporten eller API:et och använder bara AI där fri text eller mejl måste tolkas."
+    },
+    "webAdapter": {
+      "title": "Egen adapter mot webbtrafiken (och MCP vid behov)",
+      "body": "En webbportal utan API går ofta att kapsla in i en egen adapter mot underliggande anrop i stället för en skör klickrobot. En betald teknisk förstudie till fast pris (normalt 3–5 arbetsdagar) bekräftar åtkomst och underhållsbehov innan pilot."
+    },
+    "uiAutomation": {
+      "title": "Teknisk förstudie för att välja rätt gränssnittsspår",
+      "body": "Äldre skrivbordsprogram kräver en ordentlig kartläggning av lokala exporter, databaser eller kontrollerad gränssnittsautomation. På 3–5 arbetsdagar i en förstudie får ni besked om vad som är driftsäkert."
+    }
+  },
+  "safeguardsHeading": "Kontroller som bör ingå",
+  "safeguards": {
+    "readWriteSplit": "Skilda läs- och skrivverktyg med tydligt godkännandesteg innan ändringar körs.",
+    "readAfterWrite": "Kvotkontroll och läs-tillbaka efter varje skrivning så att tysta fel fångas direkt.",
+    "maskeraLocal": "Lokal personuppgiftsmaskering med Maskera före anrop till externa AI-modeller.",
+    "localOnly": "Lokal körning utan molnuppladdning och deterministisk spärr mot personuppgifter.",
+    "termsCheck": "Genomgång av behörighet, datahantering och leverantörsvillkor som steg 1 i förstudien.",
+    "monitoring": "Strukturerade loggar och schema-kontroller som larmar direkt om gränssnittet ändras."
+  },
+  "linksHeading": "Relevanta fördjupningar",
+  "links": {
+    "systems": "Så kopplar jag system utan API",
+    "mcp": "MCP-integration för svenska system",
+    "maskera": "Maskera personuppgifter före AI",
+    "projects": "Se utvalda projekt"
+  },
+  "briefHeading": "Färdig text att mejla mig",
+  "copyBriefBtn": "Kopiera sammanfattning",
+  "copiedBriefBtn": "Kopierat!",
+  "openMailBtn": "Öppna i mejlprogram",
+  "mailSubject": "Förstudie-koll: systemintegration",
+  "briefIntro": "Hej Joel, här är vårt läge från förstudie-kollen på hagvall-labs.com:",
+  "briefOutro": "System vi använder (fyll i): ",
+  "noJsNote": "Verktyget körs helt i webbläsaren utan inloggning. Utan JavaScript kan du mejla svaren på frågorna ovan direkt till mig."
+}

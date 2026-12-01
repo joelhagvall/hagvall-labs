@@ -79,7 +79,9 @@
         "answer": "Integrations ship with logs, validation and checks that catch interface changes early. I document all dependencies so someone else can take over, or you can agree on ongoing maintenance with me."
       }
     ],
-    "exploreBefore": "Want to see examples first? Browse ",
+    "exploreBefore": "Want to check feasibility or see examples first? Try the ",
+    "exploreTool": "feasibility check",
+    "exploreMid1": ", browse ",
     "exploreProjects": "selected projects",
     "exploreMid": " or read ",
     "exploreAbout": "how I approach integration and operations",
@@ -303,10 +305,18 @@
       "ogDescription": "Custom MCP servers on top of APIs and legacy web portals for Eneo, Claude and ChatGPT.",
       "schemaName": "MCP Integration, Hägvall Labs"
     },
+    "feasibilityCheck": {
+      "title": "Feasibility Check: Can Your System Be Integrated? | Hägvall Labs",
+      "description": "Free no-signup checklist: answer six questions about your system without an API for an instant assessment of integration path, risks and safeguards.",
+      "ogTitle": "Integration Feasibility Check | Hägvall Labs",
+      "ogDescription": "Six questions for an instant technical assessment and a ready-to-send brief about your systems.",
+      "schemaName": "Integration Feasibility Check, Hägvall Labs"
+    },
     "breadcrumbs": {
       "home": "Home",
       "systemsWithoutApi": "Systems Without an API",
       "mcpIntegration": "MCP Integration",
+      "feasibilityCheck": "Feasibility Check",
       "maskera": "Maskera",
       "projects": "Projects",
       "about": "About",

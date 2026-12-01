@@ -1,0 +1,102 @@
+{
+  "heroTitle": "Can Your System Without an API Be Connected?",
+  "heroBody": "Answer six short questions for an instant assessment of integration path, risks and safeguards. No signup and nothing is stored.",
+  "formTitle": "Describe the Workflow",
+  "questions": {
+    "access": {
+      "label": "1. How do you access the system today?",
+      "options": {
+        "export": "An open API or scheduled file export exists",
+        "webPortal": "Web portal only (browser login)",
+        "desktop": "Legacy desktop software or closed client"
+      }
+    },
+    "mode": {
+      "label": "2. Does the integration only read data or also write?",
+      "options": {
+        "readOnly": "Read and retrieve source material only",
+        "writeApproved": "Create or update records with human approval",
+        "writeAuto": "Fully automated writes without manual review"
+      }
+    },
+    "data": {
+      "label": "3. Does the workflow include personal data sent to AI?",
+      "options": {
+        "noPii": "No, technical or structured data only",
+        "piiMaskera": "Yes, and text can be masked locally before AI",
+        "piiLocal": "Yes, strict confidentiality with no external cloud AI"
+      }
+    },
+    "frequency": {
+      "label": "4. How often does the manual task happen?",
+      "options": {
+        "daily": "Daily or several times a week",
+        "weekly": "Weekly or monthly, taking many hours",
+        "rare": "Only a few times a year"
+      }
+    },
+    "terms": {
+      "label": "5. What do access and vendor terms look like?",
+      "options": {
+        "clear": "Our own permissions and no known contractual restriction",
+        "check": "Unclear, needs verification during the feasibility study",
+        "blocked": "Vendor contract prohibits automated access"
+      }
+    },
+    "dest": {
+      "label": "6. Where should the data or action end up?",
+      "options": {
+        "system": "Another business system, database or email workflow",
+        "mcp": "AI platform or assistant over MCP (e.g. Eneo, Claude)",
+        "local": "Local searchable view, alerts or report"
+      }
+    }
+  },
+  "resultTitle": "Instant Assessment",
+  "verdicts": {
+    "blocked": {
+      "title": "Pause and Clarify Contract Terms First",
+      "body": "I only build integrations within your actual permissions and agreed access. Start by checking with the vendor for an export, partner API or written approval."
+    },
+    "lowRoi": {
+      "title": "Likely Not Worth a Custom Integration",
+      "body": "When a manual step only happens a few times a year, building and maintaining a connector rarely pays back. Only proceed if error risk or compliance requirements make manual handling unacceptable."
+    },
+    "exportAdapter": {
+      "title": "Build on the Existing Export or API",
+      "body": "The most reliable path. I build a deterministic ingestion layer with validation on top of the export or API, using AI only where free text or emails need interpreting."
+    },
+    "webAdapter": {
+      "title": "Custom Adapter Over Web Traffic (and MCP if Needed)",
+      "body": "A web portal without an API can often be wrapped in a custom adapter over its underlying requests instead of a brittle UI bot. A fixed-price technical feasibility study (typically 3–5 business days) confirms access and maintenance needs before a pilot."
+    },
+    "uiAutomation": {
+      "title": "Feasibility Study to Pick the Right Interface Layer",
+      "body": "Legacy desktop software calls for a focused look at local exports, databases or controlled interface automation. In 3–5 business days, a feasibility study tells you what will hold up in operations."
+    }
+  },
+  "safeguardsHeading": "Recommended Safeguards",
+  "safeguards": {
+    "readWriteSplit": "Separate read and write tools with an explicit approval step before changes run.",
+    "readAfterWrite": "Quota checks and read-after-write confirmation so silent failures are caught immediately.",
+    "maskeraLocal": "Local personal-data masking with Maskera before calls reach external AI models.",
+    "localOnly": "Local execution with no cloud upload and a deterministic gate rejecting personal data.",
+    "termsCheck": "Review of permissions, data handling and vendor terms as step 1 of the feasibility study.",
+    "monitoring": "Structured logs and schema checks that alert early if the upstream interface changes."
+  },
+  "linksHeading": "Related Reading",
+  "links": {
+    "systems": "How I Connect Systems Without an API",
+    "mcp": "MCP Integration for Business Systems",
+    "maskera": "Mask Personal Data Before AI",
+    "projects": "See Selected Projects"
+  },
+  "briefHeading": "Ready-to-Send Email Brief",
+  "copyBriefBtn": "Copy Summary",
+  "copiedBriefBtn": "Copied!",
+  "openMailBtn": "Open in Mail App",
+  "mailSubject": "Feasibility check: system integration",
+  "briefIntro": "Hi Joel, here is our situation from the feasibility check on hagvall-labs.com:",
+  "briefOutro": "Systems we use (fill in): ",
+  "noJsNote": "This checklist runs entirely in your browser without signup. Without JavaScript, you can email your answers to the questions above directly to me."
+}

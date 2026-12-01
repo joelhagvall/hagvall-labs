@@ -138,6 +138,10 @@ export function ContactPage({ lang }: { lang: Lang }) {
           </dl>
           <p className="mt-10 text-pretty text-neutral-600">
             {t.exploreBefore}
+            <Link to={pagePaths.feasibilityCheck[lang]} className={linkCobalt}>
+              {t.exploreTool}
+            </Link>
+            {t.exploreMid1}
             <Link to={pagePaths.projects[lang]} className={linkCobalt}>
               {t.exploreProjects}
             </Link>

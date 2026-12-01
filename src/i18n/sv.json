@@ -79,7 +79,9 @@
         "answer": "Integrationer byggs med loggar, validering och kontroller som fångar ändrade gränssnitt tidigt. Jag dokumenterar alla beroenden så att någon annan kan ta över, eller så avtalar ni löpande förvaltning med mig."
       }
     ],
-    "exploreBefore": "Vill du se exempel först? Kolla ",
+    "exploreBefore": "Vill du testa läget eller se exempel först? Gör en snabb ",
+    "exploreTool": "förstudie-koll",
+    "exploreMid1": ", kolla ",
     "exploreProjects": "utvalda projekt",
     "exploreMid": " eller läs ",
     "exploreAbout": "hur jag jobbar med integration och drift",
@@ -303,10 +305,18 @@
       "ogDescription": "Skräddarsydda MCP-servrar ovanpå API:er och äldre webbportaler för Eneo, Claude och ChatGPT.",
       "schemaName": "MCP-integration, Hägvall Labs"
     },
+    "feasibilityCheck": {
+      "title": "Förstudie-koll: kan ert system integreras? | Hägvall Labs",
+      "description": "Gratis checklista utan inloggning: svara på sex frågor om ert system utan API och få en direkt bedömning av integrationsspår, risker och säkerhetskontroller.",
+      "ogTitle": "Förstudie-koll för system utan API | Hägvall Labs",
+      "ogDescription": "Sex frågor som ger en direkt teknisk bedömning och en färdig text att mejla om era system.",
+      "schemaName": "Förstudie-koll för systemintegration, Hägvall Labs"
+    },
     "breadcrumbs": {
       "home": "Startsida",
       "systemsWithoutApi": "System utan API",
       "mcpIntegration": "MCP-integration",
+      "feasibilityCheck": "Förstudie-koll",
       "maskera": "Maskera",
       "projects": "Projekt",
       "about": "Om",

@@ -88,5 +88,6 @@
     }
   ],
   "closing": "Har ni ett system utan API som kräver manuellt arbete varje vecka? Beskriv kort vilka system det gäller.",
-  "closingCta": "Berätta om era system"
+  "closingCta": "Berätta om era system",
+  "toolCta": "Gör en snabb förstudie-koll"
 }

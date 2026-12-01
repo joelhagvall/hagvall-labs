@@ -73,5 +73,6 @@
     }
   ],
   "closing": "Vill ni ge era AI-verktyg kontrollerad åtkomst till ett internt system? Skriv några rader om systemet och hur det ska användas.",
-  "closingCta": "Berätta om era system"
+  "closingCta": "Berätta om era system",
+  "toolCta": "Gör en snabb förstudie-koll"
 }

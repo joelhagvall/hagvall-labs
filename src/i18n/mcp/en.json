@@ -73,5 +73,6 @@
     }
   ],
   "closing": "Want to give your AI tools controlled access to an internal system? Write a few lines about the system and how you want to use it.",
-  "closingCta": "Tell Me About Your Systems"
+  "closingCta": "Tell Me About Your Systems",
+  "toolCta": "Run the Feasibility Check"
 }

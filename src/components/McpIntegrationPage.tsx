@@ -134,9 +134,14 @@ export function McpIntegrationPage({ lang }: { lang: Lang }) {
           <p className="mt-16 max-w-2xl text-pretty text-lg leading-relaxed text-neutral-700">
             {t.closing}
           </p>
-          <Link to={pagePaths.contact[lang]} className={`mt-8 ${btnPrimary}`}>
-            {t.closingCta}
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link to={pagePaths.contact[lang]} className={btnPrimary}>
+              {t.closingCta}
+            </Link>
+            <Link to={pagePaths.feasibilityCheck[lang]} className={btnSecondary}>
+              {t.toolCta}
+            </Link>
+          </div>
         </section>
       </div>
     </>

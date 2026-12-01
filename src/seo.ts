@@ -53,6 +53,7 @@ export const pagePaths = {
   home: { sv: '/', en: '/en' },
   systemsWithoutApi: { sv: '/system-utan-api', en: '/en/systems-without-api' },
   mcpIntegration: { sv: '/mcp-integration', en: '/en/mcp-integration' },
+  feasibilityCheck: { sv: '/verktyg/forstudie-koll', en: '/en/tools/feasibility-check' },
   maskera: { sv: '/maskera', en: '/en/maskera' },
   projects: { sv: '/projekt', en: '/en/projects' },
   contact: { sv: '/kontakt', en: '/en/contact' },
@@ -149,6 +150,12 @@ export function pageFromPath(pathname: string): PageKey {
     return 'systemsWithoutApi'
   }
   if (pathname.endsWith('/mcp-integration')) return 'mcpIntegration'
+  if (
+    pathname.endsWith('/verktyg/forstudie-koll') ||
+    pathname.endsWith('/tools/feasibility-check')
+  ) {
+    return 'feasibilityCheck'
+  }
   if (pathname.endsWith('/maskera')) return 'maskera'
   if (pathname.endsWith('/projekt') || pathname.endsWith('/projects')) {
     return 'projects'
@@ -678,6 +685,43 @@ export function mcpIntegrationJsonLd(
             text: item.answer,
           },
         })),
+      },
+    ],
+  }
+}
+
+export function feasibilityCheckJsonLd(name: string, lang: Lang) {
+  const url = site + pagePaths.feasibilityCheck[lang]
+  const meta = copy[lang].meta.feasibilityCheck
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      webPageNode({
+        type: 'WebPage',
+        page: 'feasibilityCheck',
+        lang,
+        name,
+        description: meta.description,
+        extra: { mainEntity: { '@id': `${url}#tool` } },
+      }),
+      breadcrumbNode('feasibilityCheck', lang),
+      {
+        '@type': 'WebApplication',
+        '@id': `${url}#tool`,
+        name,
+        url,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        inLanguage: lang,
+        isAccessibleForFree: true,
+        description: meta.description,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'SEK',
+        },
+        author: { '@id': `${site}/#organization` },
+        publisher: { '@id': `${site}/#organization` },
       },
     ],
   }

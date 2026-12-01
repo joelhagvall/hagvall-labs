@@ -3,6 +3,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 import enCopy from '../src/i18n/en.json'
+import feasibilityEnCopy from '../src/i18n/feasibility/en.json'
+import feasibilitySvCopy from '../src/i18n/feasibility/sv.json'
 import maskeraEnCopy from '../src/i18n/maskera/en.json'
 import maskeraSvCopy from '../src/i18n/maskera/sv.json'
 import mcpEnCopy from '../src/i18n/mcp/en.json'
@@ -13,6 +15,7 @@ import svCopy from '../src/i18n/sv.json'
 import {
   aboutJsonLd,
   contactJsonLd,
+  feasibilityCheckJsonLd,
   homeJsonLd,
   maskeraJsonLd,
   maskeraModelMb,
@@ -217,11 +220,12 @@ describe('hagvall-labs offline contract and guard checks', () => {
     expect(offenders).toEqual([])
   })
 
-  it('maintains strict SV/EN i18n parity for root, Maskera, Systems, and MCP bundles', () => {
+  it('maintains strict SV/EN i18n parity for root, Maskera, Systems, MCP, and Feasibility bundles', () => {
     expect(collectShapeIssues(svCopy, enCopy)).toEqual([])
     expect(collectShapeIssues(maskeraSvCopy, maskeraEnCopy)).toEqual([])
     expect(collectShapeIssues(systemsSvCopy, systemsEnCopy)).toEqual([])
     expect(collectShapeIssues(mcpSvCopy, mcpEnCopy)).toEqual([])
+    expect(collectShapeIssues(feasibilitySvCopy, feasibilityEnCopy)).toEqual([])
   })
 
   it('keeps routes in lockstep across pagePaths, public/sitemap.xml, and scripts/audit.sh', () => {
@@ -399,8 +403,18 @@ describe('hagvall-labs offline contract and guard checks', () => {
     }
   })
 
-  it('builds a connected, localized Schema.org Knowledge Graph and complete head metadata for all 16 routes', () => {
-    const pages = ['home', 'systemsWithoutApi', 'mcpIntegration', 'maskera', 'projects', 'about', 'contact', 'privacy'] as const
+  it('builds a connected, localized Schema.org Knowledge Graph and complete head metadata for all 18 routes', () => {
+    const pages = [
+      'home',
+      'systemsWithoutApi',
+      'mcpIntegration',
+      'feasibilityCheck',
+      'maskera',
+      'projects',
+      'about',
+      'contact',
+      'privacy',
+    ] as const
     const langs = ['sv', 'en'] as const
 
     for (const lang of langs) {
@@ -500,6 +514,13 @@ describe('hagvall-labs offline contract and guard checks', () => {
         'BreadcrumbList',
         'Service',
         'FAQPage',
+      ])
+
+      const tool = feasibilityCheckJsonLd(t.meta.feasibilityCheck.schemaName, lang)
+      expect(tool['@graph'].map((n) => n['@type'])).toEqual([
+        'WebPage',
+        'BreadcrumbList',
+        'WebApplication',
       ])
     }
   })

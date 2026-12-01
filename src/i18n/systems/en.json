@@ -88,5 +88,6 @@
     }
   ],
   "closing": "Working with a system without an API that requires manual effort every week? Tell me briefly which systems are involved.",
-  "closingCta": "Tell Me About Your Systems"
+  "closingCta": "Tell Me About Your Systems",
+  "toolCta": "Run the Feasibility Check"
 }

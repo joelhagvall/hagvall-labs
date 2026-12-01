@@ -78,7 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        route: [home, systemutanapi, mcpintegration, maskera, projekt, kontakt, integritet, om, en, ensystemswithoutapi, enmcpintegration, enmaskera, enprojects, encontact, enprivacy, enabout]
+        route: [home, systemutanapi, mcpintegration, forstudiekoll, maskera, projekt, kontakt, integritet, om, en, ensystemswithoutapi, enmcpintegration, enfeasibilitycheck, enmaskera, enprojects, encontact, enprivacy, enabout]
     env:
       # Use the runner's preinstalled Chrome for both Lighthouse (chrome-launcher)
       # and pa11y (puppeteer), instead of downloading a browser per job.

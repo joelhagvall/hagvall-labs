@@ -25,6 +25,8 @@ import { Route as EnMcpIntegrationRouteImport } from './routes/en/mcp-integratio
 import { Route as EnPrivacyRouteImport } from './routes/en/privacy'
 import { Route as EnProjectsRouteImport } from './routes/en/projects'
 import { Route as EnSystemsWithoutApiRouteImport } from './routes/en/systems-without-api'
+import { Route as VerktygForstudieKollRouteImport } from './routes/verktyg/forstudie-koll'
+import { Route as EnToolsFeasibilityCheckRouteImport } from './routes/en/tools/feasibility-check'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -106,6 +108,16 @@ const EnSystemsWithoutApiRoute = EnSystemsWithoutApiRouteImport.update({
   path: '/en/systems-without-api',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerktygForstudieKollRoute = VerktygForstudieKollRouteImport.update({
+  id: '/verktyg/forstudie-koll',
+  path: '/verktyg/forstudie-koll',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnToolsFeasibilityCheckRoute = EnToolsFeasibilityCheckRouteImport.update({
+  id: '/en/tools/feasibility-check',
+  path: '/en/tools/feasibility-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -123,7 +135,9 @@ export interface FileRoutesByFullPath {
   '/en/privacy': typeof EnPrivacyRoute
   '/en/projects': typeof EnProjectsRoute
   '/en/systems-without-api': typeof EnSystemsWithoutApiRoute
+  '/verktyg/forstudie-koll': typeof VerktygForstudieKollRoute
   '/en/': typeof EnIndexRoute
+  '/en/tools/feasibility-check': typeof EnToolsFeasibilityCheckRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -141,7 +155,9 @@ export interface FileRoutesByTo {
   '/en/privacy': typeof EnPrivacyRoute
   '/en/projects': typeof EnProjectsRoute
   '/en/systems-without-api': typeof EnSystemsWithoutApiRoute
+  '/verktyg/forstudie-koll': typeof VerktygForstudieKollRoute
   '/en': typeof EnIndexRoute
+  '/en/tools/feasibility-check': typeof EnToolsFeasibilityCheckRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,7 +176,9 @@ export interface FileRoutesById {
   '/en/privacy': typeof EnPrivacyRoute
   '/en/projects': typeof EnProjectsRoute
   '/en/systems-without-api': typeof EnSystemsWithoutApiRoute
+  '/verktyg/forstudie-koll': typeof VerktygForstudieKollRoute
   '/en/': typeof EnIndexRoute
+  '/en/tools/feasibility-check': typeof EnToolsFeasibilityCheckRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,7 +198,9 @@ export interface FileRouteTypes {
     | '/en/privacy'
     | '/en/projects'
     | '/en/systems-without-api'
+    | '/verktyg/forstudie-koll'
     | '/en/'
+    | '/en/tools/feasibility-check'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -198,7 +218,9 @@ export interface FileRouteTypes {
     | '/en/privacy'
     | '/en/projects'
     | '/en/systems-without-api'
+    | '/verktyg/forstudie-koll'
     | '/en'
+    | '/en/tools/feasibility-check'
   id:
     | '__root__'
     | '/'
@@ -216,7 +238,9 @@ export interface FileRouteTypes {
     | '/en/privacy'
     | '/en/projects'
     | '/en/systems-without-api'
+    | '/verktyg/forstudie-koll'
     | '/en/'
+    | '/en/tools/feasibility-check'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -235,7 +259,9 @@ export interface RootRouteChildren {
   EnPrivacyRoute: typeof EnPrivacyRoute
   EnProjectsRoute: typeof EnProjectsRoute
   EnSystemsWithoutApiRoute: typeof EnSystemsWithoutApiRoute
+  VerktygForstudieKollRoute: typeof VerktygForstudieKollRoute
   EnIndexRoute: typeof EnIndexRoute
+  EnToolsFeasibilityCheckRoute: typeof EnToolsFeasibilityCheckRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -352,6 +378,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnSystemsWithoutApiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verktyg/forstudie-koll': {
+      id: '/verktyg/forstudie-koll'
+      path: '/verktyg/forstudie-koll'
+      fullPath: '/verktyg/forstudie-koll'
+      preLoaderRoute: typeof VerktygForstudieKollRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/tools/feasibility-check': {
+      id: '/en/tools/feasibility-check'
+      path: '/en/tools/feasibility-check'
+      fullPath: '/en/tools/feasibility-check'
+      preLoaderRoute: typeof EnToolsFeasibilityCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -371,7 +411,9 @@ const rootRouteChildren: RootRouteChildren = {
   EnPrivacyRoute: EnPrivacyRoute,
   EnProjectsRoute: EnProjectsRoute,
   EnSystemsWithoutApiRoute: EnSystemsWithoutApiRoute,
+  VerktygForstudieKollRoute: VerktygForstudieKollRoute,
   EnIndexRoute: EnIndexRoute,
+  EnToolsFeasibilityCheckRoute: EnToolsFeasibilityCheckRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

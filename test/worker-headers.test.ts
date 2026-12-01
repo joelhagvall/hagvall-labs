@@ -12,6 +12,8 @@ const ALL_PAGES = [
   ['/en/systems-without-api', '/system-utan-api', 'sv'],
   ['/mcp-integration', '/en/mcp-integration', 'en'],
   ['/en/mcp-integration', '/mcp-integration', 'sv'],
+  ['/verktyg/forstudie-koll', '/en/tools/feasibility-check', 'en'],
+  ['/en/tools/feasibility-check', '/verktyg/forstudie-koll', 'sv'],
   ['/maskera', '/en/maskera', 'en'],
   ['/en/maskera', '/maskera', 'sv'],
   ['/projekt', '/en/projects', 'en'],
