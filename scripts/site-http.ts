@@ -151,7 +151,7 @@ export function markdownEndpointFile(
 
 export const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes'
 
-const localePathPairs: Record<string, { sv: string; en: string }> = {
+export const localePathPairs: Record<string, { sv: string; en: string }> = {
   '/': { sv: '/', en: '/en' },
   '/en': { sv: '/', en: '/en' },
   '/system-utan-api': { sv: '/system-utan-api', en: '/en/systems-without-api' },

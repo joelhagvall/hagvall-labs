@@ -35,7 +35,7 @@ if (hookPath && hookPath !== '.githooks') {
   skip(`existing hooksPath ${hookPath}; integrate guards without replacing other hooks`)
 }
 
-for (const hook of ['pre-push']) {
+for (const hook of ['pre-commit', 'pre-push']) {
   chmodSync(`.githooks/${hook}`, 0o755)
 }
 execFileSync('git', ['config', '--local', 'core.hooksPath', '.githooks'])

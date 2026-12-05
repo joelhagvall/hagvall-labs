@@ -14,6 +14,7 @@ import systemsSvCopy from '../src/i18n/systems/sv.json'
 import svCopy from '../src/i18n/sv.json'
 import {
   aboutJsonLd,
+  contactEmail,
   contactJsonLd,
   feasibilityCheckJsonLd,
   homeJsonLd,
@@ -22,6 +23,7 @@ import {
   maskeraSite,
   maskeraVersion,
   mcpIntegrationJsonLd,
+  pageFromPath,
   pageHead,
   pagePaths,
   privacyJsonLd,
@@ -32,6 +34,8 @@ import {
 } from '../src/seo'
 import {
   estimateMarkdownTokens,
+  localePathPairs,
+  lowerHydrationPriority,
   markdownEndpointFile,
   negotiate,
   notAcceptable,
@@ -200,13 +204,20 @@ describe('hagvall-labs offline contract and guard checks', () => {
     }
   })
 
-  it('contains zero em dashes (U+2014) across src/, scripts/, test/, public/llms.txt, and AGENTS.md', () => {
+  it('contains zero em dashes (U+2014) across source, scripts, tests, workflows, public metadata, and docs', () => {
     const filesToScan = [
       ...listTextFiles(path.join(repoRoot, 'src')),
       ...listTextFiles(path.join(repoRoot, 'scripts')),
       ...listTextFiles(path.join(repoRoot, 'test')),
+      ...listTextFiles(path.join(repoRoot, 'worker')),
+      ...listTextFiles(path.join(repoRoot, '.github')),
       path.join(repoRoot, 'public/llms.txt'),
+      path.join(repoRoot, 'public/robots.txt'),
+      path.join(repoRoot, 'public/sitemap.xml'),
+      path.join(repoRoot, 'public/.well-known/security.txt'),
       path.join(repoRoot, 'AGENTS.md'),
+      path.join(repoRoot, 'README.md'),
+      path.join(repoRoot, 'brand/README.md'),
     ]
 
     const offenders: string[] = []
@@ -217,7 +228,10 @@ describe('hagvall-labs offline contract and guard checks', () => {
       }
     }
 
-    expect(offenders).toEqual([])
+    expect(
+      offenders,
+      'Em dashes (U+2014) are forbidden; rewrite with comma, colon, or period (titles use |).',
+    ).toEqual([])
   })
 
   it('maintains strict SV/EN i18n parity for root, Maskera, Systems, MCP, and Feasibility bundles', () => {
@@ -228,7 +242,8 @@ describe('hagvall-labs offline contract and guard checks', () => {
     expect(collectShapeIssues(feasibilitySvCopy, feasibilityEnCopy)).toEqual([])
   })
 
-  it('keeps routes in lockstep across pagePaths, public/sitemap.xml, and scripts/audit.sh', () => {
+  it('keeps routes in lockstep across pagePaths, sitemap.xml, audit.sh, ci.yml, agent-checks.sh, site-http.ts, __root.tsx, and src/routes/', () => {
+    const pageKeys = Object.keys(pagePaths) as Array<keyof typeof pagePaths>
     const expectedRoutes = Object.values(pagePaths)
       .flatMap((pair) => [pair.sv, pair.en])
       .sort()
@@ -243,7 +258,10 @@ describe('hagvall-labs offline contract and guard checks', () => {
       })
       .sort()
 
-    expect(sitemapRoutes).toEqual(expectedRoutes)
+    expect(
+      sitemapRoutes,
+      'public/sitemap.xml routes must match pagePaths in src/seo.ts (build-static.ts only prerenders sitemap URLs)',
+    ).toEqual(expectedRoutes)
 
     // Every <url> block in sitemap.xml must declare valid lastmod plus sv, en, and x-default hreflang alternates.
     const urlBlocks = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)]
@@ -270,11 +288,78 @@ describe('hagvall-labs offline contract and guard checks', () => {
     const auditScript = readFileSync(path.join(repoRoot, 'scripts/audit.sh'), 'utf8')
     const forLoopMatch = auditScript.match(/for\s+entry\s+in\s+([^\n;]+);/)
     expect(forLoopMatch).not.toBeNull()
-    const auditRoutes = [...(forLoopMatch?.[1] ?? '').matchAll(/"[^":]+:(\/[^"]*)"/g)]
-      .map((match) => match[1] as string)
-      .sort()
+    const auditEntries = [...(forLoopMatch?.[1] ?? '').matchAll(/"([^":]+):(\/[^"]*)"/g)]
+    const auditNames = auditEntries.map((m) => m[1] as string)
+    const auditRoutes = auditEntries.map((m) => m[2] as string).sort()
 
-    expect(auditRoutes).toEqual(expectedRoutes)
+    expect(
+      auditRoutes,
+      'scripts/audit.sh route list must match pagePaths in src/seo.ts',
+    ).toEqual(expectedRoutes)
+
+    // .github/workflows/ci.yml route matrix must match scripts/audit.sh route names.
+    const ciYml = readFileSync(path.join(repoRoot, '.github/workflows/ci.yml'), 'utf8')
+    const matrixMatch = ciYml.match(/^\s*route:\s*\[([^\]]+)\]/m)
+    expect(matrixMatch, 'Missing matrix.route in .github/workflows/ci.yml').not.toBeNull()
+    const ciRoutes = (matrixMatch?.[1] ?? '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+    expect(
+      [...ciRoutes].sort(),
+      '.github/workflows/ci.yml matrix.route must match route names in scripts/audit.sh',
+    ).toEqual([...auditNames].sort())
+
+    // scripts/agent-checks.sh route loop must cover every route in pagePaths.
+    const agentChecks = readFileSync(path.join(repoRoot, 'scripts/agent-checks.sh'), 'utf8')
+    const agentLoopMatch = agentChecks.match(/for\s+path\s+in\s+([^\n;]+);/)
+    expect(agentLoopMatch, 'Missing route loop in scripts/agent-checks.sh').not.toBeNull()
+    const agentRoutes = (agentLoopMatch?.[1] ?? '').trim().split(/\s+/).sort()
+    expect(
+      agentRoutes,
+      'scripts/agent-checks.sh route loop must match pagePaths in src/seo.ts',
+    ).toEqual(expectedRoutes)
+
+    // scripts/site-http.ts localePathPairs must match pagePaths 1-for-1 for RFC 8288 hreflang Link headers.
+    const expectedLocalePairs: Record<string, { sv: string; en: string }> = {}
+    for (const pair of Object.values(pagePaths)) {
+      expectedLocalePairs[pair.sv] = pair
+      expectedLocalePairs[pair.en] = pair
+    }
+    expect(
+      localePathPairs,
+      'localePathPairs in scripts/site-http.ts must match pagePaths in src/seo.ts',
+    ).toEqual(expectedLocalePairs)
+
+    // pageFromPath() must round-trip every route back to its PageKey.
+    for (const key of pageKeys) {
+      expect(pageFromPath(pagePaths[key].sv), `pageFromPath(${pagePaths[key].sv})`).toBe(key)
+      expect(pageFromPath(pagePaths[key].en), `pageFromPath(${pagePaths[key].en})`).toBe(key)
+    }
+
+    // Every route in pagePaths must have a route wrapper file under src/routes/ calling pageHead().
+    for (const routePath of expectedRoutes) {
+      const relFile =
+        routePath === '/'
+          ? 'src/routes/index.tsx'
+          : routePath === '/en'
+            ? 'src/routes/en/index.tsx'
+            : `src/routes${routePath}.tsx`
+      const fullPath = path.join(repoRoot, relFile)
+      expect(existsSync(fullPath), `Missing route wrapper ${relFile} for ${routePath}`).toBe(true)
+      const src = readFileSync(fullPath, 'utf8')
+      expect(src, `${relFile} must build its head with pageHead()`).toContain('pageHead(')
+    }
+
+    // NotFound page list in __root.tsx must list every PageKey in both languages.
+    const rootSrc = readFileSync(path.join(repoRoot, 'src/routes/__root.tsx'), 'utf8')
+    for (const key of pageKeys) {
+      const matches = [...rootSrc.matchAll(new RegExp(`\\b${key}:\\s*'`, 'g'))]
+      expect(
+        matches.length,
+        `notFoundCopy in src/routes/__root.tsx must list ${key} in both sv and en`,
+      ).toBeGreaterThanOrEqual(2)
+    }
   })
 
   it('states the Maskera model size from maskeraModelMb everywhere', () => {
@@ -555,5 +640,168 @@ describe('hagvall-labs offline contract and guard checks', () => {
     expect(markdownEndpointFile('/../index.md')).toBeNull()
     expect(markdownEndpointFile('/MASKERA.md')).toBeNull()
     expect(estimateMarkdownTokens('hello world')).toBeGreaterThanOrEqual(3)
+  })
+
+  it('protects __root.tsx head, inline CSS, hydration priority, devtools gating, chunk boundaries, and a11y shell', () => {
+    const rootSrc = readFileSync(path.join(repoRoot, 'src/routes/__root.tsx'), 'utf8')
+    const headStart = rootSrc.indexOf('head: () => ({')
+    const headEnd = rootSrc.indexOf('shellComponent:', headStart)
+    expect(headStart).toBeGreaterThan(-1)
+    expect(headEnd).toBeGreaterThan(headStart)
+    const headBlock = rootSrc.slice(headStart, headEnd)
+
+    // No canonical, og:image, title, description, manifest, or fetched favicon in root head.
+    expect(
+      headBlock,
+      'Canonical links belong only in route pageHead(), never __root.tsx (duplicates fail Lighthouse SEO)',
+    ).not.toContain("rel: 'canonical'")
+    expect(
+      headBlock,
+      'og:image belongs only in route pageHead(), never __root.tsx (would merge into duplicates)',
+    ).not.toContain("property: 'og:image'")
+    expect(
+      headBlock,
+      'Root head must not set title or description (would leak onto 404; every route uses pageHead() and NotFound renders its own)',
+    ).not.toMatch(/\{\s*title:|name:\s*'description'/)
+    expect(
+      headBlock,
+      'Web app manifest must be linked after idle in useManifestLink(), never in root head links',
+    ).not.toContain("rel: 'manifest'")
+    expect(
+      headBlock,
+      'Favicon must stay an inline data URI, never a fetched /favicon.svg or /favicon.ico',
+    ).not.toMatch(/href:\s*'\/favicon\.(?:svg|ico)'/)
+
+    // Inline production CSS, dev-only stylesheet and devtools, prod-only beacon, inline SVG brand, a11y skip link, Organization contactPoint + address.
+    expect(rootSrc, 'Production CSS must be inlined via styles.css?inline in __root.tsx').toContain(
+      "from '../styles.css?inline'",
+    )
+    expect(rootSrc, 'Production CSS must render as inline <style>').toMatch(
+      /import\.meta\.env\.PROD[\s\S]{0,120}<style\s+dangerouslySetInnerHTML/,
+    )
+    expect(rootSrc, 'Dev stylesheet link must be gated by import.meta.env.DEV').toMatch(
+      /import\.meta\.env\.DEV\s*\?\s*\[\{\s*rel:\s*'stylesheet'/,
+    )
+    expect(rootSrc, 'TanStackDevtools must stay gated behind import.meta.env.DEV').toMatch(
+      /import\.meta\.env\.DEV\s*&&\s*\(\s*<TanStackDevtools/,
+    )
+    expect(rootSrc, 'Cloudflare Web Analytics beacon must require PROD and token').toMatch(
+      /import\.meta\.env\.PROD\s*&&\s*cloudflareBeaconToken/,
+    )
+    expect(rootSrc, 'Header brand must use inline <BrandSymbol>, never <img> in __root.tsx').not.toMatch(
+      /<img\b/,
+    )
+    expect(rootSrc).toContain('<BrandSymbol')
+    expect(rootSrc, 'Skip link must target #main').toContain('href="#main"')
+    expect(rootSrc, 'Main landmark must have id="main"').toContain('<main id="main"')
+    expect(headBlock, 'Root head must declare theme-color meta').toContain("name: 'theme-color'")
+    expect(headBlock, 'Organization JSON-LD must keep contactPoint').toContain('contactPoint:')
+    expect(headBlock, 'Organization JSON-LD must keep address').toContain('address:')
+
+    // Root statically imports shared primitives so pages avoid extra RTT chunks; never imports heavy page-specific i18n bundles.
+    expect(rootSrc).toContain("from '../i18n'")
+    expect(rootSrc).toContain("from '../components/ui'")
+    expect(rootSrc).toContain("from '../seo'")
+    expect(
+      rootSrc,
+      'Do not import page-specific i18n bundles into __root.tsx (keep root chunk lean)',
+    ).not.toMatch(/from\s+'\.\.\/i18n\/(?:maskera|systems|mcp|feasibility)'/)
+
+    // Hydration priority rewrite stays active in build-static.ts and works as expected.
+    const buildStaticSrc = readFileSync(path.join(repoRoot, 'scripts/build-static.ts'), 'utf8')
+    expect(buildStaticSrc, 'scripts/build-static.ts must apply lowerHydrationPriority()').toContain(
+      'lowerHydrationPriority(',
+    )
+    const sampleHtml =
+      '<link rel="modulepreload" href="/assets/a.js"><script type="module" async="" src="/assets/b.js"></script>'
+    const rewritten = lowerHydrationPriority(sampleHtml)
+    expect(rewritten).toContain('<link rel="modulepreload" fetchpriority="low"')
+    expect(rewritten).toContain('<script type="module" async="" fetchpriority="low"')
+  })
+
+  it('keeps single-source contact email, monochrome brand colors, IndexNow key, robots Content-Signal, bun-only lockfile, and no Lighthouse badge', () => {
+    // Contact email lives only in src/seo.ts in code, and matches public/llms.txt + security.txt.
+    const srcFiles = listTextFiles(path.join(repoRoot, 'src'))
+    const emailOffenders = srcFiles
+      .filter((f) => path.relative(repoRoot, f) !== 'src/seo.ts')
+      .filter((f) => /[\w.+-]+@(?:joelhagvall|hagvall-labs)\.com/i.test(readFileSync(f, 'utf8')))
+      .map((f) => path.relative(repoRoot, f))
+    expect(
+      emailOffenders,
+      'Import contactEmail from src/seo.ts instead of hardcoding email addresses in src/',
+    ).toEqual([])
+    expect(readFileSync(path.join(repoRoot, 'public/llms.txt'), 'utf8')).toContain(contactEmail)
+    expect(readFileSync(path.join(repoRoot, 'public/.well-known/security.txt'), 'utf8')).toContain(
+      `mailto:${contactEmail}`,
+    )
+
+    // Monochrome cobalt symbol only (#1748D4 and #5B7CE4; retired turquoise stays gone).
+    const brandSymbol = readFileSync(path.join(repoRoot, 'src/components/BrandSymbol.tsx'), 'utf8')
+    const fills = [...brandSymbol.matchAll(/fill:\s*'(#[0-9A-Fa-f]{6})'/g)].map((m) =>
+      (m[1] as string).toUpperCase(),
+    )
+    expect(fills.length).toBeGreaterThanOrEqual(3)
+    expect([...new Set(fills)].sort()).toEqual(['#1748D4', '#5B7CE4'])
+    const publicSymbol = readFileSync(
+      path.join(repoRoot, 'public/brand/hagvall-labs-symbol.svg'),
+      'utf8',
+    )
+    const svgFills = [...publicSymbol.matchAll(/fill="(#[0-9A-Fa-f]{6})"/g)].map((m) =>
+      (m[1] as string).toUpperCase(),
+    )
+    expect([...new Set(svgFills)].sort()).toEqual(['#1748D4', '#5B7CE4'])
+
+    // IndexNow script key matches public/<key>.txt.
+    const indexNow = readFileSync(path.join(repoRoot, 'scripts/indexnow.sh'), 'utf8')
+    const keyMatch = indexNow.match(/^key="([a-f0-9]+)"$/m)
+    expect(keyMatch, 'Missing key="..." in scripts/indexnow.sh').not.toBeNull()
+    const key = keyMatch?.[1] as string
+    const keyFile = path.join(repoRoot, 'public', `${key}.txt`)
+    expect(existsSync(keyFile), `Missing IndexNow key file public/${key}.txt`).toBe(true)
+    expect(readFileSync(keyFile, 'utf8').trim()).toBe(key)
+
+    // robots.txt declares Content-Signal.
+    const robots = readFileSync(path.join(repoRoot, 'public/robots.txt'), 'utf8')
+    expect(robots).toContain('Content-Signal: search=yes, ai-input=yes, ai-train=yes')
+
+    // Neither home page nor footer displays Lighthouse scores or links.
+    for (const rel of ['src/components/HomePage.tsx', 'src/routes/__root.tsx']) {
+      const content = readFileSync(path.join(repoRoot, rel), 'utf8')
+      expect(content, `${rel} must not display Lighthouse scores`).not.toContain(
+        'lighthouse-scores.json',
+      )
+      expect(content, `${rel} must not link to Lighthouse Pages`).not.toContain(
+        'joelhagvall.github.io/hagvall-labs',
+      )
+    }
+
+    // Bun-only repository: no foreign package-manager lockfiles.
+    for (const foreignLock of ['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml']) {
+      expect(
+        existsSync(path.join(repoRoot, foreignLock)),
+        `Use bun, never ${foreignLock}`,
+      ).toBe(false)
+    }
+  })
+
+  it('enforces the AGENTS.md byte budget ratchet and prevents unstructured docs prose creep', () => {
+    const AGENTS_MD_BUDGET = 750
+    const agentsBytes = Buffer.byteLength(
+      readFileSync(path.join(repoRoot, 'AGENTS.md'), 'utf8'),
+      'utf8',
+    )
+    expect(
+      agentsBytes,
+      `AGENTS.md grew to ${agentsBytes} B (budget <= ${AGENTS_MD_BUDGET} B). Encode new rules as types, lints, or tests instead of prose.`,
+    ).toBeLessThanOrEqual(AGENTS_MD_BUDGET)
+
+    const docsDir = path.join(repoRoot, 'docs')
+    const docsMdFiles = existsSync(docsDir)
+      ? listTextFiles(docsDir).filter((f) => f.endsWith('.md'))
+      : []
+    expect(
+      docsMdFiles.map((f) => path.relative(repoRoot, f)),
+      'Keep unstructured agent-facing markdown out of docs/; encode invariants in code or tests.',
+    ).toEqual([])
   })
 })

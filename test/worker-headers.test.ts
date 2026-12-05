@@ -1,30 +1,15 @@
 import { describe, expect, it } from 'bun:test'
 
 import { CONTENT_SIGNAL } from '../scripts/site-http'
+import { pagePaths } from '../src/seo'
 import worker from '../worker/index'
 
 const SITE = 'https://hagvall-labs.com'
 
-const ALL_PAGES = [
-  ['/', '/en', 'en'],
-  ['/en', '/', 'sv'],
-  ['/system-utan-api', '/en/systems-without-api', 'en'],
-  ['/en/systems-without-api', '/system-utan-api', 'sv'],
-  ['/mcp-integration', '/en/mcp-integration', 'en'],
-  ['/en/mcp-integration', '/mcp-integration', 'sv'],
-  ['/verktyg/forstudie-koll', '/en/tools/feasibility-check', 'en'],
-  ['/en/tools/feasibility-check', '/verktyg/forstudie-koll', 'sv'],
-  ['/maskera', '/en/maskera', 'en'],
-  ['/en/maskera', '/maskera', 'sv'],
-  ['/projekt', '/en/projects', 'en'],
-  ['/en/projects', '/projekt', 'sv'],
-  ['/om', '/en/about', 'en'],
-  ['/en/about', '/om', 'sv'],
-  ['/kontakt', '/en/contact', 'en'],
-  ['/en/contact', '/kontakt', 'sv'],
-  ['/integritet', '/en/privacy', 'en'],
-  ['/en/privacy', '/integritet', 'sv'],
-] as const
+const ALL_PAGES = Object.values(pagePaths).flatMap(({ sv, en }) => [
+  [sv, en, 'en'] as const,
+  [en, sv, 'sv'] as const,
+])
 
 function makeEnv() {
   const files = new Map<string, { body: string; contentType: string }>([
@@ -65,7 +50,7 @@ function makeEnv() {
 }
 
 describe('Worker AI SEO & Agent Readiness headers', () => {
-  it('emits Content-Signal and full RFC 8288 Link headers on all 12 HTML and Markdown routes', async () => {
+  it('emits Content-Signal and full RFC 8288 Link headers on every HTML and Markdown route', async () => {
     const env = makeEnv()
     for (const [path, altPath, altLocale] of ALL_PAGES) {
       const htmlRes = await worker.fetch(new Request(`${SITE}${path}`), env)

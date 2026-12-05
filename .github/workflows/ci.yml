@@ -49,6 +49,9 @@ jobs:
       - name: Typecheck
         run: bun x tsc --noEmit
 
+      - name: Unit, contract, design and security tests
+        run: bun test --randomize
+
       - name: Maskera version matches npm
         run: bun scripts/check-maskera-version.ts
 

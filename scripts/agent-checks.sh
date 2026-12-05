@@ -3,7 +3,7 @@
 # Markdown content negotiation per acceptmarkdown.com, direct .md URLs and
 # /llms-full.txt per llmstxt.org, real 404s with noindex and a recoverable
 # body, trust-anchor aliases, Content-Language, RFC 8288 Link headers, lean
-# inlined CSS, and connected Schema.org JSON-LD across all 12 routes.
+# inlined CSS, and connected Schema.org JSON-LD across all 18 routes.
 # Usage: bun run build && bun run serve:prod &  then  bash scripts/agent-checks.sh
 set -u
 BASE="${BASE:-http://localhost:4173}"
@@ -135,6 +135,12 @@ case "$home" in *'"iso6523Code":"0007:5595980110"'*) pass "ISO 6523 Swedish org 
 case "$home" in *'"@id":"https://hagvall-labs.com/#founder"'*'"jobTitle"'*) pass "founder Person entity present" ;; *) fail "founder Person entity missing" ;; esac
 case "$home" in *'"@type":"Service"'*) pass "Service entities present on home" ;; *) fail "Service entities missing on home" ;; esac
 case "$home" in *'--tw-shadow:'*|*'--tw-ring-shadow:'*|*'--tw-backdrop-'*) fail "Tailwind @property shadow/ring/backdrop bloat leaked into inline CSS" ;; *) pass "inline CSS free of shadow/ring/backdrop @property bloat" ;; esac
+css_bytes=$(printf '%s' "$home" | bun -e '
+  const html = await new Response(Bun.stdin.stream()).text();
+  const len = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].reduce((a, m) => a + m[1].length, 0);
+  console.log(len);
+  if (len === 0 || len > 28000) process.exit(1);
+') && pass "inline CSS size ${css_bytes} B (<= 28000 B ratchet)" || fail "inline CSS size ${css_bytes} B (expected 1..28000 B)"
 
 maskera=$(curl -s "$BASE/maskera")
 case "$maskera" in *'"@type":"SoftwareApplication"'*'"softwareVersion"'*) pass "SoftwareApplication has softwareVersion" ;; *) fail "SoftwareApplication lacks softwareVersion" ;; esac
