@@ -30,7 +30,7 @@ export const maskeraSite = {
 // Published version of the maskera npm package, used in the
 // SoftwareApplication JSON-LD. CI fails when npm has a newer one
 // (scripts/check-maskera-version.ts), so bump it then.
-export const maskeraVersion = '0.17.1'
+export const maskeraVersion = '0.17.2'
 
 // Size in MB (bytes / 1e6, rounded) of the shipped maskera-sv-ner q4 ONNX
 // file, the figure maskera.dev shows. CI compares it with
