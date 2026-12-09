@@ -33,8 +33,8 @@
         "body": "När dokumentationen inte räcker analyserar jag systemens gränssnitt och kommunikation. Resultatet kan bli en egen adapter eller automation av webbgränssnittet."
       },
       {
-        "title": "AI där tolkning behövs",
-        "body": "AI kan tolka mejl, PDF:er och fri text. Tydliga regler styr kontroller och uppdateringar. Osäkra uppgifter lämnas till en människa."
+        "title": "MCP-verktyg för AI-plattformar",
+        "body": "Jag exponerar egna adaptrar och API:er som avgränsade MCP-verktyg med skilda läs- och skrivbehörigheter, kontroller och mänskligt godkännande innan något ändras."
       }
     ],
     "methodTitle": "Integration och reverse engineering",
@@ -103,7 +103,7 @@
   },
   "home": {
     "heroTitle": "Automation där färdiga integrationer saknas.",
-    "heroBody": "Jag kopplar ihop äldre verksamhetssystem, slutna kundportaler och moderna verktyg och automatiserar steg som i dag görs för hand. AI använder jag där mejl och dokument behöver tolkas.",
+    "heroBody": "Jag kopplar ihop äldre verksamhetssystem, slutna kundportaler och moderna verktyg och automatiserar steg som i dag görs för hand.",
     "ctaPrimary": "Berätta om era system",
     "ctaSecondary": "Se vad jag byggt",
     "demo": {

@@ -10,7 +10,7 @@ Key facts:
 - Open artifacts: Maskera source on GitHub (https://github.com/joelhagvall/maskera), packages on npm (https://www.npmjs.com/package/maskera), Swedish NER model on Hugging Face (https://huggingface.co/joelhagvall/maskera-sv-ner)
 - Deployment: system access, permissions, data handling and hosting are agreed per engagement; Maskera masks locally in the browser, the extension or the customer's own Node process
 - Offering: fixed-price technical feasibility studies (typically delivered in 3-5 business days after a free initial call) covering access, constraints, risks and maintenance needs in writing; separately quoted pilots with scope, price and measurable goals; agreed operations and maintenance after evaluation; Maskera remains a separate product
-- Way of working: direct contact with Joel throughout; custom adapters and web interface automation where appropriate; AI for interpreting unstructured input, explicit rules for checks and updates, human approval, logs and handover documentation
+- Way of working: direct contact with Joel throughout; custom adapters, MCP tools and web interface automation where appropriate; explicit rules for checks and updates, human approval, logs and handover documentation
 - Privacy: the website uses no cookies and runs privacy-friendly visitor analytics with Cloudflare Web Analytics, without browser storage or identified users; detailed data is kept for 7 days and an aggregated sample for 6 months
 - Market: companies and organizations, primarily in Sweden; direct sales via website, digital contact, demonstrations and agreements
 - Payment: invoice and bank transfer

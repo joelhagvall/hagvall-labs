@@ -33,8 +33,8 @@
         "body": "When documentation falls short, I analyze a system’s interfaces and communication. The result may be a custom adapter or web interface automation."
       },
       {
-        "title": "AI Where Interpretation Helps",
-        "body": "AI can interpret emails, PDFs and free text. Explicit rules govern checks and updates. Uncertain information goes to a person for review."
+        "title": "MCP Tools for AI Platforms",
+        "body": "I expose custom adapters and APIs as bounded MCP tools with separate read and write permissions, checks and human approval before anything changes."
       }
     ],
     "methodTitle": "Integration and Reverse Engineering",
@@ -103,7 +103,7 @@
   },
   "home": {
     "heroTitle": "Automation for Systems Without Off‑the‑Shelf Integrations.",
-    "heroBody": "I connect legacy business systems, closed customer portals and modern tools, and automate steps that are still done by hand. I use AI where emails and documents need interpreting.",
+    "heroBody": "I connect legacy business systems, closed customer portals and modern tools, and automate steps that are still done by hand.",
     "ctaPrimary": "Tell Me About Your Systems",
     "ctaSecondary": "See What I’ve Built",
     "demo": {

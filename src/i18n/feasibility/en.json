@@ -62,7 +62,7 @@
     },
     "exportAdapter": {
       "title": "Build on the Existing Export or API",
-      "body": "The most reliable path. I build a deterministic ingestion layer with validation on top of the export or API, using AI only where free text or emails need interpreting."
+      "body": "The most reliable path. I build a deterministic ingestion layer with validation on top of the export or API."
     },
     "webAdapter": {
       "title": "Custom Adapter Over Web Traffic (and MCP if Needed)",

@@ -7,7 +7,7 @@
   "methods": [
     {
       "title": "Exporter och filer",
-      "body": "När systemet redan kan lämna ifrån sig CSV, XML, PDF eller schemalagda rapporter bygger jag en stabil mottagare med validering. AI använder jag bara där fri text eller mejl behöver tolkas."
+      "body": "När systemet redan kan lämna ifrån sig CSV, XML, PDF eller schemalagda rapporter bygger jag en stabil mottagare med validering."
     },
     {
       "title": "Egen adapter mot webbtrafiken",

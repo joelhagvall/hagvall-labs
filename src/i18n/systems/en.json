@@ -7,7 +7,7 @@
   "methods": [
     {
       "title": "Exports and Files",
-      "body": "When the system can already produce CSV, XML, PDF or scheduled reports, I build a reliable ingestion layer with validation. I use AI only where free text or emails need interpreting."
+      "body": "When the system can already produce CSV, XML, PDF or scheduled reports, I build a reliable ingestion layer with validation."
     },
     {
       "title": "Custom Adapter Over Web Traffic",

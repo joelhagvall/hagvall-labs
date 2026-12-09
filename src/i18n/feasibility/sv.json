@@ -19,7 +19,7 @@
       }
     },
     "data": {
-      "label": "3. Finns personuppgifter som ska tolkas av AI?",
+      "label": "3. Finns personuppgifter som ska skickas till AI?",
       "options": {
         "noPii": "Nej, bara teknisk eller strukturerad data",
         "piiMaskera": "Ja, men texten kan maskeras lokalt före AI",
@@ -62,7 +62,7 @@
     },
     "exportAdapter": {
       "title": "Bygg mot befintlig export eller API",
-      "body": "Det stabilaste spåret. Jag bygger en deterministisk mottagare med validering ovanpå exporten eller API:et och använder bara AI där fri text eller mejl måste tolkas."
+      "body": "Det stabilaste spåret. Jag bygger en deterministisk mottagare med validering ovanpå exporten eller API:et."
     },
     "webAdapter": {
       "title": "Egen adapter mot webbtrafiken (och MCP vid behov)",
