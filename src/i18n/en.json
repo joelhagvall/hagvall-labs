@@ -15,6 +15,7 @@
       "That’s why I focus on automating legacy and closed systems. I start by investigating what can actually be connected."
     ],
     "maskeraAfter": " came from needing it myself. The moment you wire AI into real data, names and personal ID numbers end up in prompts and logs, and I couldn’t find anything that worked well for Swedish.",
+    "rundvyAfter": " is my other product: interactive browser-native 3D tours for hotels, cabins, saunas and new real-estate developments, built from existing photos or architectural drawings.",
     "solo": "It’s just me. I talk to you, investigate the systems and build the solution.",
     "postBefore": "I wrote more about how I think about this in ",
     "postAfter": ".",
@@ -91,6 +92,7 @@
     "menu": "Menu",
     "products": "Products",
     "maskeraDesc": "Mask personal data in text",
+    "rundvyDesc": "Interactive 3D tours for websites",
     "projects": "Projects",
     "services": "How I Work",
     "contact": "Contact",

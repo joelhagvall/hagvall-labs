@@ -27,6 +27,10 @@ export const maskeraSite = {
   services: { sv: 'https://maskera.dev/tjanster', en: 'https://maskera.dev/en/services' },
 }
 
+export const rundvySite = {
+  home: { sv: 'https://rundvy.com/', en: 'https://rundvy.com/en/' },
+}
+
 // Published version of the maskera npm package, used in the
 // SoftwareApplication JSON-LD. CI fails when npm has a newer one
 // (scripts/check-maskera-version.ts), so bump it then.

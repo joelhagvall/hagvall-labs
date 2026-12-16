@@ -36,6 +36,7 @@ import {
   founderSameAs,
   pageFromPath,
   pagePaths,
+  rundvySite,
   site,
 } from '../seo'
 import type { Lang } from '../seo'
@@ -216,15 +217,28 @@ export const Route = createRootRoute({
             '@type': 'Country',
             name: 'Sweden',
           },
-          brand: {
-            '@type': 'Brand',
-            '@id': 'https://maskera.dev/#brand',
-            name: 'Maskera',
-            url: 'https://maskera.dev',
-          },
-          owns: {
-            '@id': 'https://maskera.dev/#app',
-          },
+          brand: [
+            {
+              '@type': 'Brand',
+              '@id': 'https://maskera.dev/#brand',
+              name: 'Maskera',
+              url: 'https://maskera.dev',
+            },
+            {
+              '@type': 'Brand',
+              '@id': 'https://rundvy.com/#brand',
+              name: 'Rundvy',
+              url: 'https://rundvy.com/',
+            },
+          ],
+          owns: [
+            {
+              '@id': 'https://maskera.dev/#app',
+            },
+            {
+              '@id': 'https://rundvy.com/#service',
+            },
+          ],
           contactPoint: {
             '@type': 'ContactPoint',
             contactType: 'sales',
@@ -355,6 +369,19 @@ function ProductsMenu({ lang }: { lang: Lang }) {
               {t.maskeraDesc}
             </span>
           </Link>
+          <a
+            href={rundvySite.home[lang]}
+            {...externalLinkProps}
+            onClick={close}
+            className={itemClass}
+          >
+            <span translate="no" className="block font-medium text-ink">
+              Rundvy
+            </span>
+            <span className="block text-xs text-neutral-500">
+              {t.rundvyDesc}
+            </span>
+          </a>
           <div className="mt-1 border-t border-neutral-200 pt-1 sm:hidden">
             <Link
               to={pagePaths.projects[lang]}
@@ -477,6 +504,14 @@ function RootLayout() {
             >
               {t.projects}
             </Link>
+            <a
+              href={rundvySite.home[lang]}
+              {...externalLinkProps}
+              translate="no"
+              className="transition-colors hover:text-ink"
+            >
+              Rundvy
+            </a>
             <Link
               to={pagePaths.about[lang]}
               preload="viewport"

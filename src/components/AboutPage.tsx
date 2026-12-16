@@ -1,6 +1,6 @@
 import { copy as translations } from '../i18n'
 import { Link } from '@tanstack/react-router'
-import { automatePostUrl, pagePaths } from '../seo'
+import { automatePostUrl, pagePaths, rundvySite } from '../seo'
 import type { Lang } from '../seo'
 import {
   btnArrow,
@@ -50,6 +50,20 @@ export function AboutPage({ lang }: { lang: Lang }) {
                 Maskera
               </Link>
               {t.maskeraAfter}
+            </p>
+            <p>
+              <a
+                href={rundvySite.home[lang]}
+                {...externalLinkProps}
+                translate="no"
+                className={`group ${linkInk}`}
+              >
+                Rundvy
+                <span aria-hidden="true" className={`inline-block ${btnArrow}`}>
+                  ↗
+                </span>
+              </a>
+              {t.rundvyAfter}
             </p>
             <p>{t.solo}</p>
             <p>

@@ -15,6 +15,7 @@
       "Därför jobbar jag med automation av äldre och slutna system. Jag börjar med att undersöka vad som faktiskt går att koppla ihop."
     ],
     "maskeraAfter": " kom till för att jag själv behövde det. Så fort man kopplar AI mot riktig data hamnar namn och personnummer i promptar och loggar, och jag hittade inget som funkade bra på svenska.",
+    "rundvyAfter": " är min andra produkt: interaktiva 3D-visningar i webbläsaren för hotell, stugor, bastur och nyproduktion, byggda utifrån befintliga bilder eller ritningar.",
     "solo": "Det är bara jag i bolaget. Jag pratar med er, undersöker systemen och bygger lösningen.",
     "postBefore": "Jag har skrivit mer om hur jag tänker i ",
     "postAfter": ".",
@@ -91,6 +92,7 @@
     "menu": "Meny",
     "products": "Produkter",
     "maskeraDesc": "Maskera personuppgifter i text",
+    "rundvyDesc": "Interaktiva 3D-visningar för hemsidor",
     "projects": "Projekt",
     "services": "Så jobbar jag",
     "contact": "Kontakt",
