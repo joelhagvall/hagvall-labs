@@ -1,11 +1,11 @@
 {
   "scores": {
-    "performance": 100,
+    "performance": 99,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
   },
-  "checkedAt": "2026-12-22",
-  "runUrl": "https://github.com/joelhagvall/hagvall-labs/actions/runs/51055928955",
+  "checkedAt": "2026-12-24",
+  "runUrl": "https://github.com/joelhagvall/hagvall-labs/actions/runs/51580676365",
   "base": "https://hagvall-labs.com"
 }
